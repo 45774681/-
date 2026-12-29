@@ -1,0 +1,61 @@
+{
+ "course": 2,
+ "idx": 25,
+ "name": "串口指令解析器",
+ "b": {
+  "c": [
+   {
+    "t": "MCU",
+    "x": 575,
+    "y": 240,
+    "p": [],
+    "id": "MCU1",
+    "rot": 0,
+    "code": "void setup() {\n  uartBegin(115200, 0);\n  pinMode(PA8, OUTPUT);\n  int state = 0;\n  int cmd = 0;\n  int last = 0;\n  delay(2);\n}\n\nvoid loop() {\n  int x = uartRead();\n  int now = millis();\n  if (now - last >= 20) { state = 0; }\n  if (x >= 0) {\n    last = now;\n    if (state == 2 && x == (0xA5 + cmd) % 256) {\n      digitalWrite(PA8, cmd);\n      uartWrite(0x06);\n      state = 0;\n    } else if (x == 0xA5) { state = 1; }\n    else if (state == 1) {\n      if (x == 0 || x == 1) {\n        cmd = x;\n        state = 2;\n      } else {\n        uartWrite(0x15);\n        state = 0;\n      }\n    } else if (state == 2) {\n      uartWrite(0x15);\n      state = 0;\n    }\n  }\n}"
+   },
+   {
+    "t": "USB",
+    "x": 185,
+    "y": 300,
+    "p": [
+     4,
+     0
+    ],
+    "id": "USB1",
+    "rot": 0
+   },
+   {
+    "t": "OUT",
+    "x": 820,
+    "y": 150,
+    "p": [],
+    "id": "Y1",
+    "rot": 0
+   }
+  ],
+  "w": [
+   {
+    "a": "USB1.0",
+    "b": "MCU1.2"
+   },
+   {
+    "a": "USB1.1",
+    "b": "MCU1.3"
+   },
+   {
+    "a": "USB1.2",
+    "b": "MCU1.9",
+    "via": "y480"
+   },
+   {
+    "a": "MCU1.4",
+    "b": "Y1.0"
+   }
+  ],
+  "probe": [
+   "V",
+   "MCU1.2"
+  ]
+ },
+ "format": 1
+}

@@ -1,0 +1,98 @@
+{
+ "course": 2,
+ "idx": 24,
+ "name": "机柜温控与抗抖",
+ "b": {
+  "c": [
+   {
+    "t": "MCU",
+    "x": 396,
+    "y": 296,
+    "p": [],
+    "id": "MCU1",
+    "rot": 0,
+    "code": "void setup() {\n  pinMode(PA8, OUTPUT);\n  int on = 0;\n  int count = 0;\n  delay(2);\n}\n\nvoid loop() {\n  int raw = analogRead(PA0);\n  int mv = (raw * 3300 + 2047) / 4095;\n  int temp = (mv - 500) / 10;\n  if ((!on && temp >= 35) || (on && temp <= 30)) {\n    count = count + 1;\n  } else {\n    count = 0;\n  }\n  if (count >= 3) {\n    on = !on;\n    count = 0;\n  }\n  digitalWrite(PA8, on);\n  delay(10);\n}"
+   },
+   {
+    "t": "R",
+    "x": 633,
+    "y": 206,
+    "p": [
+     330
+    ],
+    "id": "R1",
+    "rot": 0
+   },
+   {
+    "t": "LED",
+    "x": 643,
+    "y": 315,
+    "p": [
+     1
+    ],
+    "id": "LED1",
+    "rot": 0
+   },
+   {
+    "t": "G",
+    "x": 730,
+    "y": 480,
+    "p": [],
+    "id": "G1",
+    "rot": 0
+   },
+   {
+    "t": "TEMP",
+    "x": 126,
+    "y": 206,
+    "p": [
+     26
+    ],
+    "id": "X1",
+    "rot": 0
+   },
+   {
+    "t": "G",
+    "x": 126,
+    "y": 433,
+    "p": [],
+    "id": "G2",
+    "rot": 0
+   }
+  ],
+  "w": [
+   {
+    "a": "MCU1.4",
+    "b": "R1.0"
+   },
+   {
+    "a": "R1.1",
+    "b": "LED1.0",
+    "via": "y270"
+   },
+   {
+    "a": "LED1.1",
+    "b": "G1.0",
+    "via": "hv"
+   },
+   {
+    "a": "MCU1.8",
+    "b": "X1.0",
+    "via": "y68"
+   },
+   {
+    "a": "X1.1",
+    "b": "G2.0"
+   },
+   {
+    "a": "X1.2",
+    "b": "MCU1.0"
+   }
+  ],
+  "probe": [
+   "V",
+   "MCU1.0"
+  ]
+ },
+ "format": 1
+}

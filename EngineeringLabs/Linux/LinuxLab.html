@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux 工坊 · 系统原理实验室</title><style>*{box-sizing:border-box} :root{--ink:#19283d;--soft:#627489;--line:#e0e6ee;--mint:#087f6c;--pale:#e3f6f0;--bg:#f3f6fa;--shadow:0 3px 10px #122d4805;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Inter","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit;border-radius:8px}button{appearance:none;border:0;display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;padding:0;background:none;font-weight:550;transition:background .16s,color .16s}button:hover{color:var(--mint)}button:disabled{opacity:.38;cursor:default}input,select{border:1px solid #d5dfe9;background:white;min-width:0;max-width:100%;height:39px;padding:0 10px}input:focus,select:focus{outline:2px solid #2da28a50;border-color:var(--mint)}svg{flex-shrink:0;vertical-align:middle}input[type=range]{padding:0;cursor:pointer}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.5px;line-height:1.5}h2{font-size:19px}h3{font-size:16px;display:flex;align-items:center;gap:9px}h3 svg{color:var(--mint)}small{font-size:12px;color:var(--soft)}p{color:#51647a;line-height:1.85}b,strong{font-weight:650}code,pre{font-family:var(--mono)}.row,.line,header,.brand,nav,#tools,.controls{display:flex;align-items:center;gap:10px}.row,header{justify-content:space-between}.line{gap:8px}
+header{height:68px;padding:0 2vw;background:white;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:760;letter-spacing:-.6px}.brand span{display:grid;place-items:center;width:36px;height:36px;background:#14253b;border-radius:11px}.brand svg{width:31px}nav{height:100%;gap:30px}nav button{position:relative;height:100%;font-size:15px;color:#627389;padding-inline:6px;border-radius:0}nav button.active{color:var(--mint)}nav button.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#0f9d81;border-radius:3px}.icon{width:34px;height:34px;color:var(--soft)}.icon:hover,.quiet:hover{background:#eef3f8}.points{border:1px solid #f9e2ad;background:#fff8e6;color:#ae6b0c;font:700 13px var(--mono);padding:7px 12px;border-radius:30px}.points svg{width:16px}
+.workspace{display:grid;max-width:1790px;margin:0 auto;grid-template-columns:clamp(222px,18.2%,306px) minmax(0,1fr) clamp(292px,24%,372px);gap:18px;padding:22px;align-items:start}
+#map,.log,#settings,.meters,.articleCard,#practice{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+#map{padding:19px 13px;max-height:calc(100dvh - 105px);overflow:auto;position:sticky;top:14px;scrollbar-width:thin}
+#map>.row{padding:0 6px}progress{appearance:none;border:0;background:#edf1f5;width:100%;height:6px;border-radius:10px;display:block}progress::-webkit-progress-bar{background:#edf1f5;border-radius:10px}progress::-webkit-progress-value{background:#1cb99a;border-radius:10px}#map>progress,#mapOverlay>progress{width:calc(100% - 12px);margin:13px 6px 15px}
+.g,.subs button{width:100%;justify-content:flex-start;text-align:left}.g{padding:12px 7px;gap:7px;font-size:14px;white-space:nowrap}.g svg{color:#5d718c}.g small{margin-left:auto;font:12px var(--mono)}.group.on>.g,.on>.g svg{color:var(--mint)}.group+.group{border-top:1px solid #eff2f6}
+.subs{margin:0 0 9px}.subs button{padding:9px 8px;color:#52647b;font-size:13px;gap:10px}.subs small{font:12px var(--mono);color:#8192a8}.subs button:hover,.g:hover{background:#f4f8fa}.subs button.now{background:var(--pale);color:#056957;font-weight:700}.now small,.subs svg{color:#098771}.subs svg{margin-left:auto}
+#center{min-width:0}.title{margin-bottom:14px;gap:12px}.crumb{color:var(--soft);font-size:13px;margin-bottom:4px}.quiet,.soft,.primary,.pick{padding:0 13px;min-height:38px;white-space:nowrap}.quiet{background:white;border:1px solid #dfe5ee}.primary{background:#088572;color:white}.primary:hover{background:#06715f;color:white}.soft{color:#087662;background:#e3f5ef}.soft:hover{background:#d4eee6}.grow{flex:1}.wide{width:100%;margin-top:10px}.link{color:var(--mint);font-size:13px}.link svg{width:15px}.link:hover{color:#024c43}
+#board{overflow:hidden;border-radius:16px;color:white;background:radial-gradient(ellipse 80% 95% at 35% 30%,#182c45,#0c192d);box-shadow:0 5px 14px #17273b13}.boardHead{padding:16px 21px 8px;letter-spacing:.2px;font-size:13px}.boardHead b{font-weight:550}.boardHead i{display:inline-block;width:8px;height:8px;background:#56e6bd;box-shadow:0 0 10px #4cfac47a;border-radius:10px;margin-right:8px}.boardHead span{font:12px var(--mono);color:#9cb3ce}#scheme{display:block;width:100%;max-height:420px;margin:auto;background:radial-gradient(#8a9eb220 1px,transparent 1px) 0 0/17px 17px}.moving{stroke-dasharray:5 12;animation:dash 1.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-34}}
+.controls{gap:8px;border-top:1px solid #334257;padding:10px 13px;background:#0b1a2e}.controls .icon,.end{color:#dce9f7}.controls .icon:hover,.end:hover{background:#2a3c52}.controls button{flex-shrink:0}#playBtn{height:33px;width:37px;background:#5fe5c4;color:#0a2530}.controls select{background:#20334a;color:#d5e3f3;border:1px solid #334b68;font-size:13px;width:65px;height:31px}.end{padding:7px;font-size:13px}.end svg{width:15px}#scrub{flex:1;min-width:40px;height:5px;appearance:none;background:linear-gradient(to right,#58e5c1 var(--pct),#3a506a var(--pct));margin:0 8px;border:none}#scrub::-webkit-slider-thumb{width:13px;height:13px;border-radius:50%;background:#66e9c7;appearance:none}
+.meters{padding:15px 0;display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}.meters>div{padding:0 14px;text-align:center}.meters div+div{border-left:1px solid var(--line)}.meters strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.meters>div:last-child strong{color:var(--mint)}
+.log{padding:17px 19px}.log>.row{margin-bottom:12px}#record .row{background:#edf8f7;padding:4px 10px;color:#197868;font-size:12px;border-radius:8px;margin-bottom:8px}#rows{overflow:auto;position:relative;height:216px;scrollbar-width:thin}#rows button{font-size:13px;width:100%;text-align:left;padding:10px 9px;align-items:baseline;display:grid;grid-template-columns:25px 90px 1fr;color:#54657b}#rows b{font-weight:550}#rows p{font-size:13px;margin-top:4px}#rows button:hover{background:#f5f8fa}#rows .selected{background:#eaf7f3;color:#056f60}#rows button span{font:12px var(--mono);color:#8292a3}#rows code{font-size:12px;overflow-wrap:anywhere}#rows .future{color:#77889d}#rows .selected b{font-weight:700}
+#settings,#practice{padding:20px}#task{padding-bottom:18px;margin-bottom:17px;border-bottom:1px solid var(--line)}#task p,#practice p{margin:11px 0 13px;font-size:14px;color:#42546b}.reward{font:600 12px var(--mono);background:#fff6dd;color:#a06000;padding:5px 9px;border-radius:20px}.goal{display:flex;gap:8px;font-size:13px;margin-top:9px;align-items:flex-start;color:#4b5f75}.goal svg{color:#c0ceda;margin-top:3px}.goal.ok,.goal.ok svg{color:#098671}.goal.bad,.goal.bad svg{color:#be5521}.field{display:block;margin:14px 0}.field span{display:block;color:var(--soft);font-size:13px;margin-bottom:5px}.field input,.field select,#challenge{width:100%;background:#fafbfd}.learn{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}.learn b{color:#126e61}.learn p,.tip p{margin:6px 0;font-size:13px}.tip{background:#fffaed;border:1px solid #f6e7ba;border-radius:10px;padding:12px 14px;margin:13px 0;color:#80511e}.tip.pass{background:var(--pale);border-color:#c8f2e1;color:#087361}.answer{background:#f2f5fa;justify-content:flex-start;padding:10px;text-align:left;gap:15px}.answer b{color:var(--mint)}
+dialog{border:none;border-radius:17px;padding:0;color:var(--ink);max-height:89dvh;overflow:auto;width:min(580px,94vw);box-shadow:0 28px 90px #111f3455}dialog.long{width:min(735px,95vw)}dialog::backdrop{background:#12253d66;backdrop-filter:blur(4px)}.dh{position:sticky;top:0;background:white;padding:12px 20px;border-bottom:1px solid var(--line);z-index:2}.db{padding:22px 25px}.article p,.article li{line-height:1.95;color:#435872}.article h3{margin:15px 0 7px}.article h2{font-size:22px;margin:0 0 8px}.article ol{padding-left:21px}.article li{margin-bottom:6px}.db pre{white-space:pre-wrap;background:#13223a;color:#7df1cf;border-radius:12px;font-size:14px;padding:16px;line-height:1.85}.note{font-size:13px;margin:12px 0}.progress{margin:15px 0}.progress progress{flex:1}.progress b{min-width:125px}
+#toast{position:fixed;bottom:27px;left:50%;transform:translateX(-50%);background:#102238;color:white;border-radius:12px;box-shadow:0 4px 12px #12243c44;z-index:100;padding:12px 23px;max-width:88%;width:max-content;pointer-events:none}#toast:empty{display:none}
+.libPage,.sandbox{max-width:1270px;margin:0 auto;padding:25px}.filters{flex-wrap:wrap;margin:20px 0}.pick{background:white;font-size:13px;border:1px solid var(--line)}.pick.active{color:white;background:var(--mint)}#bookSearch{width:min(550px,100%);margin-bottom:15px}#books{display:grid;grid-template-columns:1fr 1fr;gap:13px}.articleCard{display:block;text-align:left;padding:20px}.articleCard .row{color:var(--mint);font-size:13px}.articleCard h3{margin:9px 0}.articleCard p{font-weight:400}.articleCard:hover{border-color:#84cfc2}
+.shellGrid{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:18px;align-items:start}.console{padding:20px;background:#101e34;border-radius:15px;color:#64edcb;margin-bottom:14px}.console small{color:#9faec4}.console pre{height:305px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#e5f1fc;font-size:14px;line-height:1.7}#cmd{display:flex;align-items:center;gap:6px;padding-top:12px;border-top:1px solid #2c4762}#cmd b{font:14px var(--mono);max-width:35%;overflow-wrap:anywhere}#command{flex:1;background:none;border:0;color:#fff;font:15px var(--mono);padding:4px}#cmd button{background:#64e8c5;color:#142c3f}.fileRow{display:grid;grid-template-columns:50px 1fr 50px 50px;gap:6px;border-top:1px solid var(--line);padding:8px 0;font:13px var(--mono);overflow-wrap:anywhere}#practice summary{cursor:pointer;color:var(--mint)}#practice .soft{white-space:normal;padding:8px;font-size:13px}
+@media(max-width:1200px){.workspace{padding:14px;gap:12px;grid-template-columns:212px minmax(0,1fr) 270px}#settings,#map{padding:13px}#map{padding-inline:8px}.g{font-size:13px}.quiet,.soft,.primary{padding:0 10px;font-size:13px}.title h1{font-size:21px}.meters>div{padding-inline:6px}}
+@media(max-width:1020px){#map{display:none}.workspace{grid-template-columns:minmax(0,1fr) 270px}.crumb{color:#067d69;background:#e1f4ef;padding:4px 10px}.brand{font-size:18px}nav{gap:12px}.shellGrid{grid-template-columns:minmax(0,1fr) 270px}.controls{gap:3px}}
+@media(max-width:790px){.workspace,.shellGrid{display:flex;flex-direction:column;gap:12px}.workspace{padding:12px}.workspace>*,.shellGrid>*{width:100%}#books{grid-template-columns:1fr}header{flex-wrap:wrap;padding:10px 14px 0;gap:3px;height:auto}.brand{font-size:18px}nav{order:3;height:45px;width:100%;justify-content:space-around;gap:2px}nav button{font-size:13px}.brand span{width:31px;height:31px}.sandbox,.libPage{padding:12px}.controls{padding:9px 7px;gap:2px}#rows{height:150px}.meters{margin:9px 0;padding:10px 0}.log{padding:12px}.title{flex-wrap:wrap;margin-bottom:10px}.title h1{font-size:19px}#center .title .line{gap:4px}.title button{font-size:12px}.boardHead{padding:12px 14px;font-size:11px}.boardHead span{font-size:10px}.meters strong{font-size:15px}.db{padding:16px}#rows button{grid-template-columns:18px 69px 1fr;gap:4px;padding:8px 4px}#rows p{font-size:12px}.article .line{flex-wrap:wrap}#scheme{min-width:0}#board{overflow-x:auto;scrollbar-width:thin}.boardHead,.controls{position:sticky;left:0;min-width:0}.end svg{display:none}#scrub{margin-inline:6px}.controls .icon{width:28px}.controls select{width:52px;padding:0 3px}.shellGrid .log{max-height:270px;overflow:auto}.console pre{height:206px;font-size:12px}.console{padding:12px}.fileRow{font-size:12px}.stepCount{display:none}}
+@media(max-width:530px){.title .line{width:100%}.title .line button{flex:1;min-height:32px}#center .title>div:first-child{width:100%}.title h1{margin-top:4px}.libPage .title{gap:8px}.filters .pick{font-size:12px;padding:0 8px}.filters{gap:5px}.log>.row h3{font-size:14px}.fileRow{grid-template-columns:40px 1fr 40px 35px}}
+@media(prefers-reduced-motion:reduce){.moving{animation:none}}
+.fitBtn{font-size:12px;padding:3px 6px;border:1px solid #48647a;color:#c7d8f1;line-height:1.45;gap:5px}.fitBtn:hover{color:#72e4ca}.fitBtn svg{width:14px;height:14px}#board.enlarge{overflow-x:auto}#board.enlarge .boardHead,#board.enlarge .controls{position:sticky;left:0}#board.enlarge #scheme{width:970px;max-height:none}
+@media(max-width:790px){#board.enlarge #scheme{width:675px}.boardHead{gap:4px;padding:9px 11px}.fitBtn{font-size:11px}.boardHead .line{gap:6px}.boardHead b{min-width:0}}
+@media(max-width:430px){#stepCount{display:none}}
+</style></head>
+<body><header><div class="brand"><span><svg viewBox="0 0 36 36" fill="none"><path d="M8 10l8 8-8 8" stroke="#63efc9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 26h9" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>Linux 工坊</div><nav id="nav"></nav><div id="tools"></div></header>
+<main id="content"></main>
+<dialog id="dialog"></dialog><div id="toast" aria-live="polite"></div>
+<script>'use strict';/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const IC={"CircuitBoard":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M11 9h4a2 2 0 0 0 2-2V3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M7 21v-4a2 2 0 0 1 2-2h4\"/><circle cx=\"15\" cy=\"15\" r=\"2\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","HelpCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","ChartGantt":"<path d=\"M10 6h8\"/><path d=\"M12 16h6\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 11h7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","SquareTerminal":"<path d=\"m7 11 2-2-2-2\"/><path d=\"M11 13h4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/>","Terminal":"<path d=\"M12 19h8\"/><path d=\"m4 17 6-6-6-6\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","SkipForward":"<path d=\"M21 4v16\"/><path d=\"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/>","SkipBack":"<path d=\"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z\"/><path d=\"M3 20V4\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","GitFork":"<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>","MemoryStick":"<path d=\"M12 12v-2\"/><path d=\"M12 18v-2\"/><path d=\"M16 12v-2\"/><path d=\"M16 18v-2\"/><path d=\"M2 11h1.5\"/><path d=\"M20 18v-2\"/><path d=\"M20.5 11H22\"/><path d=\"M4 18v-2\"/><path d=\"M8 12v-2\"/><path d=\"M8 18v-2\"/><rect x=\"2\" y=\"6\" width=\"20\" height=\"10\" rx=\"2\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Cable":"<path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\"/><path d=\"M17 21v-2\"/><path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\"/><path d=\"M21 21v-2\"/><path d=\"M3 5V3\"/><path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\"/><path d=\"M7 5V3\"/>","GitMerge":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M6 21V9a9 9 0 0 0 9 9\"/>","KeyRound":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","HardDrive":"<path d=\"M10 16h.01\"/><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/><path d=\"M21.946 12.013H2.054\"/><path d=\"M6 16h.01\"/>","ListTree":"<path d=\"M8 5h13\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"M3 10a2 2 0 0 0 2 2h3\"/><path d=\"M3 5v12a2 2 0 0 0 2 2h3\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","Waypoints":"<path d=\"m10.586 5.414-5.172 5.172\"/><path d=\"m18.586 13.414-5.172 5.172\"/><path d=\"M6 12h12\"/><circle cx=\"12\" cy=\"20\" r=\"2\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","CodeXml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","GitBranch":"<path d=\"M15 6a9 9 0 0 0-9 9V3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/>","File":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/>","Link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","ArrowRightFromLine":"<path d=\"M3 5v14\"/><path d=\"M21 12H7\"/><path d=\"m15 18 6-6-6-6\"/>","ArrowRightToLine":"<path d=\"M17 12H3\"/><path d=\"m11 18 6-6-6-6\"/><path d=\"M21 5v14\"/>","Cpu":"<path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","FilePlus":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M9 15h6\"/><path d=\"M12 18v-6\"/>","Filter":"<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>","FileLock2":"<path d=\"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M9 17v-2a2 2 0 0 0-4 0v2\"/><rect width=\"8\" height=\"5\" x=\"3\" y=\"17\" rx=\"1\"/>","Folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","BookMarked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","PencilLine":"<path d=\"M13 21h8\"/><path d=\"m15 5 4 4\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","List":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","BookText":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8 11h8\"/><path d=\"M8 7h6\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","ListRestart":"<path d=\"M21 5H3\"/><path d=\"M7 12H3\"/><path d=\"M7 19H3\"/><path d=\"M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14\"/><path d=\"M11 10v4h4\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","CircleDot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","Logs":"<path d=\"M3 5h1\"/><path d=\"M3 12h1\"/><path d=\"M3 19h1\"/><path d=\"M8 5h1\"/><path d=\"M8 12h1\"/><path d=\"M8 19h1\"/><path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","ArrowDownToLine":"<path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/>","ArrowUpToLine":"<path d=\"M5 3h14\"/><path d=\"m18 13-6-6-6 6\"/><path d=\"M12 7v14\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","StepForward":"<path d=\"M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/><path d=\"M3 4v16\"/>","StepBack":"<path d=\"M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z\"/><path d=\"M21 20V4\"/>","Rocket":"<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>","SquareChevronRight":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"m10 8 4 4-4 4\"/>"};
+// Deterministic teaching models. No host processes, networking or file system.
+const modules=[],labs=[],clone=o=>JSON.parse(JSON.stringify(o))
+function group(title,icon,sub,fields,init,run){modules.push({title,icon,sub,fields,init,run})}
+function lab(title,desc,keys,initial,answer,goals,check,hint,why){
+ const g=modules.length-1,x=modules[g]
+ labs.push({id:labs.length,g,title,desc,keys:keys.split(' '),init:{...x.init,...initial},answer,goals:goals.split('|'),check,hint,why})
+}
+const field=(name,...options)=>({name,options}),num=(name,min,max)=>({name,min,max}),yes=(name)=>field(name,'否','是'),round=v=>Math.round(v*100)/100
+function tape(s){
+ const list=[]
+ function add(op,title,detail){list.push({op,title,detail,s:clone(s)})}
+ return [list,add]
+}
+function processRun(d){
+ const s={p:'运行',c:'未创建',pb:'',cb:'',out:0,pv:7,cv:null,child:'logger',copies:1,joined:false,exec:false}
+ const [l,e]=tape(s)
+ s.pb='OK';e('printf','标准输出先进入缓冲区','stdout 重定向到文件。这里假设全缓冲，printf("OK") 暂时只改动用户内存。')
+ if(d.flush){s.pb='';s.out++;e('fflush','先把 OK 提交给内核','清空标准输出缓冲，之后 fork 时没有待写的旧内容。fflush 不承诺掉电持久性。')}
+ s.c='就绪';s.cb=s.pb;s.cv=s.pv;s.p='就绪'
+ e('fork','同一段代码从两条路径返回','父进程得到子 PID 4202，子进程得到 0。两边有独立的 stdio 状态，共用已打开的文件描述。')
+ s.c='运行'
+ if(d.exec){
+  s.child='worker';s.cb='';s.cv=null;s.exec=true
+  e('execve','子进程换了程序映像','PID 仍为 4202。新程序替换地址空间，旧的 stdio 缓冲不会因 exec 自动刷新。')
+ }else{
+  s.cv=d.x
+  if(d.share)s.pv=d.x
+  else s.copies=2
+  e('store',d.share?'写入共享映射':'首次写入触发写时复制',d.share?'两个映射指向同一共享页，父进程随后读取也会看到 '+d.x+'。':'这里只跟踪变量 x 所在的一页。子进程写入时获得私有页，父进程的 x 仍是 7。')
+ }
+ if(!d.fast&&s.cb){s.out++;s.cb='';e('fflush','子进程退出前写出一份','exit 会尝试刷新标准 I/O 流，因此继承而来的 OK 被写入文件。')}
+ s.cb='';s.cv=null;s.c='僵尸 Z';s.p='运行';s.copies=1
+ e(d.fast?'_exit':'exit','子进程退出，留下退出状态', (d.fast?'_exit 跳过用户态清理和 stdio 刷新。':'这里的 exit 完成了用户态清理。')+'地址空间已释放，内核保留 PID 和退出信息供父进程读取。')
+ if(d.wait){s.joined=true;s.c='已回收';e('waitpid','父进程收集退出状态','父进程取得这次退出信息，子进程的僵尸记录随之消失。')}
+ if(s.pb){s.pb='';s.out++;e('fflush','父进程写出自己的缓冲区','子进程的操作没有清掉父进程缓冲。文件目前收到 '+s.out+' 份 OK。')}
+ e('观察点','父进程继续服务','输出共 '+s.out+' 份，父进程 x = '+s.pv+'。'+(s.joined?'子进程已回收。':'父进程仍存活且未 wait，僵尸保留。'))
+ return l
+}
+group('进程与系统调用','GitFork','跟踪父子进程和缓冲区',{
+ flush:yes('fork 前调用 fflush'),fast:field('子进程退出方式','exit','_exit'),wait:yes('父进程调用 waitpid'),exec:yes('子进程执行 execve'),share:field('变量所在映射','私有 · COW','共享 · MAP_SHARED'),x:num('子进程写入 x',0,99)
+},{flush:0,fast:0,wait:1,exec:0,share:0,x:42},processRun)
+lab('一句话为何打印两次','日志重定向到文件。子进程使用 exit，父进程最终刷新，让文件只收到一份 OK。','flush fast',{}, {flush:1},'子进程使用 exit|文件只写出一份 OK',(s,d)=>[!d.fast,s.out===1],'先单步看到两个缓冲区都有 OK。再在 fork 前刷新一次。','fork 复制用户态缓冲。已提交给内核的字节不会随地址空间再复制一次。')
+lab('子进程快速退出','父程序不能提前刷新。让子进程结束时跳过 stdio 清理，避免日志重复。','flush fast',{}, {fast:1},'保留 fork 前的缓冲|最终仅输出一次',(s,d)=>[!d.flush,s.out===1],'比较 exit 与 _exit。','_exit 直接结束进程，未刷新的用户态数据会丢失。只在确实不希望子进程刷新这些流时使用。')
+lab('服务进程留下僵尸','父进程长时间运行，修复日志重复并回收退出状态。','wait flush',{wait:0},{wait:1,flush:1},'子进程已被回收|文件仅有一份 OK',s=>[s.joined,s.out===1],'在 fork 前刷新，在子进程退出后调用 waitpid。','僵尸已停止执行。保留它的是尚未被父进程取走的状态，反复创建而不回收会消耗进程表资源。')
+lab('换程序，不换 PID','让子进程变为 worker，保留父程序未刷新的 OK，只由父程序提交。','exec flush fast',{}, {exec:1},'4202 执行新映像|不提前刷新且只写一次',(s,d)=>[s.exec,!d.flush&&s.out===1],'打开 execve，观察变的是映像名还是 PID。','成功执行 execve 后原调用不会返回。进程延续，代码、数据、栈等映像被替换。')
+lab('写时复制 COW','子进程把 x 从 7 改到 42，父进程读到的值必须保持不变。','share x',{share:1,x:9,flush:1},{share:0,x:42},'子进程写入 42|父进程仍然读到 7',(s,d)=>[d.x===42,s.pv===7],'使用私有映射，观察 store 事件时的物理页数。','多个页表最初可以共享只读物理页。首次写入私有页时，内核才为写入者准备独立副本。')
+lab('共享计数器','父子进程在 fork 前已映射同一数据区。让父进程在 wait 后读到子进程写入的 18。','share x wait',{x:8,flush:1,wait:0},{share:1,x:18,wait:1},'等待子进程退出|父进程读到 18',s=>[s.joined,s.pv===18],'选择 MAP_SHARED，设置 18，并回收子进程。','共享页能提供可见性。进程若同时执行读改写，仍需同步。这里用子进程退出和父进程等待安排先后顺序。')
+function schedule(d){
+ const s={time:0,run:-1,seq:[],jobs:[d.a,4,2].map((len,i)=>({id:'ABC'[i],len,rem:len,arr:i&&d.late?i:0,first:null,end:null})),switches:0,avg:0,resp:0,wait:0}
+ const [l,e]=tape(s),jobs=s.jobs,Q=[]
+ let last=-1,now=-1,used=0
+ const arrive=()=>jobs.forEach((j,k)=>{if(j.arr===s.time)Q.push(k)})
+ const measures=()=>{s.avg=round(jobs.reduce((a,j)=>a+(j.end===null?0:j.end-j.arr),0)/3);s.resp=Math.max(...jobs.map(j=>(j.first??j.arr)-j.arr));s.wait=round(jobs.reduce((a,j)=>a+(j.end===null?0:j.end-j.arr-j.len),0)/3)}
+ arrive();s.q=Q;e('ready','三个 CPU 密集任务','A、B、C 分别需要 '+d.a+'、4、2 个时间单位。按到达时间入队，同刻按字母排序。')
+ while(jobs.some(j=>j.rem)){
+  if(now!==-1&&(!jobs[now].rem||(d.alg===2&&used===d.q)||d.alg===3)){
+   if(jobs[now].rem)Q.push(now)
+   now=-1
+  }
+  if(now===-1){
+   if([1,3].includes(d.alg))Q.sort((u,v)=>jobs[u].rem-jobs[v].rem||jobs[u].arr-jobs[v].arr||u-v)
+   now=Q.shift();used=0
+   if(last!==-1&&last!==now){
+    s.switches++
+    if(d.cost){s.run=-1;s.seq.push(-1);s.time++;arrive();e('switch','切换消耗 1 格','保存旧上下文并装入新任务。已选定的 '+jobs[now].id+' 将在下一格执行。')}
+   }
+  }
+  let j=jobs[now];j.first??=s.time;s.run=now;s.seq.push(now);j.rem--;s.time++;used++;arrive()
+  if(!j.rem)j.end=s.time
+  last=now;measures()
+  e('t='+s.time,'CPU → '+j.id+(j.rem?' · 余 '+j.rem:' · 完成'),!j.rem?'周转 '+(s.time-j.arr)+' = 完成 '+s.time+' − 到达 '+j.arr+'，等待 '+(s.time-j.arr-j.len)+'。':d.alg===2?'已用本轮时间片 '+used+'/'+d.q+'。本轮到期时，先加入新到达任务，再把未完成的任务送回队尾。':'当前按 '+['先来先服务','非抢占短作业优先','时间片轮转','最短剩余时间'][d.alg]+' 分配处理器。')
+ }
+ s.run=-1;e('统计','平均周转 '+s.avg+' 格','平均等待 '+s.wait+' 格，最慢首次响应 '+s.resp+' 格，累计切换 '+s.switches+' 次。');return l
+}
+group('CPU 调度','ChartGantt','比较响应、吞吐与公平性',{alg:field('调度策略','FCFS · 先来先服务','SJF · 短作业优先','RR · 时间片轮转','SRTF · 最短剩余'),a:num('A 所需时间',3,12),q:num('时间片（格）',1,6),late:field('到达时刻 A/B/C','0 / 0 / 0','0 / 1 / 2'),cost:field('切换耗时','0 格','1 格')},{alg:0,a:8,q:2,late:0,cost:0},schedule)
+lab('长任务挡住了谁','三项工作同时到达。选择非抢占策略，让短任务先完成，平均周转不超过 7.34 格。','alg',{}, {alg:1},'按 C、B、A 的顺序完成|采用非抢占策略且平均周转 ≤ 7.34',(s,d)=>[s.jobs[2].end<s.jobs[1].end&&s.jobs[1].end<s.jobs[0].end,d.alg<=1&&s.avg<=7.34],'比较 FCFS 与 SJF 的第一格。','SJF 完成时刻为 2、6、14，平均 22/3。FCFS 让两个短作业一直等待 A，形成护航效应。')
+lab('交互终端要快','用时间片轮转，保证三项任务最迟都能在 4 格内首次运行。使用满足约束的最大时间片。','alg q',{q:5},{alg:2,q:2},'运行 RR，最大首次响应 ≤ 4|时间片取满足限制的最大值',(s,d)=>[d.alg===2&&s.resp<=4,d.q===2],'C 在 A、B 的首个时间片后才能运行。','响应时间只算到第一次获得 CPU。q = 2 时 C 在第 4 格边界开始运行。')
+lab('短任务中途到达','A 先开始，B 与 C 晚到。让 C 在 t=4 完成，同时保持总用时 14 格。','alg late',{alg:1,late:1},{alg:3},'保留错峰到达|C 在 4 格内完成，总用时 14',(s,d)=>[!!d.late,s.jobs[2].end<=4&&s.time===14],'最短剩余时间允许抢占。','第 1 格后 B 比 A 剩余时间短，第 2 格后 C 又比 B 短。非抢占 SJF 必须等 A 跑完。')
+lab('时间片用完的代价','每次任务切换损失一格。采用 RR，在最大首次响应不超过 6 的前提下，让总耗时不超过 21。','alg q cost',{alg:2,q:1,cost:1},{q:2},'RR 且切换成本为 1|最大响应 ≤ 6，总耗时 ≤ 21',(s,d)=>[d.alg===2&&d.cost===1,s.resp<=6&&s.time<=21],'时间片从 1 增大到 2。留意灰色的切换格。','轮转太频繁把时间花在上下文切换上。过长的时间片会让队尾等得更久。')
+lab('先来先服务的队首','保持 FCFS，任务同时到达。调整 A 的长度，找出使 C 在第 10 格首次运行的配置。','alg a',{a:9},{a:6},'保持 FCFS|C 首次运行时刻为 10',(s,d)=>[d.alg===0,s.jobs[2].first===10],'C 的等待时间等于 A 与 B 的总服务时间。','FCFS 不会跳过长作业。A 每多用一格，排在后面的每个任务都会多等一格。')
+lab('批处理的平均等待','固定 A 需要 10 格，任务同时到达。用非抢占算法使平均等待不超过 2.67 格。','alg a',{alg:2,a:10},{alg:1},'非抢占且 A 运行 10 格|平均等待 ≤ 2.67',(s,d)=>[d.alg<2&&d.a===10,s.wait<=2.67],'试 SJF，再读三条完成记录。','短作业先执行，三者分别等 0、2、6 格。假如短作业不断到来，长任务可能饥饿。')
+
+const refs=['1 2 3 4 1 2 5 1 2 3 4 5','1 2 3 1 4 1 2 3','1 2 3 4 1 2 3 4 1 2 3 4','1 1 1 2 2 2 3 3 3 4 4 4']
+function pages(d){
+ const seq=d.trace.trim().split(/[ ,，]+/).map(Number),s={seq,i:-1,frames:Array(d.n).fill(null),faults:0,hits:0,out:[],victim:null,slot:-1,policy:['FIFO','LRU','OPT'][d.alg]}
+ const [l,e]=tape(s),stamp=Array(d.n).fill(-1)
+ e('start','最初所有页框均为空','按顺序访问 '+seq.length+' 个页号。首次访问某页需要装入，命中时无需重新装入。')
+ seq.forEach((page,i)=>{
+  s.i=i;s.victim=null;let f=s.frames.indexOf(page),hit=f>=0
+  if(hit){s.hits++;if(d.alg===1)stamp[f]=i}
+  else{
+   s.faults++;f=s.frames.indexOf(null)
+   if(f<0){
+    if(d.alg===2){
+     const dist=s.frames.map(x=>{let next=seq.indexOf(x,i+1);return next<0?Infinity:next})
+     f=dist.indexOf(Math.max(...dist))
+    }else f=stamp.indexOf(Math.min(...stamp))
+    s.victim=s.frames[f]
+   }
+   stamp[f]=i;s.frames[f]=page
+  }
+  s.slot=f;s.out.push(hit?'H':'F')
+  e(hit?'hit':'fault','访问页 '+page+' · '+(hit?'命中':'缺页'),hit?'第 '+(f+1)+' 个页框已有此页。'+(d.alg===1?'更新最后访问时刻。':'不改变装入时刻。'):s.victim===null?'装入空闲页框 '+(f+1)+'。':s.policy+' 淘汰页 '+s.victim+'，因为它'+['最早装入。','最久没有被使用。','下次使用最远或不再使用。'][d.alg])
+ })
+ return l
+}
+group('虚拟内存','MemoryStick','追踪页框、缺页与置换',{alg:field('置换算法','FIFO · 先进先出','LRU · 最近最少用','OPT · 理论最优'),n:num('物理页框数',1,6),trace:{name:'访问串（0～9，最多 20 项）',text:true}},{alg:0,n:3,trace:refs[0]},pages)
+lab('Belady 反常现象','保持 FIFO 和经典访问串。将 3 个页框增加到 4 个，复现缺页次数从 9 次升至 10 次。','n alg',{}, {n:4},'FIFO，4 个页框|恰好出现 10 次缺页',(s,d)=>[d.n===4&&d.alg===0,s.faults===10],'原配置先运行到底并记下 9 次。只增加一个页框，再对比第 7 次访问。','FIFO 命中不刷新装入顺序。四框在访问 5 时淘汰了马上要访问的 1，随后连续缺页。')
+lab('保护最近用过的页','在 1 2 3 1 4 1 2 3 上使用只依赖历史访问的算法，三框下将缺页减少到 6 次。','alg n',{trace:refs[1]},{alg:1},'使用在线算法，保留 3 框|缺页数恰好为 6',(s,d)=>[d.alg!==2&&d.n===3,s.faults===6],'第 4 步命中页 1 后，哪一种算法会刷新它的优先级？','LRU 在访问 4 时赶走 2，保留下一步要用的 1。它依据最近使用时间，未读取未来。')
+lab('离线最优下界','对经典访问串使用知道未来的理论算法，找出三框下的最少缺页数。','alg n',{}, {alg:2},'OPT，3 个页框|只有 7 次缺页',(s,d)=>[d.alg===2&&d.n===3,s.faults===7],'选择 OPT 看每次换出页的下一次出现位置。','OPT 可以用来评价其他算法。真实在线内核无法预知完整的未来访问串。')
+lab('循环扫描与抖动','循环读取四页，采用 LRU。找到只发生 4 次冷缺页的最少页框数。','n',{trace:refs[2],alg:1},{n:4},'总缺页为 4|只提供容纳工作集所需的页框',(s,d)=>[s.faults===4,d.n===4],'从 3 框开始，观察第 5 步。','重用前有 3 个不同的其他页，容量 3 时旧页恰好被换出。第 4 个页框让整个工作集常驻。')
+lab('改善数据局部性','保留 2 个页框，重新排列访问串。每页 1～4 都要访问 3 次，只允许 4 次缺页。','trace n',{trace:refs[2],n:2,alg:1},{trace:refs[3]},'四个页号各 3 次，共 12 次，2 框|只有 4 次缺页',(s,d)=>[d.n===2&&s.seq.length===12&&[1,2,3,4].every(x=>s.seq.filter(y=>y===x).length===3),s.faults===4],'把同一页的数据集中处理，例如 1 1 1 2 2 2 3 3 3 4 4 4。','在不改变读数据总量的情况下，分块或调整循环顺序能提高局部性。应用前需确认没有破坏数据依赖。')
+lab('构造最坏访问串','只有两个物理页框，采用 LRU。构造用到 3 个不同页号的 9 次访问，每次都要缺页。','trace',{trace:'1 1 1 2 2 2 3 3 3',n:2,alg:1},{trace:'1 2 3 1 2 3 1 2 3'},'9 次访问，3 个不同页号|9 次都缺页',s=>[s.seq.length===9&&new Set(s.seq).size===3,s.faults===9],'让两次访问同一页之间恰有另两页。','循环扫描比小工作集多一页时，刚换出的往往正是马上要用的页。')
+function inode(d){
+ const s={base:true,kind:0,links:1,fd:false,read:'—',via:'—',allocated:true,phase:0}
+ const [l,e]=tape(s)
+ e('create','创建 report，写入 8 KiB','目录项 report 指向 inode 731。模型只统计文件数据块，不计元数据。')
+ if(d.link){s.kind=d.link;if(d.link===1)s.links++;e(d.link===1?'link':'symlink','再建立一个名字 backup',d.link===1?'两个目录项都指向 inode 731。原文件的硬链接计数增加。':'backup 有独立的 inode 902，内容为路径 report。它不会增加 731 的硬链接数。')}
+ if(d.open){s.fd=true;e('open','日志服务持有 fd 3','描述符表经打开文件描述引用 inode 731。后续读取不需要重新查目录名。')}
+ if(d.remove){s.base=false;s.links--;s.allocated=!!(s.links||s.fd);e('unlink','移除目录项 report','链接计数变为 '+s.links+'。'+(s.allocated?'仍有硬链接或打开引用，数据继续存在。':'没有其他名字与打开引用，数据块可以回收。'))}
+ if(d.close&&s.fd){s.fd=false;s.allocated=!!s.links;e('close','服务关闭 fd 3',s.allocated?'还有硬链接引用文件，数据继续保留。':'最后的打开引用消失，旧数据块可以回收。')}
+ s.via=!s.kind?'不存在':s.kind===2&&!s.base?'悬空':'8 KiB'
+ s.read=s.fd?'8 KiB':'已关闭'
+ e('lookup','从路径和句柄分别读取','通过 backup 读取为「'+s.via+'」，通过 fd 3 为「'+s.read+'」。其中“悬空”表示链接自身还在，但目标路径不存在。')
+ e('df / du','文件数据占用 '+(s.allocated?8:0)+' KiB','从目录可达 '+(s.links?8:0)+' KiB，分配器仍占用 '+(s.allocated?8:0)+' KiB。此处不统计符号链接自身的空间。')
+ return l
+}
+group('文件与 inode','Files','理解名字、引用和磁盘空间',{link:field('创建 backup 的方式','不创建','硬链接 ln','软链接 ln -s'),open:yes('删除前打开 fd 3'),remove:yes('删除 report 名字'),close:yes('读取前关闭 fd 3')},{link:2,open:0,remove:1,close:0},inode)
+lab('删了原文件仍能打开','只保留 backup 名字，不依赖任何打开的描述符，仍可读取原来的内容。','link remove',{}, {link:1},'report 已移除，链接数为 1|backup 可读 8 KiB',s=>[!s.base&&s.links===1,s.via==='8 KiB'],'选直接指向 inode 的链接。','硬链接间没有主从关系。所谓原文件只是最早建立的一个名字。')
+lab('悬空的软链接','建立一个目标被删除的符号链接。观察 backup 自身存在、目标却不能打开。','link remove',{link:1},{link:2},'backup 是符号链接|跟随链接时目标不存在',s=>[s.kind===2,s.via==='悬空'],'软链接保存路径文本，删除目标后再次查找会怎样？','lstat 能读到软链接自身。stat 默认跟随它，可能因目标不存在返回 ENOENT。')
+lab('删除日志为何不腾空间','模拟日志服务一直持有文件。目录中没有任何指向旧文件的名字，df 仍显示它占用空间。','link open close',{link:0},{open:1},'硬链接为 0|fd 仍可读，空间未回收',s=>[!s.links,s.read==='8 KiB'&&s.allocated],'删除前先打开，保留 fd 3。','目录扫描看不见已删除但仍被打开的文件。日志轮转后需要服务主动关闭或重新打开文件。')
+lab('回收最后的引用','report 已被删除，服务此前打开过它。既清掉持有的描述符，也不要留下硬链接。','link close',{link:1,open:1},{link:0,close:1},'句柄已关闭|原数据块已可释放',s=>[!s.fd,!s.allocated],'关掉 fd 并去掉备用硬链接。','这里假设没有内存映射等其他引用。释放空间需等硬链接和打开引用都消失。')
+lab('一份数据，两个名字','保留 report，让两个目录项都指向 731，数据仅分配一次。','link remove',{remove:1,link:0},{remove:0,link:1},'两个名字可读|inode 731 的链接数为 2',s=>[s.base&&s.via==='8 KiB',s.links===2],'建立硬链接且不要删除旧名字。','硬链接不复制文件内容，写其中一个名字会影响另一个，因此不能当作独立备份。')
+lab('名字与句柄分离','制造这样一个状态，软链接跟随失败，但旧文件句柄依旧可用。','link open close',{link:1,open:1,close:1},{link:2,close:0},'backup 已悬空|fd 3 读到 8 KiB',s=>[s.via==='悬空',s.read==='8 KiB'],'先用软链接和打开的描述符指向同一个文件，删除后不关描述符。','目录查找按当前路径解析，对已打开文件的读取沿原引用完成。')
+
+function pipeRun(d){
+ const s={buf:[],read:0,writer:true,leak:!!d.leak,reader:!!d.reader,blocked:0,code:'就绪',readers:+d.reader,writers:1+d.leak,cap:d.cap,writerRun:'就绪',readerRun:'就绪'}
+ const [l,e]=tape(s),bytes=['A','B','C','D']
+ e('pipe','创建一条单向字节流','生产者只留写端。消费者'+(d.leak?'还持有一份写端副本。':'关闭了自己继承的写端。')+'每条记录在模型中恰好一个字节。')
+ if(!d.reader){s.readerRun='已退出';s.writerRun='写入失败';s.code='EPIPE';e('SIGPIPE','没有任何读端','写入会产生 SIGPIPE。本例忽略该信号，write 因而返回 −1，并设置 errno 为 EPIPE。');return l}
+ function pull(){s.readerRun='读到 '+s.buf.shift();s.read++;e('read','消费第 '+s.read+' 个字节','管道按先进先出传输。读走一字节后可以继续写入。')}
+ for(let k=0;k<d.count;k++){
+  if(s.buf.length===d.cap){s.blocked++;s.writerRun='等待空间';e('sleep','管道满，写者阻塞','有读者但没有空槽。内核让阻塞写入者睡眠，本次写入尚未完成。');pull()}
+  s.buf.push(bytes[k]);s.writerRun='写入 '+bytes[k];e('write','发送 '+bytes[k],'管道内已有 '+s.buf.length+' 字节，容量 '+s.cap+' 字节。')
+ }
+ s.writer=false;s.writers--;s.writerRun='已关闭';e('close','生产者关闭写端','剩余写端数为 '+s.writers+'。读者仍需取走已缓存的字节。')
+ while(s.buf.length)pull()
+ s.code=!s.writers?'EOF':d.nb?'EAGAIN':'阻塞';s.readerRun=s.code
+ e('read','再次读取 → '+s.code,!s.writers?'缓冲区空，且所有写端已经关闭，read 返回 0。':d.nb?'仍有写端但暂时无数据。非阻塞读取返回 −1，errno 为 EAGAIN。':'消费者自己持有写端副本，永远等不到 EOF。')
+ return l
+}
+group('文件描述符与管道','Cable','让数据流正确结束',{leak:yes('读者保留写端副本'),nb:field('读取方式','阻塞','非阻塞'),reader:yes('保留读端'),cap:num('容量（教学字节）',1,4),count:num('写入字节数',0,4)},{leak:1,nb:0,reader:1,cap:3,count:3},pipeRun)
+lab('为什么 wc 一直不退出','生产者写入 ABC 后关闭写端。帮助读者收到 3 字节并正常读到 EOF。','leak nb',{}, {leak:0},'完整收到 ABC|最后 read 返回 0',s=>[s.read===3,s.code==='EOF'],'查一下还有谁持有写端。切换成非阻塞也不能把 EAGAIN 变成 EOF。','fork 复制了文件描述符。只有所有指向写端的引用都消失，读完缓存后才能看到 EOF。')
+lab('空管道不等于结束','不写入数据，保持一份写端打开。让读端立即返回暂时不可用的错误。','leak nb count',{count:0},{nb:1},'没有字节且仍有写端|出现 EAGAIN',s=>[!s.read&&s.writers>0,s.code==='EAGAIN'],'非阻塞 read 会报告 EAGAIN。','空管道可能将来还有数据。真实程序可用 poll 或 epoll 等待就绪，避免忙等。')
+lab('写端为何收到 SIGPIPE','让读端提前全部退出，观察生产者第一次写入的结果。','reader leak',{leak:0},{reader:0},'没有读端|观察 SIGPIPE 和 EPIPE',s=>[!s.reader,s.code==='EPIPE'],'关闭读者的读端。','默认 SIGPIPE 通常使写者终止。此处忽略信号，因而能继续观察 EPIPE。')
+lab('慢消费者施加背压','写入 4 字节，使用 2 个槽位。让写者两次等空间，最后读者收齐并退出。','cap leak',{count:4,cap:4},{cap:2,leak:0},'两次因为管道满而睡眠|收齐 4 字节并到达 EOF',s=>[s.blocked===2,s.read===4&&s.code==='EOF'],'读者在写者被阻塞或写完时才运行。','缓冲区只能吸收短时突发。生产者长期更快时，有限的管道会限制生产速度。')
+lab('关闭后仍有数据','保留 3 字节输入。找出能让写者一口气写完、读者再全部读出的最小容量。','cap leak',{cap:1,leak:0},{cap:3},'无写阻塞，容量最小|读到 3 字节后 EOF',(s,d)=>[s.blocked===0&&d.cap===3,s.read===3&&s.code==='EOF'],'这里需要存下整个突发的 3 字节。','关闭写端不会丢掉已有数据。读到 0 字节与最后一个有效字节是两次读取。')
+lab('零长度数据流','消费者使用非阻塞模式，生产者不发送数据就关闭。第一次 read 应返回 0。','leak count nb',{count:1},{count:0,leak:0,nb:1},'非阻塞且未传输字节|首次读取即 EOF',(s,d)=>[!!d.nb&&!s.read,s.code==='EOF'],'消除写端副本，并将字节数调到 0。','非阻塞模式只改变暂时无数据时的行为，没有写者且缓冲已空时同样返回 0。')
+function syncRun(d){
+ const s={t:['就绪','就绪'],local:['—','—'],locks:[-1,-1],total:0,blocked:false,dead:false,stock:d.stock,events:0,mode:d.problem}
+ const [l,e]=tape(s)
+ const step=(k,evt,title,detail)=>{s.t[k]=title;s.events++;e(evt,'T'+(k+1)+' · '+title,detail)}
+ const hold=(t,k)=>{s.locks[k]=t;step(t,'lock','持有 '+(k?'B':'A'),'同一时刻一把互斥锁只能由一个线程持有。')}
+ const release=t=>{s.locks=s.locks.map(k=>k===t?-1:k);step(t,'unlock','释放锁','其他等待线程可以竞争刚释放的锁。')}
+ if(d.problem===0){
+  e('start','两个线程各执行 counter++','初值为 0。普通加一被拆为读、计算、写回。固定交错用于展示丢失更新。')
+  const read=t=>{s.local[t]=s.total;step(t,'load','读出 '+s.total,'把共享变量读入线程私有的临时值。')}
+  const write=t=>{s.total=++s.local[t];step(t,'store','写回 '+s.total,'将线程本地值加一写回，共享值现在为 '+s.total+'。')}
+  if(!d.safe){read(0);read(1);write(0);write(1)}
+  else for(let t of [0,1]){
+   if(d.safe===1){hold(t,0);read(t);write(t);release(t)}
+   else{s.total++;step(t,'atomic','原子加一','这次读改写不可分割，共享变量变为 '+s.total+'。')}
+  }
+  e('join','两个线程都结束了','期望 2，实际 '+s.total+'。'+(s.total===2?'两个更新都保留。':'两个线程从同一个旧值出发，后写覆盖了先写。'))
+ }else if(d.problem===1){
+  e('start','转账线程申请账户锁','线程 1 先申请 A。线程 2 先申请 '+(d.order?'A':'B')+'，两者都需要持有两把锁。')
+  hold(0,0)
+  if(!d.order){
+   hold(1,1);s.blocked=true;step(0,'wait','等待 B','B 正由 T2 持有。')
+   if(!d.retry){s.dead=true;step(1,'wait','等待 A','T1 等 B，T2 等 A，形成循环等待。');return l}
+   step(1,'trylock','尝试 A 失败','不阻塞等待，准备释放已经占有的 B。');release(1)
+  }else{s.blocked=true;step(1,'wait','等待 A','T2 还没有持有任何锁，T1 可以继续取得 B。')}
+  s.blocked=false;hold(0,1);s.total++;release(0)
+  hold(1,d.order?0:1);hold(1,d.order?1:0);s.total++;release(1)
+  e('done','两次转账完成','没有循环等待。重试方案在本次交错下成功，持续对称重试仍有活锁风险。')
+ }else{
+  e('start','有界缓冲区，容量 2','消费者先请求一次读取，然后生产者放入一件。空缓冲时需要正确等待。')
+  if(!s.stock){s.blocked=true;step(1,'wait','等待非空','条件等待会在睡眠前原子地释放互斥锁，让生产者能够入队。')}
+  else{s.stock--;s.total++;step(1,'take','先消费一件','初始非空，无需等待。')}
+  s.stock++;step(0,'put','放入一件','在锁的保护下更新了队列长度。')
+  if(s.blocked&&d.notify){step(0,'signal','唤醒等待者','被唤醒的线程重新取得锁，在 while 中复查队列确实非空。');s.stock--;s.total++;s.blocked=false;step(1,'take','收到一件','检查通过后取走数据。')}
+  e('end',s.blocked?'有货却无人取':'消费完成',s.blocked?'缺少通知。本次调度中没有其他唤醒来源，消费者仍然睡眠。':'完成一次生产与消费，最终库存为 '+s.stock+'。')
+ }
+ return l
+}
+group('并发与同步','GitMerge','复现竞态、死锁与条件等待',{problem:field('问题','计数器','双锁','有界缓冲区'),safe:field('保护方式','普通读改写','互斥锁','原子加一'),order:field('T2 获取顺序','B → A','A → B'),retry:field('遇到冲突','阻塞等待','尝试后释放并退避'),stock:num('初始库存',0,2),notify:yes('入队后通知')},{problem:0,safe:0,order:0,retry:0,stock:0,notify:0},syncRun)
+lab('两个 ++ 只加了一','两个线程各加一次。用互斥锁包住完整的读改写，阻止丢失更新。','safe',{}, {safe:1},'实际值为 2|用锁保护临界区',(s,d)=>[s.total===2,d.safe===1],'先观察两个 load 读到什么，再选择互斥锁。','锁必须覆盖读取、计算和写回全过程。这里只重演一种交错，真实数据竞争可能产生更多结果。')
+lab('统计请求总数','只更新一个整数，选择无需显式互斥区的原子读改写。','safe',{safe:1},{safe:2},'计数器为 2|使用单变量原子操作',(s,d)=>[s.total===2,d.safe===2],'选择原子加一。','单次原子加一适合独立计数。跨两个账户维护总额不变时，需要更强的同步协议。')
+lab('ABBA 死锁','两笔相反方向的转账各需两把锁。禁止重试，修改获取顺序消除死锁。','order retry',{problem:1},{order:1},'两笔转账都完成|两线程遵守同一锁顺序，不重试',(s,d)=>[s.total===2,!!d.order&&!d.retry],'T1 固定先拿 A。让 T2 也先拿 A。','形成死锁需要互斥、占有并等待、不可抢占和循环等待。统一获取顺序破坏循环等待条件。')
+lab('拿不到就退避','旧代码要求 T2 先拿 B，不能修改顺序。让这次交错中 T2 主动释放 B。','order retry',{problem:1},{retry:1},'保留先 B 后 A|两笔交易完成',(s,d)=>[!d.order,s.total===2],'尝试加锁失败时释放第一把锁。','trylock 失败可先让其他线程前进。真实工程还需限制重试，避免活锁或饥饿。')
+lab('生产者与消费者','空缓冲，消费者先等待。生产者放入一件后，让消费者取走它。','stock notify',{problem:2},{notify:1},'从空库存开始，完成一次消费|最终为空且没有睡眠者',(s,d)=>[!d.stock&&s.total===1,!s.stock&&!s.blocked],'入队后发送条件通知，消费者醒来重新检查条件。','条件变量不存储库存。必须用同一把锁保护条件，用 while 重查条件以应对虚假唤醒和竞争。')
+lab('先有数据再等待','通知被禁用。安排一件初始库存，让消费者无需睡眠，生产结束时仍有一件。','stock notify',{problem:2,stock:0},{stock:1},'不依赖通知，立即取到一件|最终库存为 1',(s,d)=>[!d.notify&&s.total===1,s.stock===1],'先在缓冲区放入一件。','先检查谓词可以避免在已有数据时睡眠。这个特定顺序能运行，不代表生产者在一般情况下可以省略通知。')
+
+const modes=['022','027','077','002','000','007'],oct=n=>n.toString(8).padStart(3,'0')
+const perms=['---','--x','-w-','-wx','r--','r-x','rw-','rwx']
+function accessRun(d){
+ const bits=parseInt(modes[d.mask],8),base=d.dir?511:438,eff=base&~bits
+ const s={oct:oct(eff),effective:eff,cls:d.who,bits:0,ok:false,parent:d.parent,act:d.act,cut:0,dir:d.dir,request:oct(base),stage:0,mask:modes[d.mask]}
+ const [l,e]=tape(s)
+ e('create',d.dir?'新建目录':'新建普通文件','假定没有默认 ACL。调用请求 '+oct(base)+'，umask 清除 '+s.mask+' 中置位的权限。')
+ s.stage=1;e('umask','新对象的权限为 '+s.oct,'按位计算 mode & ~umask。掩码只能清除已有位，不能让普通文件凭空多出执行权。')
+ if(d.override){
+  s.oct=['','640','644','600','755','660','700','004'][d.override];s.effective=parseInt(s.oct,8);e('chmod','显式修改为 '+s.oct,'文件已建立，数字模式的 chmod 直接指定新权限，不再应用创建掩码。')
+ }
+ s.stage=2
+ if(![1,3,5,7].includes(d.parent)){e('EACCES','父目录不可搜索','访问已知名字也需要路径各级目录的 x 位。权限检查停在父目录。');return l}
+ e('lookup','父目录可穿过','本例已知完整路径，父目录 x 允许查找。只有 x 没有 r 时不能列出目录列表。')
+ s.stage=3;s.bits=(s.effective>>((2-d.who)*3))&7
+ e('match','匹配 '+['属主','属组','其他用户'][d.who]+' 类','命中一类就只看这一组三位。当前权限 '+perms[s.bits]+'，不会把几类权限相加。')
+ s.stage=4;s.ok=d.act===3?!!(d.parent&2):!!(s.bits&[4,2,1][d.act])
+ e(s.ok?'OK':'EACCES',s.ok?'本次操作允许':'本次操作拒绝',d.act===3?'删除文件名取决于父目录的 w 与 x。这里没有 sticky 位或其他附加限制。':'本次检查 '+['r','w','x'][d.act]+' 位。忽略 ACL、特权和挂载限制，只检查传统权限位。')
+ return l
+}
+group('权限与路径','KeyRound','逐层检查目录和文件访问',{mask:field('创建掩码 umask',...modes),dir:field('对象类型','普通文件','目录'),who:field('当前身份','属主','同组其他用户','其他用户'),parent:field('父目录对该用户的权限',...perms),override:field('创建后 chmod','保持原样','640','644','600','755','660','700','004'),act:field('操作','读文件 / 列目录','写文件','执行位 / 搜索目录','移除文件名')},{mask:0,dir:0,who:1,parent:5,override:0,act:0},accessRun)
+lab('协作组创建日志','新建普通文件。只让属主读写、同组成员读，拒绝其他人。仅调整创建掩码。','mask',{}, {mask:1},'创建后权限为 640|同组可读',s=>[s.oct==='640',s.ok],'0666 的用户位保持，清除组写和其他用户全部位。','0666 & ~0027 = 0640。按位清除而非直接做八进制减法。')
+lab('私有工作目录','创建仅自己可以列出和进入的目录。','mask dir',{who:0,act:2},{mask:2,dir:1},'目录权限为 700|属主有进入权限',(s,d)=>[!!d.dir&&s.oct==='700',s.ok],'目录通常请求 0777。清除后两组权限。','创建目录时 x 决定能否搜索或穿过。077 掩码使新目录为 700，新普通文件为 600。')
+lab('文件能读却打不开','同组成员知道文件名，文件已经是 640。要求可读取，但不能列出父目录或修改目录项。','parent',{parent:4,override:1},{parent:1},'该文件可读|父目录只授予必要权限',(s,d)=>[s.ok,d.parent===1],'对目录而言 r 负责列名字，x 负责按名字查找。','--x 足以让已知名字的路径解析继续。父目录没有 r 时不能随意枚举目录项。')
+lab('只读文件也能删除','文件为 644，当前用户不是属主。允许删除该名字，却不授予文件写权限，也不要授予目录列举权限。','parent override',{act:3,override:2},{parent:3},'文件保持 644 且可移除|目录仅有 wx',(s,d)=>[s.ok&&s.oct==='644',d.parent===3],'删除改变的是父目录中的名字。','在其他限制都不存在时，移除已知名字需要父目录 w 和 x。文件本身只读并不能阻止删除。')
+lab('创建可执行脚本','创建脚本后只让属主执行，其他人没有任何权限。本题只检查权限位。','mask override',{act:2,who:0},{override:6},'权限为 700|通过执行位检查',s=>[s.oct==='700',s.ok],'先创建，再用 chmod 设置 700。','普通文件的请求模式 666 本身不含 x，所以单独改变 umask 无法加执行位。实际执行还要有有效格式或解释器。')
+lab('身份匹配不会回退','文件权限 004。选择明明是属主却不被允许读取的身份，检查权限匹配顺序。','who override',{who:2,override:7},{who:0},'保持 004 并以属主访问|读取被拒绝',(s,d)=>[s.oct==='004'&&!d.who,!s.ok],'属主命中最高优先级，不能回退到 other。','此处不考虑特权和 ACL。实际授权应按属主、组和其他用户三个独立类别规划。')
+function storage(d){
+ const s={mode:d.mode,visible:'旧',disk:'旧',temp:'无',dir:false,newName:false,cost:0,dirty:0,version:'旧',crash:false,phase:0}
+ const [l,e]=tape(s)
+ e('open','磁盘已有完整的旧版','这是一个保守的崩溃结果示例。数据与目录项可独立持久化，假设未显式同步的更新不落盘。')
+ s.phase=1
+ if(d.mode===0){s.visible='半份';s.disk='空';s.version='半份'}
+ else{s.temp='半份'}
+ e('write','写入前半段',d.mode?'临时文件还没有替换正式路径，读者仍能读取完整旧版。':'直接截断后原地写入。此例选择了截断先落盘的可能顺序，并发读者会看到半份。')
+ s.partial=!d.mode
+ s.phase=2;s.dirty=2;if(d.mode)s.temp='新';else s.visible='新'
+ e('write','完整数据已进入页缓存','write 返回不等于数据持久化。此处每段代表一页，内存中有 2 个脏页。')
+ if(d.sync){
+  s.dirty=0;s.cost++;if(!d.mode)s.disk='新';else s.tempDisk=true
+  e('fsync(fd)','同步文件数据','假定文件系统和设备正确完成同步并返回成功。新内容已持久化，名字的改变还需另算。')
+ }
+ if(d.mode&&d.rename){
+  s.phase=3;s.visible='新';s.temp='无';s.newName=true
+  e('rename','在同一目录原子替换','新打开目标路径的读者看到完整新版。原先已打开的句柄仍可读取旧 inode。')
+ }
+ if(d.dirSync){
+  s.dir=true;s.cost++;if(s.newName)s.disk=s.tempDisk?'新':'空'
+  e('fsync(dir)','同步所在目录','把已经发生的目录项变动提交。本例中不会替你补做文件数据同步。')
+ }
+ s.before=s.visible
+ if(d.crash){s.phase=4;s.crash=true;s.visible=s.disk;s.temp='—';s.dirty=0;e('reboot','模拟掉电后重启','仅依据本模型已落盘的路径与数据恢复。目标显示为「'+s.visible+'」。这是可能结果之一，不能推出所有文件系统都会如此。')}
+ e('read','正式路径读到「'+s.visible+'」','按此模型同步调用 '+s.cost+' 次。'+(s.partial?'原地覆盖时读者见过中间状态。':'目标没有暴露半份数据。'))
+ return l
+}
+group('页缓存与持久化','HardDrive','复盘断电时数据和名字的差别',{mode:field('写入策略','原地截断覆盖','同目录写临时文件'),sync:yes('同步文件 fsync(fd)'),rename:yes('将临时文件 rename 到目标'),dirSync:yes('同步目录 fsync(dir)'),crash:yes('最后模拟掉电')},{mode:0,sync:0,rename:1,dirSync:0,crash:1},storage)
+lab('write 成功就安全吗','使用原地写入并保持掉电。让写完的两个数据页在本次重启后可读。','sync crash',{}, {sync:1},'模拟断电|恢复新版且同步文件',(s,d)=>[s.crash,!!d.sync&&s.visible==='新'],'给文件描述符调用 fsync。','write 常先修改内存页。close 也不能代替检查成功返回的 fsync。')
+lab('避免读取半份配置','暂时不模拟断电。让新打开的读者从旧版直接切换到完整新版。','mode rename',{crash:0,rename:0},{mode:1,rename:1},'没有暴露中间状态|正式路径最终可读新版',s=>[!s.partial,s.visible==='新'],'把新配置写到同一目录的临时文件，写完再替换。','成功的同文件系统 rename 对路径替换具有原子可见性，读者不会看见半成品。')
+lab('文件同步了，名字没了','先同步临时文件内容，替换正式路径后让新的目录项也能承受断电。','rename dirSync',{mode:1,sync:1},{dirSync:1},'已用 rename 替换名字|断电后能读取新版',s=>[s.newName,s.visible==='新'],'名字属于目录。替换完成后同步目录。','fsync 文件保证数据。目录项的持久性需要单独处理。此处假定服务器和设备兑现同步语义。')
+lab('只同步目录的代价','保留目录同步，检查为何不能跳过文件数据同步。要求两个阶段都成功。','sync dirSync',{mode:1,dirSync:1},{sync:1},'两项同步都已做|恢复完整新版',s=>[s.cost===2,s.visible==='新'],'先将文件内容落盘，再提交名字。','只同步父目录可能得到已经替换的路径和未持久化的数据。不同文件系统提供的隐含保证不同。')
+lab('暂存而不发布','正式版本必须仍是旧版。把新内容完整写入并同步到临时文件，等待审核后再发布。','rename sync',{mode:1,crash:0},{rename:0,sync:1},'临时内容完整并已同步|正式路径仍是旧版',s=>[!!s.tempDisk&&s.temp==='新',s.visible==='旧'],'准备阶段只写临时文件并同步文件内容。','暂存与发布分开，可以在切换前校验配置。本题无断电，未要求暂存文件名也持久。')
+lab('可靠更新配置文件','升级服务配置，任何读者都不应见到半份文件，重启后应得到新版。','mode sync rename dirSync',{rename:0},{mode:1,sync:1,rename:1,dirSync:1},'无半写暴露，执行原子替换|两项同步完成，掉电恢复新版',s=>[!s.partial&&s.newName,s.cost===2&&s.visible==='新'],'同目录暂存 → 同步内容 → rename → 同步目录。','还要处理短写、同步失败、所有权和异常清理。本实验只模拟成功调用与一种保守落盘顺序。')
+
+
+// Main drawing surface. Coordinates match the 720 × 318 viewBox.
+const cyan='#58e4c4',sky='#80bbff',gold='#ffca79',red='#ff9194',white='#f4f8ff',muted='#90a2bd',panel='#172941',base='#0b182c'
+const arr=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const box=(x,y,w,h,fill=panel,stroke='#324762',r=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>'
+const text=(x,y,t,color=white,size=15,anchor='middle',weight=550)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+escapeHTML(t)+'</text>'
+function wire(d,c=cyan,on=true){
+ return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.3" stroke-linejoin="round" opacity="'+(on?.6:.38)+'" marker-end="url(#arr)"/>'+(on?'<path d="'+d+'" stroke="'+c+'" stroke-width="2.5" fill="none" class="moving"/>':'')
+}
+const dot=(x,y,c,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const icon=(k,x,y,size=22,col=cyan)=>'<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'
+const node=(x,y,w,h,k,t,v,c=cyan)=>box(x,y,w,h,panel,c,12)+icon(k,x+14,y+15,19,c)+text(x+43,y+30,t,c,14,'start')+text(x+w/2,y+h-18,v,white,17)
+const chip=(x,y,w,t,c=cyan)=>box(x,y,w,27,c+'18',c+'66',6)+text(x+w/2,y+18,t,c,13)
+const lines=(x,y,w,name,v,c)=>text(x,y,name,muted,14,'start')+text(x+w,y,v,c||white,15,'end')
+function processGraph(s,d){
+ let exists=s.c!=='未创建',dead=['已回收','僵尸 Z'].includes(s.c)
+ function process(x,child){
+  const state=child?s.c:s.p,buf=child?s.cb:s.pb,id=child?4202:4201,col=child?(dead?gold:sky):cyan
+  return box(x,46,228,160,'#14263f',col+'a0',12)+
+   icon(child?'GitBranch':'Terminal',x+15,60,22,col)+text(x+48,76,child?'子进程':'父进程',white,16,'start',700)+chip(x+142,59,72,state,col)+
+   text(x+16,108,'PID '+id+'  /  '+(child?s.child:'logger'),col,15,'start')+
+   lines(x+16,139,194,'变量 x',(child?s.cv:s.pv)??'—')+
+   box(x+14,154,200,38,'#0b192d','#2e4562',6)+text(x+27,178,'stdio 缓冲',muted,14,'start')+
+   text(x+196,179,buf?'“OK”':'空',buf?gold:muted,16,'end')
+ }
+ return text(34,25,'USER   /   用户空间',muted,12,'start')+text(685,25,'变量所在页 × '+s.copies,muted,13,'end')+
+ wire('M149 206V268H250',cyan,!!s.out)+wire('M571 206V268H471',sky,exists&&!!s.out)+
+ wire('M263 123H453',sky,exists)+chip(306,106,108,'fork( )',sky)+text(360,157,exists?'返回 4202 / 0':'等待创建',muted,13)+
+ process(34,false)+'<g opacity="'+(exists?1:.35)+'">'+process(458,true)+'</g>'+
+ box(254,228,212,76,'#132839','#417778',10)+icon('FileText',268,240,20,cyan)+text(300,255,'log.txt',cyan,15,'start')+text(446,255,'fd 1',muted,13,'end')+text(360,287,s.out?'OK'.repeat(s.out):'（文件为空）',s.out?gold:muted,18)
+}
+const jobColor=[cyan,sky,gold]
+function gantt(s,d){
+ let w=625/Math.max(14,s.seq.length+1,d.a+6)
+ return text(30,33,'CPU 时间轴',white,16,'start')+text(688,33,'当前  t = '+s.time,cyan,16,'end')+
+ box(30,48,660,65,base,'#293d57')+text(47,101,0,muted,12)+s.seq.map((v,i)=>{
+  let x=47+i*w,col=jobColor[v]||muted;return box(x,59,w-2,25,col,col,3)+text(x+w/2,77,v<0?'·':'ABC'[v],base,13)+((i+1)%Math.ceil(s.seq.length/17)===0?text(x+w,101,i+1,muted,12):'')
+ }).join('')+text(32,142,'进程   /   剩余',muted,13,'start')+text(428,142,'到达',muted,13)+text(510,142,'首跑',muted,13)+text(588,142,'完成',muted,13)+text(660,142,'等待',muted,13)+s.jobs.map((j,i)=>{
+ let y=154+i*49,c=jobColor[i]
+ return box(30,y,660,41,s.run===i?'#223851':panel,s.run===i?c:'#2d435f',7)+text(55,y+26,j.id,c,18)+text(90,y+26,j.rem,white,16)+box(118,y+15,260,11,base,'none',4)+box(118,y+15,260*(1-j.rem/j.len),11,c,'none',4)+[j.arr,j.first,j.end,j.end===null?null:j.end-j.arr-j.len].map((n,k)=>text([428,510,588,660][k],y+26,n??'—',k===3?c:white,15)).join('')}).join('')
+}
+function pageGraph(s){
+ const w=Math.min(56,658/s.seq.length),off=(720-w*s.seq.length)/2,fw=Math.min(126,650/s.frames.length),fx=(720-fw*s.frames.length)/2
+ return text(30,29,'页号访问串',white,16,'start')+text(689,29,'F  缺页      H  命中',muted,13,'end')+
+ s.seq.map((v,i)=>{let x=off+i*w,c=s.out[i]==='H'?cyan:s.out[i]?gold:muted
+ return box(x+2,46,w-4,42,s.i===i?c:panel,s.i===i?c:'#354e6a',6)+text(x+w/2,73,v,s.i===i?base:white,17)+text(x+w/2,110,s.out[i]||'·',c,13)}).join('')+
+ (s.i>=0?wire('M'+(off+s.i*w+w/2)+' 120V144H'+(fx+s.slot*fw+fw/2)+'V171',s.out[s.i]==='H'?cyan:gold):'')+
+ s.frames.map((n,i)=>{let x=fx+i*fw,c=s.slot===i?(s.out[s.i]==='H'?cyan:gold):muted;return box(x+5,179,fw-10,86,panel,c,10)+text(x+fw/2,201,'页框 '+(i+1),c,13)+text(x+fw/2,244,n??'—',n===null?muted:white,32)}).join('')+
+ text(360,300,s.policy+'  ·  '+(s.victim===null?'本步没有换出页':'本步换出页 '+s.victim),muted,14)
+}
+function fileGraph(s){
+ let graph=wire('M199 65H491',cyan,s.base)+wire('M199 245H488',sky,s.fd)
+ if(s.kind===1)graph+=wire('M199 155H358V82H490',cyan)
+ if(s.kind===2)graph+=wire('M113 119V104',s.base?sky:red,s.base)+text(224,158,'路径 → report',s.base?sky:red,15,'start')
+ return graph+node(30,27,169,74,'File','目录项 1',s.base?'report':'已移除',s.base?cyan:muted)+node(30,118,169,74,'Link','目录项 2',!s.kind?'无':s.kind===2?'backup ↗':'backup',s.kind?sky:muted)+
+ node(30,209,169,74,'Terminal','进程句柄',s.fd?'fd 3':'关闭',s.fd?sky:muted)+text(339,235,'打开文件描述',s.fd?sky:muted,14)+
+ node(496,27,190,74,'Files','inode 731','硬链接 × '+s.links,s.allocated?cyan:muted)+
+ wire('M588 102V205',gold,s.allocated)+node(496,210,190,74,'HardDrive','文件数据',s.allocated?'8 KiB':'已释放',s.allocated?gold:muted)+text(343,299,'backup 读取结果   '+s.via,s.via==='悬空'?red:muted,14)
+}
+function pipeGraph(s){
+ return node(26,78,163,106,'ArrowRightFromLine','写进程',s.writerRun,s.writer?cyan:muted)+node(531,78,163,106,'ArrowRightToLine','读进程',s.readerRun,s.reader?sky:red)+
+ wire('M190 132H237',cyan,s.writer)+wire('M481 132H526',sky,!!s.reader)+
+ text(360,61,'内核管道缓冲区',white,17)+box(242,89,236,86,base,'#486380',13)+arr(s.cap,i=>{let w=212/s.cap,x=254+w*i;return box(x+3,104,w-6,55,s.buf[i]?'#145350':panel,s.buf[i]?cyan:'#34465c',7)+text(x+w/2,139,s.buf[i]||'·',s.buf[i]?cyan:muted,21)})+
+ text(360,203,'已用 '+s.buf.length+' / '+s.cap,muted,14)+chip(32,227,151,'写端引用 × '+s.writers,s.writers?cyan:muted)+chip(538,227,151,'读端引用 × '+s.readers,sky)+
+ (s.leak?wire('M256 242H499V176H526',gold)+chip(269,227,181,'仍持有写端副本',gold):'')+text(360,295,'read( )    →    '+s.code,s.code==='EOF'?cyan:gold,16)
+}
+function syncGraph(s){
+ let line=s.mode===1,stock=s.mode===2
+ return node(27,34,267,94,'Cpu','线程 T1',s.t[0],cyan)+node(426,34,267,94,'Cpu','线程 T2',s.t[1],sky)+
+ (line?arr(2,i=>{let k=s.locks[i],x=165+260*i,c=k<0?muted:jobColor[k];return wire('M'+(k===0?155:k===1?560:x+64)+' 131L'+(x+64)+' 198',c,k!==-1)+node(x,203,128,80,'Lock','锁 '+(i?'B':'A'),k===-1?'空闲':'T'+(k+1)+' 持有',c)})+(s.dead?wire('M245 130L484 198',red)+wire('M477 130L236 198',red)+chip(300,146,120,'循环等待',red):''):
+  wire('M160 130V244H252')+wire('M560 130V244H468',sky)+node(258,201,204,89,stock?'Archive':'Database',stock?'缓冲库存':'共享计数器',stock?s.stock+' / 2':s.total,gold)+
+  (stock?chip(292,147,136,s.blocked?'睡眠中':'可运行',s.blocked?gold:cyan):s.local.map((v,i)=>chip(i?482:88,151,147,'本地值  '+v,jobColor[i])).join('')))
+}
+function permissionGraph(s,d){
+ return node(28,28,186,78,'FilePlus','请求模式',s.request,sky)+text(242,76,'&',muted,22)+node(267,28,186,78,'Filter','掩码取反','~ '+s.mask,gold)+text(478,76,'=',muted,23)+node(506,28,186,78,'FileLock2','当前权限',s.stage?s.oct:'—',cyan)+
+ arr(3,i=>{let x=28+i*225,on=i===s.cls&&s.stage>=3;return box(x,139,214,85,on?'#133f42':panel,on?cyan:'#2e4562')+text(x+107,164,['属主','属组','其他用户'][i],on?cyan:muted,14)+text(x+107,204,s.stage?perms[+s.oct[i]].split('').join('  '):'—',white,24)})+
+ text(34,274,'父目录  '+perms[s.parent],muted,16,'start')+wire('M174 269H240',sky,s.stage>=2)+text(327,274,['读取','写入','执行 / 遍历','移除名字'][s.act],white,16)+wire('M416 269H494',sky,s.stage>=3)+chip(512,253,174,s.stage<2||s.stage===3?'检查中':s.ok?'允许':'拒绝',s.ok?cyan:s.stage===2||s.stage===4?red:muted)
+}
+function diskGraph(s){
+ return node(27,27,194,85,'FileText','正式路径',s.visible+'版',cyan)+node(27,198,194,85,'Files','临时路径',s.temp,sky)+
+ wire('M224 71H277',cyan,!s.mode)+wire('M224 239H277',sky,!!s.mode)+
+ box(283,27,160,256,panel,'#415675')+text(363,57,'页缓存',white,16)+arr(2,i=>box(303,82+i*62,120,46,s.dirty>i?'#58432d':base,s.dirty>i?gold:muted,6)+text(363,111+i*62,s.dirty>i?'脏页 '+(i+1):'无脏数据',s.dirty>i?gold:muted,14))+
+ text(363,235,'同步调用',muted,14)+text(363,261,s.cost+' 次',white,17)+
+ wire('M446 72H503',gold,!!s.cost)+wire('M446 240H503',sky,s.dir)+node(509,27,185,85,'HardDrive','恢复时可读',s.disk+'版',s.crash&&s.disk!=='新'?red:gold)+node(509,198,185,85,'Folder','目录 fsync',s.dir?'已完成':'未执行',s.dir?cyan:muted)+
+ (s.newName?chip(50,141,143,'原子替换完成',cyan):'')
+}
+const drawings=[processGraph,gantt,pageGraph,fileGraph,pipeGraph,syncGraph,permissionGraph,diskGraph]
+const meters=[
+ s=>[['子进程',s.c],['物理页',s.copies],['父进程 x',s.pv],['已输出',s.out+' 份']],
+ s=>[['当前时刻',s.time],['切换次数',s.switches],['平均周转',s.jobs.every(j=>j.end)?s.avg:'—'],['最大响应',s.jobs.every(j=>j.first!==null)?s.resp:'—']],
+ s=>[['命中',s.hits],['缺页',s.faults],['命中率',Math.round(100*s.hits/(s.i+1||1))+'%'],['换出页',s.victim??'—']],
+ s=>[['硬链接',s.links],['打开引用',+s.fd],['目录可达',s.links?'8 KiB':'0'],['空间占用',s.allocated?'8 KiB':'0']],
+ s=>[['写入阻塞',s.blocked],['剩余字节',s.buf.length],['已读取',s.read+' B'],['状态',s.code]],
+ s=>[['同步事件',s.events],['已完成值',s.total],['线程等待',s.blocked?'是':'否'],['死锁',s.dead?'是':'否']],
+ s=>[['请求',s.request],['umask',s.mask],['当前模式',s.stage?s.oct:'—'],['操作结果',s.stage===4||s.stage===2?s.ok?'允许':'拒绝':'—']],
+ s=>[['正式版本',s.visible],['脏页',s.dirty],['同步调用',s.cost],['恢复结果',s.crash?s.disk:'—']]
+]
+
+
+const articles=[]
+function lesson(id,title,intro,code,steps,why,trap,ref,ask,options,answer,explain){
+ articles.push({id,title,intro,code,steps:steps.split('|'),why,trap,ref,ask,options:options.split('|'),answer,explain})
+}
+lesson(0,'一行 printf，两份日志','把程序输出重定向到文件后，一条初始化消息出现两次。先区分 libc 的用户态缓冲与内核中的打开文件描述。','printf("OK");    // 假定全缓冲\n// 在此试加 fflush(stdout);\npid_t p = fork();\nif (p == 0) exit(0);\nif (p > 0) waitpid(p, NULL, 0);\nfflush(stdout);','初始不刷新。单步到 fork，父子都带着还没写出的 OK。子进程返回 0，父进程得到子 PID。|子进程正常退出刷新一次。父进程等待后又刷新一次，文件含 OKOK。记下输出份数。|打开 fork 前刷新，重新运行。此时 fork 前就写出 OK，两个缓冲在复制时都为空。','printf 是库函数。需要提交数据时，库才会通过 write 等系统调用进入内核。fork 之后两份内存中的缓冲彼此独立，描述符却引用同一个打开文件描述。','示意代码省略错误处理，假定单线程、写入成功和给定调度。终端常采用行缓冲，换行可能提前刷新。实际程序共享同一输出流时应遵守 POSIX 句柄协调规则，通常先刷新。','fork(2) · fflush(3) · _exit(2) · stdio(3)','父进程先 fflush，随后两边都没有新输出，最终有几份 OK？','0 份|1 份|2 份',1,'提交给内核的数据只写了一次。之后复制的是空缓冲。')
+lesson(4,'从 fork 到 exec，进程到底复制了什么','父进程 x = 7，子进程写入 42。为什么看起来地址相同，数值却不同？','int x = 7;\nif (fork() == 0) { x = 42; _exit(0); }\nwait(NULL);\n// 父进程读取 x','选择私有映射，停在 store。此时本例追踪的那一页从共享一份变成两份，父 7、子 42。|换成共享映射再运行。写入的是同一份底层存储，父进程等待后看到 42。|打开自由实验并启用 execve。观察 PID 延续、原来的子进程变量消失。','常见 Linux fork 实现先复制页表结构，私有页可通过写保护触发写时复制。成功的 execve 替换进程映像。退出时地址空间释放，父进程尚未收集的退出状态可形成僵尸。','示例中的普通局部变量属于私有内存。共享版本须在 fork 前建立 MAP_SHARED 映射并把 x 放进去。相同虚拟地址无法证明物理页相同。','mmap(2) · execve(2) · waitpid(2)','子进程成功 execve 后，哪项通常保持不变？','旧程序的栈|旧的堆内容|进程 PID',2,'execve 替换程序映像，进程身份延续。')
+lesson(6,'打印机队列里的护航效应','三项 CPU 作业同时到达，耗时分别为 8、4、2 格。以完成时刻减到达时刻计算周转时间。','FCFS  AAAAAAAABBBBCC\nSJF   CCBBBBAAAAAAAA','先按 FCFS 跑完。完成时刻为 8、12、14，平均周转 34/3 ≈ 11.33。|切换 SJF，按 C、B、A 完成，时刻为 2、6、14，平均周转 22/3 ≈ 7.33。|比较末尾指标。两次总用时都是 14，变的是等待分配。','同一批作业，相邻的长短作业交换顺序会改变排在后面的那一个要等多久。已知服务时间、同时到达且无额外开销时，短作业先行可降低平均等待。','真实系统一般不知道下一段 CPU 运行时长。现代 Linux 普通公平调度使用虚拟运行时间等信息，新内核逐步采用 EEVDF。教材 SJF 仅作策略对照。','sched(7) · Linux 内核文档 Scheduler / EEVDF','SJF 中 A 等待几格才开始？','6|8|14',0,'A 之前是 2 格的 C 和 4 格的 B。')
+lesson(9,'时间片越短，终端越快吗','终端要尽早回应键盘，又要给后台留出计算时间。观察相邻任务切换的代价。','响应 = 首次运行 − 到达\n周转 = 完成 − 到达\n本例等待 = 周转 − CPU 服务时间','时间片取 1，切换成本 1。每次切换都要额外付出相当于一个时间片的成本。|改为 2，A 先运行两格，切换花一格，B 再运行两格，再切换一格。C 在 t = 6 首次运行。|继续改为 4，观察首响恶化。记录不同设置的切换次数、总时间与最慢响应。','系统从用户态陷入内核，并不必然切换到另一个进程。真正的任务切换要保存和恢复执行上下文，还可能改变缓存行为。','此处只有单核 CPU、固定切换成本、无 I/O。Linux SCHED_RR 是实时调度策略，同优先级任务轮转，不代表普通进程都按固定时间片运行。','sched(7) · sched_rr_get_interval(2)','这组任务的计算量恒为 14，若另发生 5 次每次一格的切换，总耗时是多少？','14|19|24',1,'本例没有等待外设，14 + 5 = 19。')
+lesson(12,'Belady 反常现象的 12 次访问','增加内存为什么反而多一次缺页？同一串访问分别使用三框和四框，命中时不刷新 FIFO 顺序。','页号   1 2 3 4 1 2 5 1 2 3 4 5\n三框   F F F F F F F H H F F H\n四框   F F F F H H F F F F F F','先用三框，点运行到底并记住结果。9 次缺页，3 次命中。|换四框，回看第 5、6 次访问。1 和 2 命中，却仍是最老的两页。|第 7 次访问 5，四框淘汰 1。接下来的 1、2 又缺页，最后共 10 次。','FIFO 的小容量驻留集未必包含于同一时刻的大容量驻留集。标准 LRU 具有栈包含性质，对同一访问串增加容量不会发生这种反常现象。','真实 Linux 回收算法随内核版本、访问情况与配置变化，可能使用多代 LRU。这里的 F 指教学缺页，并不表示每次都从磁盘读取。','getrusage(2) · 内核文档 Multi-Gen LRU','第 7 次访问 5 时，四框 FIFO 淘汰谁？','页 1|页 2|页 4',0,'前两次命中没有更改装入顺序。')
+lesson(16,'按行还是按列，局部性差多少','先假定每个页号代表一块数据。同样的 12 次读取，换一个处理顺序就可能减少 8 次缺页。','轮流  1 2 3 4 1 2 3 4 1 2 3 4\n分块  1 1 1 2 2 2 3 3 3 4 4 4','选两框 LRU。轮流访问时，重访一页前已经用过另外三页，12 次都缺页。|把相同页号排到一起。每页只有第一次缺页，合计 4 次。|改成四框重新比较。此时整组都能留在内存里。','CPU 先用虚拟地址查询转换缓存 TLB。未命中时还可以通过页表得到有效映射。缺页异常由内核区分按需分配、写时复制、载入文件页或非法访问等情况。','TLB 未命中、Cache 未命中、缺页是不同事件。调整实际循环前还要检查依赖关系、行主序布局与页大小。','proc_pid_maps(5) · getrusage(2) · mmap(2)','TLB 未命中是否一定要读磁盘？','一定|只要页大于 4 KiB 就要|不一定，页表项可能有效',2,'转换缓存缺失不等于物理页不在内存。')
+lesson(18,'硬链接能当备份吗','report 和 backup 是同一目录下的两个名字。试着从目录项一直追踪到数据块。','ln report backup\nls -li\nrm report\ncat backup','选择硬链接，保留两个名字。两者的 inode 都是 731，链接数变为 2。|删除 report 后，链接数回到 1。backup 仍能读出 8 KiB。|换成 ln -s 的软链接，删除目标后，backup 本身还在，查找目标却失败。','硬链接是另一个目录项，指向相同 inode。软链接存储路径，解析时再查目标。在命令沙盒中也可执行上面四行。','通过硬链接改写或截断文件也会影响另一个名字。硬链接不能跨文件系统，独立备份需要另外保存数据。','link(2) · symlink(7) · inode(7)','从 backup 覆盖写入原 inode，report 会怎样？','保留旧内容|读到新内容|变成软链接',1,'两个名字读取同一文件对象。')
+lesson(20,'日志删了，df 为何不降','日志服务保留一个打开的文件描述符。管理员删除旧名字后，目录统计已经减少，磁盘空间却仍然被占用。','fd = open("report", O_RDONLY);\nunlink("report");\nread(fd, buffer, size);\nclose(fd);','删除前打开 fd 3，不留备用链接。观察链接数和打开引用同时变为 1。|unlink 后目录可达数据为 0，fd 仍可取到 8 KiB。|再启用关闭 fd 的选项，验证原数据可以释放。','fd 是每个进程表中的小整数，指向打开文件描述。目录扫描从名字出发，磁盘分配器还要考虑内核对象的其他引用。','这里仅比较一个文件的数据量。实机 df 和 du 还受保留块、稀疏文件、快照、映射、挂载边界和统计单位影响。生产服务应通过支持的日志重开或轮转机制处理。','open(2) · unlink(2) · proc_pid_fd(5)','进程已经打开日志，unlink 后最常见的状态是什么？','名字消失，旧 fd 可读|fd 马上失效|系统自动终止进程',0,'路径的生命期和打开引用的生命期不同。')
+
+lesson(24,'一条管道为什么读不完','生产者写完 ABC 并退出，读者却迟迟不返回。顺着文件描述符表清点读端和写端。','pipe(p); fork();\n生产者  close(p[0]) → write → close(p[1])\n消费者  close(p[1]) → read 循环 → close(p[0])','保留读者继承的写端。生产者关闭自己的写端后还有一份引用。|读者取完 3 字节，下一次 read 因管道空、仍有写端而等待。切换非阻塞会得到 EAGAIN。|让读者先关闭不用的写端。读完余下的 3 字节后，再次 read 返回 0。','命令行管线通常用 pipe、fork 和 dup2 把一个进程的标准输出接到另一个的标准输入。shell 和子进程都应清理多余端点。','这里直接跟踪字节，不给 wc 传换行。wc -l 统计换行符数量，ABC 本身没有换行。不要把 read 返回 0 和读到字节值 0 混淆。','pipe(7) · dup2(2) · read(2)','写端全部关闭，缓冲区还有两个字节。读者请求一个字节会怎样？','立即 EOF|先取得一个字节|一定阻塞',1,'EOF 还要求缓冲已空。')
+lesson(27,'生产者太快，缓冲区能救多久','把内核管道缩小成两个教学槽位，让生产者先尝试连续送入 A、B、C、D。','容量 2    AB → 读 A → BC → 读 B → CD\n读端继续取得 C、D，最后得到 EOF','容量调成 2。写完 AB 后，写 C 前发生第一次等待。|消费者取走 A，再写入 C。写 D 时又要等待读者腾出空间。|关闭所有写端。剩余数据仍然可读。改成容量 4 后，本轮不需要等待。','就绪通知允许进程在条件满足时继续运行。poll、epoll 能同时关注许多描述符。读就绪也可能意味着 EOF，必须根据 read 的返回值决定下一步。','这里每次写 1 字节。Linux 的 PIPE_BUF 是原子写入保证的边界，管道总容量则是另一件事。大写入可能分段，普通管道也不保留消息边界。','pipe(7) · poll(2) · epoll(7)','写入端长期快于读端，增大有限缓冲区会怎样？','只能推迟填满|永久消除背压|读者会自动变快',0,'长期净流入为正时，有限缓冲迟早会满。')
+lesson(30,'两个线程各加一，结果却是 1','把一次递增拆解为读、改、写。用指定的交错顺序重现丢失更新。','T1  读 0          写 1\nT2        读 0          写 1\n共享值最后为 1','普通模式逐步运行，观察两个线程的局部值何时都变成 0。|改成互斥锁，先完成整个 T1 更新，再由 T2 读取 1，结果为 2。|自由实验改成原子加一。比较事件数量，想一想两种保护各能覆盖哪些操作。','未竞争的用户态锁可能通过原子指令直接取得。常见实现遇到竞争时可借助 futex 等待和唤醒，避免持续占用 CPU。','这是交错教学模型。真实 C/C++ 非原子变量上的无同步数据竞争属于未定义行为。volatile 不能代替线程同步。','pthreads(7) · futex(2) · pthread_mutex_lock(3p)','两个余额要在同一笔转账内保持总额恒定，哪种方式能保护整个操作？','只让加法变成原子操作|把余额声明为 volatile|用同一互斥协议保护更新和一致读取',2,'多个共享量的不变量需要完整的同步协议。')
+lesson(32,'两笔转账卡在 ABBA 死锁','一个线程从 A 转向 B，另一个从 B 转向 A。若都先锁住自己的转出账户，会发生什么？','T1  lock(A) → 等待 B\nT2  lock(B) → 等待 A\n统一规则  先锁小编号，再锁大编号','保持相反加锁顺序，单步看到两条等待边构成回路。|改成双方都先申请 A。T2 等待时没有占用 B，T1 便可以完成。|在自由实验里恢复相反顺序并启用退避。观察尝试失败时先释放已持有锁的效果。','经典死锁需要互斥、持有并等待、不可抢占、循环等待同时成立。全局一致的锁顺序阻断了最后一项。','同时退避又同时重试可能产生活锁。生产者消费者遇到条件变量等待时，也要在同一锁下用 while 重查条件，通知不等于已经取得资源。','pthread_mutex_trylock(3p) · pthread_cond_wait(3p)','统一按账户编号递增获取锁，主要破坏哪个条件？','互斥|循环等待|临界区存在',1,'沿等待关系只能指向更大的锁编号，无法绕回起点。')
+lesson(36,'新建文件为什么通常是 644','同一个 shell 创建普通文件和目录，结果分别为 644 和 755。不同的是应用请求的权限位。','umask 022\n普通文件  0666 & ~0022 = 0644\n目录      0777 & ~0022 = 0755','采用 022，检查 666 中已被清除的组写和其他用户写权限。|改成 027。组保留读取，其他用户权限全部清除，文件成为 640。|自由实验切换为目录，结果变成 750。关注搜索目录需要的 x 位。','掩码只会清除请求中原有的位。创建后显式 chmod 数字模式可以设置执行位。权限检查按身份选择对应的三位。','不能使用简单减法。例子假定没有默认 ACL，实际父目录默认 ACL 会影响新对象的权限。','umask(2) · open(2) · acl(5)','请求 0666 且 umask 为 0077，普通文件的权限是多少？','0600|0700|0660',0,'所有组和其他用户位被清掉，属主原本没有执行位。')
+lesson(38,'文件明明能读，却报 Permission denied','已知 /srv/team/report 的完整路径，文件对组可读，但组在 team 目录上只有 r，没有 x。','目录 r   枚举名字\n目录 x   按名字搜索\n目录 wx  创建或删除目录项的基本条件','父目录选择 r--，观察访问停在路径查找。|换成 --x。已知文件名可以继续查找，不能直接列举目录内容。|到下一关，在没有 sticky 位的假设下给目录 -wx，验证能删除一个只读文件名。','VFS 从根或当前目录逐级解析路径，再根据目标对象和操作做权限检查。中间任何一级目录不可搜索，都可能导致 EACCES。','实机还要检查 ACL、只读挂载、sticky 位以及安全模块限制等。盲目开放所有权限会扩大访问范围。','path_resolution(7) · access(2) · unlink(2)','仅需要按已知文件名读取，不允许列出目录，父目录最小权限是什么？','r--|rw-|--x',2,'在文件本身可读且其他目录也可搜索的前提下，仅需 x。')
+lesson(42,'write、fflush、fsync 分别做什么','监控程序显示保存成功，突然断电后却没有完整内容。把用户缓冲、内核页缓存和持久化设备分开看。','应用缓冲 → fflush → 内核页缓存\n内核脏页 → fsync(fd) → 持久化存储','原地覆盖，暂不执行同步，停在两页数据进入缓存的事件。|模拟一次保守的掉电顺序。截断已生效、数据没落盘，重启看到空内容。|加入文件同步，等待成功返回，再比较重启后读到的结果。','对于 stdio 输出，数据可能尚在用户态。应先检查 fflush 返回值，再在合适的文件描述符上调用 fsync，并处理错误。','未同步不代表一定丢失。内核可能异步回写。演示选择一个可能的失败顺序，设备还需正确兑现刷新语义。','write(2) · fflush(3) · fsync(2)','日志仍在用户态缓冲时，直接调用底层 fd 的 fsync 能保证这些字节落盘吗？','能|不能|仅多核系统上可以',1,'这些字节尚未交给内核。')
+lesson(47,'怎样可靠地更新配置文件','设计一次服务配置发布，既不让并发读者见到半份内容，也希望掉电重启后能找到新版。','同目录临时文件 → 完整写入\nfsync(临时文件) → rename(临时名, 正式名)\nfsync(父目录)','先原地覆盖，观察已经打开目标路径的读者可能看到中间状态。|换成同目录暂存，先同步内容，再原子替换名字。此时新打开的读者能立即看到新版。|模拟断电，对比同步与不同步目录的结果。核对数据和名字两个条件。','成功的同文件系统 rename 解决名字替换的原子可见性。持久化还要考虑目录项。原先打开的 fd 仍然引用旧 inode。','真实程序须处理短写、参数校验、权限继承、错误清理和设备异常。跨文件系统重命名可能返回 EXDEV。','rename(2) · fsync(2) · openat(2)','已经换名，原先持有旧 fd 的读者会自动切换到新版吗？','不会，需重新打开|一定会|仅在新文件更大时会',0,'原 fd 指向旧文件对象，名字发生切换不会重定向现有引用。')
+
+
+// Pure in-memory exercise filesystem. All output is placed in text nodes.
+const shellTasks=[
+ ['读事件日志','统计 events.log 中包含 ERROR 的行数。','grep ERROR events.log | wc -l','grep 按子串保留整行，wc -l 按换行符计数。日志中有两条错误记录。',x=>x.out.trim()==='2'&&x.ops.includes('grep')&&x.ops.includes('wc')],
+ ['统计不同的服务','把 services 排序去重，再统计不同服务数。','sort services | uniq | wc -l','uniq 只压缩相邻重复项。先用 sort 让相同内容靠在一起。',x=>x.out.trim()==='3'&&['sort','uniq','wc'].every(o=>x.ops.includes(o))],
+ ['第二个名字','为 report 建立名为 backup 的硬链接。用 ls -li 比较 inode。','ln report backup','相同 inode 意味着数据和权限也共享。单独删除一个名字不会删除另一个。',x=>x.same('report','backup')],
+ ['验证悬空链接','创建指向 report 的软链接 shortcut，然后删除 report。','ln -s report shortcut\nrm report','ls -li 能显示 shortcut，但 cat shortcut 会因目标名消失而失败。',x=>x.entry('shortcut')?.target==='report'&&!x.entry('report')],
+ ['只给组读权限','把 events.log 的模式设为 640。','chmod 640 events.log','6 是读写，4 是只读，0 不授予任何权限。可用 stat 复核。',x=>x.entry('events.log')?.mode===416],
+ ['新文件默认权限','把 umask 设为 027，然后用 touch 新建 config。','umask 027\ntouch config','0666 & ~0027 得 0640。只修改 umask 不会改变已存在的文件。',x=>x.mask===23&&x.entry('config')?.mode===416],
+ ['保存筛选结果','把 events.log 中的两条 ERROR 原文写入 errors 文件，保留换行。','grep ERROR events.log > errors','重定向改变数据去向。再次用 > 会覆盖文件，>> 会追加。',x=>x.entry('errors')?.body==='ERROR disk\nERROR queue\n'],
+ ['建立工作目录','在当前目录创建 work，把 report 复制成 work/log，内容相同且 inode 不同。','mkdir work\ncp report work/log','cp 新建文件时产生独立的 inode。修改副本不会改变原文件。',x=>x.entry('work/log')?.body==='sensor 26\n'&&!x.same('report','work/log')]]
+let terminal=null,exercise=0,historyAt=0,commandHistory=[]
+const homeDir='/home/lab'
+const shellHelp='虚拟命令（仅支持下列子集）\n位置  pwd · cd [目录] · ls [-li] [路径] · whoami\n文件  cat · stat · touch · mkdir · cp · ln [-s] · rm · echo\n权限  umask [三位八进制] · chmod 三位八进制 文件\n文本  grep 字面文本 [文件] · sort · uniq [-c] · wc -l · head · tail\n连接  | 管道，> 覆盖，>> 追加，支持简单引号。每行执行一条管线。\n工具  help · clear · history · 上下键选择记录\n默认以属主身份练习，目录仅模拟路径查找，不模拟完整身份、ACL、进程或后台任务。'
+function virtualFS(){
+ const files=new Map(),history=[]
+ let cwd=homeDir,id=730,mask=18
+ const fail=t=>{throw Error(t)},parent=p=>p.slice(0,p.lastIndexOf('/'))||'/'
+ function norm(s,dir=cwd){
+  if(!s)fail('缺少路径')
+  if(s==='~')return homeDir
+  let a=[]
+  for(let v of (s.startsWith('/')?s:dir+'/'+s).split('/')){if(!v||v==='.')continue;if(v==='..')a.pop();else a.push(v)}
+  return '/'+a.join('/')
+ }
+ function get(p,follow=true,n=0){
+  let x=files.get(p)
+  if(!x)fail('找不到 '+p)
+  if(n>10)fail('链接层数超限')
+  return x.target&&follow?get(norm(x.target,parent(p)),true,n+1):x
+ }
+ function create(p,body='',dir=false,target=''){
+  if(files.size>=96)fail('已到 96 项教学上限')
+  if(files.has(p))fail('路径已存在 '+p)
+  if(p!=='/'&&!get(parent(p)).dir)fail('上级不是目录')
+  let n={id:id++,dir,body,target,mode:target?511:((dir?511:438)&~mask)}
+  files.set(p,n);return n
+ }
+ for(let d of ['/','/home',homeDir])create(d,'',true)
+ create(norm('events.log'),'INFO boot\nERROR disk\nINFO start\nWARN idle\nERROR queue\n')
+ create(norm('services'),'web\nsensors\nweb\ndb\nsensors\n')
+ create(norm('report'),'sensor 26\n')
+ const refs=x=>[...files.values()].filter(a=>a===x).length
+ const entry=s=>files.get(norm(s,homeDir)),same=(a,b)=>!!entry(a)&&entry(a)===entry(b)
+ const read=s=>{let n=get(norm(s));if(n.dir)fail('不能读取目录');if(!(n.mode&256))fail('属主无读取权限');return n.body}
+ const save=(p,txt,append=false)=>{let n=files.has(p)?get(p):create(p);if(n.dir||!(n.mode&128))fail('无法写入');if(txt.length+n.body.length>32768)fail('虚拟文件长度超限');n.body=(append?n.body:'')+txt}
+ function execute(args,input){
+  let [cmd,...a]=args
+  const f=a[0],path=()=>norm(f),data=(i=0)=>a.length>i?a.slice(i).map(read).join(''):input
+  const rows=s=>s?s.replace(/\n$/,'').split('\n'):[],join=v=>v.length?v.join('\n')+'\n':''
+  if(cmd==='pwd')return cwd+'\n'
+  if(cmd==='help')return shellHelp+'\n'
+  if(cmd==='history')return join(history)
+  if(cmd==='whoami')return 'lab\n'
+  if(cmd==='echo')return a.join(' ')+'\n'
+  if(cmd==='cd'){let p=norm(f||homeDir);if(!get(p).dir)fail('需要目录');cwd=p;return ''}
+  if(cmd==='ls'){
+   const flags=a.filter(t=>t[0]==='-').join(''),p=norm(a.find(t=>t[0]!=='-')||'.')
+   const list=get(p,false).dir?[...files.keys()].filter(k=>parent(k)===p&&k!==p).sort():[p]
+   return join(list.map(k=>{let x=get(k,false);return (flags.includes('i')?x.id+'  ':'')+(flags.includes('l')?(x.dir?'d':x.target?'l':'-')+[...oct(x.mode)].map(i=>perms[i]).join('')+'  '+refs(x)+'  lab  ':'')+k.split('/').pop()+(x.target&&flags.includes('l')?' → '+x.target:'')}))
+  }
+  if(cmd==='cat')return data()
+  if(cmd==='stat'){let x=get(path(),false);return 'inode '+x.id+'   links '+refs(x)+'   mode '+oct(x.mode)+'   '+(x.dir?'目录':x.target?'软链接 → '+x.target:'普通文件')+'\n'}
+  if(cmd==='grep'){if(f===undefined)fail('需要匹配文本');return join(rows(data(1)).filter(x=>x.includes(f)))}
+  if(cmd==='wc'){let t=data(f==='-l'?1:0);return (f==='-l'?'':(t.match(/\S+/g)||[]).length+' words  ')+(t.match(/\n/g)||[]).length+'\n'}
+  if(cmd==='sort')return join(rows(data()).sort())
+  if(cmd==='head'||cmd==='tail')return join(cmd==='head'?rows(data()).slice(0,10):rows(data()).slice(-10))
+  if(cmd==='uniq'){let list=[];for(let x of rows(data(f==='-c'?1:0))){if(list.at(-1)?.x===x)list.at(-1).n++;else list.push({x,n:1})}return join(list.map(x=>(f==='-c'?x.n+' ':'')+x.x))}
+  if(cmd==='touch'){if(!files.has(path()))create(path());return ''}
+  if(cmd==='mkdir'){create(path(),'',true);return ''}
+  if(cmd==='cp'){let txt=read(f),p=norm(a[1]);if(files.has(p)&&get(p)===get(path()))fail('目标与源文件相同');save(p,txt);return ''}
+  if(cmd==='ln'){
+   const sym=f==='-s',source=a[+sym],p=norm(a[1+sym])
+   if(!source||files.has(p)||!get(parent(p)).dir||files.size>=96)fail('请检查源和目标位置')
+   if(sym)create(p,'',false,source)
+   else{let x=get(norm(source),false);if(x.dir)fail('不允许目录硬链接');files.set(p,x)}
+   return ''
+  }
+  if(cmd==='rm'){if(get(path(),false).dir)fail('练习只支持移除文件名');files.delete(path());return ''}
+  if(cmd==='umask'||cmd==='chmod'){
+   if(!f&&cmd==='umask')return '0'+oct(mask)+'\n'
+   if(!/^0?[0-7]{3}$/.test(f))fail('使用三位八进制权限')
+   if(cmd==='umask')mask=parseInt(f,8);else get(norm(a[1])).mode=parseInt(f,8)
+   return ''
+  }
+  fail('此教学命令未实现。输入 help 查看范围。')
+ }
+ function run(line){
+  if(!line.trim())return ''
+  if(line.length>400)fail('命令过长')
+  history.push(line);if(history.length>40)history.shift()
+  let ts=line.match(/"[^"]*"|'[^']*'|>>|>|\||[^\s"'|>]+/g)||[]
+  if((line.match(/"/g)||[]).length%2||(line.match(/'/g)||[]).length%2)fail('请检查引号配对')
+  const clean=t=>/^["']/.test(t)?t.slice(1,-1):t
+  let out='',target,op,ops=[],args=[]
+  let k=ts.findIndex(t=>t==='>'||t==='>>')
+  if(k>=0){if(k!==ts.length-2)fail('重定向只可放在末尾');target=norm(clean(ts[k+1]));op=ts[k];ts=ts.slice(0,k)}
+  for(let t of [...ts,'|']){
+   if(t!=='|'){args.push(clean(t));continue}
+   if(!args.length)fail('管道两侧都需要命令')
+   ops.push(args[0]);out=execute(args,out);args=[]
+   if(out.length>65536)fail('输出过长，请减少输入文件')
+  }
+  if(target){save(target,out,op==='>>');out=''}
+  return {out,ops,mask,entry,same}
+ }
+ return {run,files,get cwd(){return cwd},get mask(){return oct(mask)},refs}
+}
+function shellPage(n=exercise,reset=false){
+ leaveLab();page='shell';exercise=n
+ if(!terminal||reset){terminal=virtualFS();commandHistory=[];historyAt=0;terminal.lines=[]}
+ header();let t=shellTasks[n]
+ $('content').className='sandbox'
+ $('content').innerHTML='<div class="row title"><h1>命令沙盒</h1>'+btn('shellReset','重置虚拟目录','RotateCcw','quiet')+'</div><div class="shellGrid"><div><div class="console"><div class="row"><b>'+ico('Terminal')+' lab@linux</b><small>内存模拟 · 不访问本机</small></div><pre id="stdout"></pre><form id="cmd"><b id="cwd"></b><input autocomplete="off" autocapitalize="off" id="command" aria-label="命令" maxlength="400" spellcheck="false"><button class="primary">执行</button></form></div><div class="log"><div class="row">'+heading('FolderOpen','虚拟目录')+'<small id="mask"></small></div><div id="files"></div></div></div><aside id="practice">'+heading('Terminal','命令练习')+'<p>切换练习会重置虚拟目录。练习单独记录完成状态。</p><select id="challenge">'+shellTasks.map((v,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+(exercises.has(i)?'✓ ':'')+pad(i+1)+'  '+v[0]+'</option>').join('')+'</select><p>'+t[1]+'</p><div id="cmdResult"></div><details><summary>查看逐行演示</summary>'+t[2].split('\n').map((line,i)=>btn('input:'+i,escapeHTML(line),'Copy','soft wide')).join('')+'<p>点击命令填入输入框，按回车运行。多行请依次执行。</p></details><div class="learn"><b>原理</b><p>'+t[3]+'</p></div>'+btn('shellHelp','查看命令列表','BookOpen','quiet wide')+btn('shellNext','下一项练习','ArrowRight','primary wide')+'</aside></div>'
+ $('cmd').onsubmit=e=>{e.preventDefault();runLine($('command').value)}
+ $('challenge').onchange=e=>shellPage(+e.target.value,true)
+ drawTerminal();window.scrollTo(0,0)
+}
+function runLine(line){
+ if(!line.trim())return
+ let f=terminal,log=f.lines
+ commandHistory.push(line);historyAt=commandHistory.length
+ log.push('lab:'+f.cwd+' $ '+line)
+ if(line.trim()==='clear')log.length=0
+ else try{
+  const r=f.run(line)
+  if(r.out)log.push(r.out.slice(0,3000).trimEnd())
+  if(shellTasks[exercise][3]&&shellTasks[exercise][4](r)){
+   exercises.add(exercise);persist();$('cmdResult').innerHTML='<div class="tip pass">已完成本项练习</div>';toast('命令练习完成')
+  }
+ }catch(e){log.push('提示  '+e.message)}
+ $('command').value='';drawTerminal();$('command').focus()
+}
+function drawTerminal(){
+ const f=terminal
+ $('stdout').textContent='虚拟终端，输入 help 查看命令。试试 ls -li 或 cat events.log。\n\n'+f.lines.slice(-100).join('\n')
+ $('stdout').scrollTop=$('stdout').scrollHeight
+ $('cwd').textContent=f.cwd+' $'
+ $('mask').textContent='umask '+f.mask
+ $('files').innerHTML='<div class="fileRow"><b>inode</b><b>名称</b><b>权限</b><b>链接</b></div>'+[...f.files].filter(([p])=>p!=='/'&&p!=='/home'&&p!==homeDir).map(([p,x])=>'<div class="fileRow"><span>'+x.id+'</span><b>'+escapeHTML(p.replace(homeDir+'/','')+(x.dir?'/':x.target?' → '+x.target:''))+'</b><span>'+oct(x.mode)+'</span><span>'+f.refs(x)+'</span></div>').join('')
+}
+
+
+const $=id=>document.getElementById(id),escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>('0'+n).slice(-2)
+const ico=(k,size=18)=>'<svg class="ico" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.85" aria-hidden="true">'+IC[k]+'</svg>'
+const btn=(act,name='',k='',cls='',title='')=>'<button type="button" data-do="'+act+'" class="'+cls+'" '+(title?'title="'+title+'" aria-label="'+title+'"':'')+'>'+(k?ico(k):'')+name+'</button>'
+const heading=(k,t)=>'<h3>'+ico(k)+' '+t+'</h3>'
+let index=0,page='labs',config,course,cur,timeline,step=0,rate=1,clock=null,free=false,mark=null,results=null,hint=false,openCat=0,libCat=-1,currentArt=0,handles={},expired,expanded=false
+let saves={}
+try{saves=JSON.parse(localStorage.getItem('linuxWorkshop.v1')||'{}')||{}}catch{}
+const wins=new Set(saves.w||[]),passed=new Set(saves.p||[]),exercises=new Set(saves.e||[])
+function persist(){try{localStorage.setItem('linuxWorkshop.v1',JSON.stringify({w:[...wins],p:[...passed],e:[...exercises],last:index}));return true}catch{return false}}
+function toast(t){clearTimeout(expired);$('toast').textContent=t;expired=setTimeout(()=>$('toast').textContent='',2450)}
+function dialog(title,body,kind=''){
+ stop()
+ $('dialog').className=kind;$('dialog').innerHTML='<div class="row dh"><h2>'+title+'</h2>'+btn('close','','X','icon','关闭')+'</div><div class="db">'+body+'</div>'
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+const closeDialog=()=>{if($('dialog').open)$('dialog').close()}
+function header(){
+ $('nav').innerHTML=[['labs','实验台','FlaskConical'],['shell','命令沙盒','SquareTerminal'],['library','图书馆','BookOpen']].map(([k,n,i])=>btn(k,n,i,k===page?'active':'')).join('')
+ $('tools').innerHTML=btn('score',wins.size*50+' XP','Trophy','points')+btn('help','','CircleHelp','icon','使用指南')
+}
+function showScore(){
+ let list=modules.map((g,k)=>'<div class="line progress">'+ico(g.icon)+'<b>'+g.title+'</b><progress max="6" value="'+[...wins].filter(i=>Math.floor(i/6)===k).length+'"></progress><small>'+[...wins].filter(i=>Math.floor(i/6)===k).length+' / 6</small></div>').join('')
+ dialog('实验记录','<p>通过 '+wins.size+' / 48 关，读懂 '+passed.size+' / 16 道自测，完成 '+exercises.size+' / '+shellTasks.length+' 项命令练习。</p>'+list+'<p class="note">每关首次通过获得 50 XP。'+(persist()?'浏览器允许时在本机保存成绩。':'此环境限制本地存储，成绩只保留到关闭页面。')+'</p>'+btn('resume','继续未完成的关卡','ArrowRight','primary wide'))
+}
+function help(){
+ dialog('使用指南','<div class="article"><h3>先做一次对照实验</h3><p>第 1 关保留默认值，先点「运行到底」。观察 log.txt 最终写了两份 OK。记住结果，再把 fork 前调用 fflush 改成是，点击「运行并验证」。点击任一事件可退回该时刻。</p><h3>边调边看</h3><p>播放键按事件回放，单步查看下一次状态变化。拖动时间轴或点上一拍可倒回。右侧参数一改，实验即从头开始。验证总是运行整条轨迹。点提示看思路，点经典推演读例子。</p><h3>自己试</h3><p>自由实验会显示本模块全部参数，暂时关闭计分。回到挑战可恢复进入前的设置。命令沙盒实现一小组虚拟命令，输入 help 查看支持范围。内容只在页面内存中运行。</p><h3>模型范围</h3><p>可重复的教学事件序列便于对照。调度与置换算法为教材对照，真实 Linux 内核按版本、硬件及负载决定行为。文件崩溃只呈现一种可能顺序。关闭网页后不会保留虚拟文件。</p><p>空格播放或暂停，左右方向键单步。手机可在实验下方修改目标和参数。</p></div>'+btn('jump:0','从第 1 关开始','Play','primary wide'))
+}
+function mapList(){
+ return '<div class="row">'+heading('Layers','实验地图')+'<small>'+wins.size+' / 48</small></div><progress max="48" value="'+wins.size+'"></progress>'+
+ modules.map((m,i)=>'<section class="group '+(i===openCat?'on':'')+'">'+btn('cat:'+i,'<span>'+m.title+'</span><small>'+[...wins].filter(k=>Math.floor(k/6)===i).length+'/6</small>'+ico(i===openCat?'ChevronUp':'ChevronDown',15),m.icon,'g')+
+ (openCat!==i?'':'<div class="subs">'+labs.filter(l=>l.g===i).map(l=>btn('jump:'+l.id,'<small>'+pad(l.id+1)+'</small><span>'+l.title+'</span>'+(wins.has(l.id)?ico('CircleCheck',15):''),'',index===l.id?'now':'')).join('')+'</div>')+'</section>').join('')
+}
+function renderMap(){if($('map'))$('map').innerHTML=mapList();if($('mapOverlay'))$('mapOverlay').innerHTML=mapList()}
+function stop(){if(clock){clearInterval(clock);clock=null}if($('playBtn'))$('playBtn').innerHTML=ico('Play',17)}
+function labPage(id,reset=false){
+ stop();closeDialog();if(config&&page==='labs'&&!free)handles[index]=clone(config)
+ index=id;page='labs';cur=labs[id];openCat=cur.g;course=modules[cur.g];free=false;hint=false;results=null;mark=null
+ config=clone(reset?cur.init:handles[index]||cur.init)
+ header()
+ $('content').className='workspace'
+ $('content').innerHTML='<aside id="map"></aside><div id="center"><div class="row title"><div><button class="crumb" data-do="map">'+ico('ListTree',16)+'实验 '+pad(id+1)+'　/　'+course.title+' '+ico('ChevronDown',14)+'</button><h1>'+cur.title+'</h1></div><div class="line">'+btn('articleFor','经典推演','BookMarked','quiet')+btn('free','自由实验','SlidersHorizontal','soft')+'</div></div><div id="board"><div class="row boardHead"><b><i></i>'+course.sub+'</b><div class="line"><span id="stepCount"></span>'+btn('fit','放大','Maximize','fitBtn')+'</div></div><svg id="scheme" viewBox="0 0 720 318" aria-label="系统状态图"></svg><div class="controls">'+btn('back','','StepBack','icon','上一步')+'<button id="playBtn" data-do="play" title="播放或暂停">'+ico('Play',17)+'</button>'+btn('forward','','StepForward','icon','单步')+'<input id="scrub" type="range" min="0" step="1" aria-label="事件进度"><select id="rate" aria-label="回放速度">'+[.5,1,2,4].map(v=>'<option '+(v===rate?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select>'+btn('finish','运行到底','SkipForward','end')+'</div></div><div class="meters" id="metrics"></div><div class="log"><div class="row">'+heading('ListTree','事件记录')+btn('remember','记住结果','Bookmark','link')+'</div><div id="record"></div><div id="rows"></div></div></div><aside id="settings"></aside>'
+ renderMap();calculate();settings();window.scrollTo(0,0);persist()
+}
+function calculate(){stop();results=null;step=0;timeline=course.run(config);paint()}
+function paint(){
+ const frame=timeline[step],s=frame.s
+ $('scheme').innerHTML='<defs><marker id="arr" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#8fb4d2"/></marker></defs>'+drawings[cur.g](s,config)
+ $('stepCount').textContent='STEP  '+pad(step+1)+' / '+pad(timeline.length)
+ $('scrub').max=timeline.length-1;$('scrub').value=step;$('scrub').style.setProperty('--pct',(step*100/(timeline.length-1))+'%')
+ $('metrics').innerHTML=meters[cur.g](s).map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('')
+ $('rows').innerHTML=timeline.map((r,i)=>btn('frame:'+i,'<span>'+pad(i+1)+'</span><code>'+r.op+'</code><div><b>'+r.title+'</b>'+(i===step?'<p>'+r.detail+'</p>':'')+'</div>','',i===step?'selected':i>step?'future':'')).join('')
+ let box=$('rows'),el=box.querySelector('.selected')
+ box.scrollTop=el.offsetTop-box.offsetTop-28
+ $('record').innerHTML=mark?'<div class="row"><span>上次终点　'+mark+'</span>'+btn('forget','','X','icon','清除对照')+'</div>':''
+ document.querySelector('[data-do=back]').disabled=!step
+ document.querySelector('[data-do=forward]').disabled=step===timeline.length-1
+}
+function seek(n){step=Math.min(timeline.length-1,Math.max(0,n));paint();if(step===timeline.length-1)stop()}
+function play(){if(clock)return stop();if(step===timeline.length-1)seek(0);$('playBtn').innerHTML=ico('Pause',17);clock=setInterval(()=>seek(step+1),1050/rate)}
+function settings(){
+ const keys=free?Object.keys(course.fields):cur.keys
+ $('settings').innerHTML='<div id="task"></div><div class="row sectionHead">'+heading('Settings2','实验参数')+btn('reset','重置','RotateCcw','link')+'</div>'+
+ keys.map(k=>{let f=course.fields[k];return '<label class="field"><span>'+f.name+'</span>'+(f.options?'<select data-field="'+k+'">'+f.options.map((op,i)=>'<option value="'+i+'" '+(i===config[k]?'selected':'')+'>'+op+'</option>').join('')+'</select>':'<input data-field="'+k+'" '+(f.text?'type="text" maxlength="50"':'type="number" min="'+f.min+'" max="'+f.max+'" step="1"')+' value="'+escapeHTML(config[k])+'">')+'</label>'}).join('')+
+ (free?btn('finish','运行到底','SkipForward','primary wide')+btn('free','回到挑战','ArrowLeft','soft wide'):'<div class="line">'+btn('hint','提示','Lightbulb','soft')+btn('verify','运行并验证','Play','primary grow')+'</div><div id="hints"></div>')+'<div id="feedback" aria-live="polite"></div>'
+ task()
+}
+function task(){
+ $('task').innerHTML=free?heading('SlidersHorizontal','自由实验')+'<p>调整本模块任意参数，比较不同运行轨迹。此模式不计分。</p>':'<div class="row">'+heading('Target','本关任务')+'<span class="reward">'+(wins.has(index)?'已通关':'+50 XP')+'</span></div><p>'+cur.desc+'</p>'+
+ cur.goals.map((t,i)=>'<div class="goal '+(results?results[i]?'ok':'bad':'')+'">'+ico(results?results[i]?'CircleCheck':'X':'Circle',16)+t+'</div>').join('')
+ if(free)return
+ let done=results?.every(Boolean)
+ $('hints').innerHTML=hint?'<div class="tip"><b>试试看</b><p>'+cur.hint+'</p>'+btn('answer','载入参考参数','ArrowRight','link')+'</div>':''
+ $('feedback').innerHTML=results?'<div class="tip '+(done?'pass':'')+'"><b>'+(done?'验证通过':'再检查一下')+'</b><p>'+(done?cur.why:cur.hint)+'</p></div>'+(done?btn('next',index===47?'返回第一关':'下一关','ArrowRight','primary wide'):''):'<div class="learn"><b>'+ico('Lightbulb',16)+' 为什么这样做</b><p>'+cur.why+'</p>'+btn('articleFor','查看完整推演','ArrowRight','link')+'</div>'
+}
+function verify(){
+ stop();seek(timeline.length-1);results=cur.check(timeline.at(-1).s,config)
+ if(results.every(Boolean)){if(!wins.has(index))toast('挑战完成　+50 XP');wins.add(index);persist();header();renderMap()}
+ task()
+ if(innerWidth<940)$('feedback').scrollIntoView({block:'nearest'})
+}
+function updateField(el){
+ let k=el.dataset.field,f=course.fields[k],v=el.value
+ if(f.text){
+  let values=v.trim().split(/[ ,，]+/)
+  if(values.length>20||!values.every(x=>/^[0-9]$/.test(x))){toast('用空格分隔 1～20 个个位页号');el.value=config[k];return}
+  v=values.join(' ')
+ }else v=f.options?Number(v):Math.min(f.max,Math.max(f.min,Math.round(Number(v))))
+ config[k]=v;el.value=v;calculate();task()
+}
+function toFree(){
+ if(!free){handles[index]=clone(config);free=true}else{config=clone(handles[index]);free=false}
+ hint=false;calculate();settings();document.querySelector('button[data-do=free]').innerHTML=ico(free?'ArrowLeft':'SlidersHorizontal')+(free?'回到挑战':'自由实验')
+}
+
+function leaveLab(){
+ if(page==='labs'&&config&&!free)handles[index]=clone(config)
+ stop();closeDialog()
+}
+function libraryPage(cat=-1){
+ leaveLab();page='library';libCat=cat;header()
+ $('content').className='libPage'
+ $('content').innerHTML='<div class="row title"><div><small>8 个主题　/　16 篇经典推演　/　48 份实验讲解</small><h1>系统原理图书馆</h1></div>'+btn('labs','回到实验','ArrowLeft','quiet')+'</div><div class="line filters">'+btn('filter:-1','全部','','pick '+(cat===-1?'active':''))+modules.map((m,i)=>btn('filter:'+i,m.title,'','pick '+(i===cat?'active':''))).join('')+'</div><input id="bookSearch" aria-label="搜索" placeholder="搜索 fork、缺页、inode、互斥锁…"><div id="books"></div>'
+ $('bookSearch').oninput=bookRows;bookRows();window.scrollTo(0,0)
+}
+function bookRows(){
+ const q=$('bookSearch').value.trim().toLowerCase()
+ $('books').innerHTML=articles.map((a,i)=>((libCat<0||labs[a.id].g===libCat)&&JSON.stringify(a).toLowerCase().includes(q))?btn('article:'+i,'<div class="row"><span>'+pad(i+1)+'　'+modules[labs[a.id].g].title+'</span>'+ico(passed.has(i)?'CircleCheck':'ArrowUpRight')+'</div><h3>'+a.title+'</h3><p>'+a.intro+'</p>','','articleCard'):'').join('')||'<p>未找到相关内容，试试选择全部主题。</p>'
+}
+function article(n){
+ const a=articles[n];currentArt=n
+ dialog('经典推演　'+pad(n+1)+' / 16','<div class="article"><h2>'+a.title+'</h2><p>'+a.intro+'</p><pre>'+escapeHTML(a.code)+'</pre><h3>逐步复现</h3><ol>'+a.steps.map(t=>'<li>'+t+'</li>').join('')+'</ol><h3>内核与应用各做了什么</h3><p>'+a.why+'</p><div class="tip"><b>易错点与模型边界</b><p>'+a.trap+'</p></div><h3>换个条件试一试</h3><p>'+a.ask+'</p>'+a.options.map((o,i)=>btn('quiz:'+i,'<b>'+('ABC'[i])+'</b>'+o,'','answer wide')).join('')+'<div id="explanation"></div><p class="note">可查阅　'+a.ref+'</p><div class="line">'+btn('article:'+((n+1)%articles.length),'下一篇','ArrowRight','quiet')+btn('jump:'+a.id,'实验 '+pad(a.id+1)+' · '+labs[a.id].title,'FlaskConical','primary grow')+'</div></div>','long')
+}
+function quiz(n){
+ const a=articles[currentArt],correct=n===a.answer
+ if(correct){passed.add(currentArt);persist();if(page==='library')bookRows()}
+ $('explanation').innerHTML='<div class="tip '+(correct?'pass':'')+'"><b>'+(correct?'回答正确':'再试一次')+'</b><p>'+a.explain+'</p></div>'
+ $('explanation').scrollIntoView({block:'nearest'})
+}
+function dispatch(value){
+ const [key,t]=value.split(':'),n=Number(t)
+ switch(key){
+  case 'labs':labPage(index);break
+  case 'fit':{const large=$('board').classList.toggle('enlarge');document.querySelector('.fitBtn').innerHTML=ico(large?'Minimize':'Maximize',15)+(large?'适应':'放大');break}
+  case 'library':libraryPage();break
+  case 'articleFor':article(related(index));break
+  case 'article':article(n);break
+  case 'quiz':quiz(n);break
+  case 'filter':libraryPage(n);break
+  case 'map':dialog('切换关卡','<div id="mapOverlay">'+mapList()+'</div>');break
+  case 'cat':openCat=n===openCat?-1:n;renderMap();break
+  case 'jump':labPage(n);break
+  case 'free':toFree();break
+  case 'hint':hint=!hint;task();break
+  case 'verify':verify();break
+  case 'answer':config={...cur.init,...cur.answer};calculate();settings();toast('已载入参考参数，运行后检查结果');break
+  case 'reset':config=clone(cur.init);hint=false;calculate();settings();break
+  case 'next':labPage((index+1)%labs.length);break
+  case 'remember':mark=meters[cur.g](timeline.at(-1).s).map(([k,v])=>k+' '+v).join('　');paint();break
+  case 'forget':mark=null;paint();break
+  case 'play':play();break
+  case 'frame':case 'back':case 'forward':case 'finish':stop();seek(key==='frame'?n:key==='finish'?timeline.length-1:step+(key==='back'?-1:1));break
+  case 'score':showScore();break
+  case 'resume':labPage(Math.max(0,labs.findIndex(x=>!wins.has(x.id))));break
+  case 'close':closeDialog();break
+  case 'help':help();break
+  case 'shell':shellPage();break
+  case 'shellReset':shellPage(exercise,true);break
+  case 'shellNext':shellPage((exercise+1)%shellTasks.length,true);break
+  case 'shellHelp':dialog('教学命令范围','<pre>'+escapeHTML(shellHelp)+'</pre>');break
+  case 'input':$('command').value=shellTasks[exercise][2].split('\n')[n];$('command').focus();break
+ }
+}
+function related(i){return [0,0,0,1,1,1,2,3,2,3,2,2,4,4,4,5,5,5,6,6,7,7,6,7,8,8,9,9,9,8,10,10,11,11,10,10,12,12,13,13,12,13,14,15,15,15,15,15][i]}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)dispatch(b.dataset.do)})
+document.addEventListener('change',e=>{
+ let el=e.target
+ if(el.dataset.field)updateField(el)
+ if(el.id==='rate'){rate=+el.value;if(clock){stop();play()}}
+})
+document.addEventListener('input',e=>{if(e.target.id==='scrub'){stop();seek(+e.target.value)}})
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='command'&&['ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();historyAt=Math.max(0,Math.min(commandHistory.length,historyAt+(e.key==='ArrowUp'?-1:1)));e.target.value=commandHistory[historyAt]||'';return
+ }
+ if(page!=='labs'||$('dialog').open||e.target.matches('input,select,button,textarea'))return
+ let action={'ArrowRight':'forward','ArrowLeft':'back',' ':'play'}[e.key]
+ if(action){e.preventDefault();dispatch(action)}
+})
+function route(){
+ const n=Number(location.hash.split('-').at(-1))-1
+ labPage(location.hash.startsWith('#lab-')&&labs[n]?n:0)
+ if(location.hash==='#library')libraryPage()
+ if(location.hash==='#shell')shellPage()
+ if(location.hash.startsWith('#shell-')&&shellTasks[n])shellPage(n,true)
+ if(location.hash.startsWith('#case-')&&articles[n])article(n)
+}
+addEventListener('hashchange',route);route()
+
+</script><script>
+(()=>{
+'use strict'
+const subject='Linux',catalog=new Map()
+const add=(id,title,category,blocks,go,links=[])=>catalog.set(id,{id,title,category,blocks,go,links})
+let now,liveText
+const primers=[
+['进程从哪里来','进程有三层状态。用户空间存放代码、堆栈和库缓冲，内核用任务结构记录调度与进程关系，文件描述符表把小整数连到打开的文件。fork 后这三层的复制规则各不相同。','想象父进程刚读完文件的第 1 个字节。fork 后若子进程通过继承的 fd 再 read 1 字节，父进程接着 read 通常得到第 3 个字节，因为文件偏移共享。若子进程重新 open 同一路径，新打开的描述有独立偏移。假定顺序执行、普通文件、直接用 read。','在代码里记录 PID、返回值和调用次序。fork 失败返回 −1，别把失败当成父路径。execve 成功不会返回原程序，失败才返回并设置 errno。','进程切换和进入内核有什么区别？','系统调用让当前任务从用户态进入内核态，若无需阻塞，可能还是原任务返回。进程切换则需要保存和恢复不同任务的运行上下文。'],
+['如何评价调度策略','到达 A、第一次获得 CPU 的时刻 S、完成 F、总 CPU 时间 B 是四个不同的量。单核且无 I/O 时，响应 = S − A，周转 = F − A，等待 = 周转 − B。有 I/O 阻塞时须另扣阻塞时间。','A、B 同时在 0 到达，分别耗时 5、1。先长后短，等待为 0、5，平均 2.5。先短后长，等待为 1、0，平均 0.5。若轮转片长为 2 且切换免费，短任务在 t=2 首次运行，t=3 完成。','交互服务要观察尾延迟和最长等待。把一个长任务混进短任务队列，比较它们各自的体验。这里的 FCFS、SJF、RR 等用于对照，不能直接预测 Linux 普通任务调度。','100% CPU 就意味着每个作业都响应得快吗？','CPU 利用率只看忙碌占比。先执行一个 10 秒的作业，其间其他短作业得不到响应，CPU 仍可一直满载。'],
+['从虚拟地址到物理页','按 4 KiB 一页计算，虚拟地址的低 12 位是页内偏移。页表把虚拟页号映射成页框号，还携带访问权限。TLB 缓存最近的翻译结果。','0x2345 的页号是 2，偏移 0x345。若页表把页 2 映射到页框 9，物理地址为 0x9345。TLB 未命中时可重新查页表。页表已给出有效映射时无需调盘。','读文件映射的页首次访问时可能已经驻留在页缓存中。缺页计数要区分 minor 和 major。观察工作集、回收频率和实际 I/O，单看缺页总数无法判断磁盘负载。','一次 COW 写缺页必须读磁盘吗？','旧页在内存时，内核可分配页框、复制内容、更新页表后重试写指令。通常是次缺页。模拟器只按给定引用串统计逻辑缺页。'],
+['文件名如何变成数据','路径逐级查找目录项，目录项关联 inode。inode 保存类型、权限和数据位置等元数据。open 成功后进程得到 fd，之后的 read 无需每次重新解析路径。','日志 app.log 的 inode 是 71。轮转把它改名 app.log.1，再创建 inode 83 的新 app.log。服务若仍用旧 fd，字节会继续写进 71。对照两者 inode，并通过服务支持的重开机制切换日志。','排查空间差异时，du 统计路径能遍历到的文件，df 统计整个文件系统的空间。删除后仍打开的文件、快照、保留块都可能产生差异。','为什么硬链接不能跨普通文件系统？','目录项指向所属文件系统内部的 inode，编号只在该文件系统中有意义。不同文件系统上相同的 inode 数值不代表同一对象。'],
+['管道里有哪几种引用','pipe 返回读端和写端。fork 会使父子各持一对描述符，dup2 重定向后也可能留下额外副本。内核看所有引用判断读写端是否还存在。','连接 producer | wc -c 时，生产者把标准输出接写端，消费者把标准输入接读端。复制后双方关闭多余 fd，父 shell 也关闭自己的一对。生产者写 3 字节退出，消费者先读 3 字节，再读返回 0 才知道结束。','用表格列进程、fd、指向的管道端，逐个划掉 close 的引用。管道是字节流，单次 read 得到的边界与 write 不保证相同。此处的容量按教学用槽位显示。','O_NONBLOCK 能把无数据时的一切等待变成 EOF 吗？','仍有写端且为空时读失败，errno 为 EAGAIN。数据已空且写端全关才读到 0。这里假设 read 请求的长度大于零。'],
+['锁保护的是哪条约束','先写下必须始终成立的条件，例如两账户总额不变。再标出读、检查和写的范围。若另一线程能在检查后修改数据，单独给最后一次写加锁仍可能出错。','余额 100。甲乙各要取 80，都先读到 100 并通过检查。若都写回 20，系统付出了 160，却只记了 80。需要让检查与扣款处在同一互斥区内，并让所有访问者遵循同一规则。','把死锁画成等待图。甲持 A 等 B，乙持 B 等 A，形成环。统一按账户编号从小到大加锁能破坏环路。等待条件时使用 while 重新检查谓词，防止虚假唤醒和其他消费者抢先取走数据。','把共享计数声明 volatile 能保证 ++ 吗？','volatile 不能让读、改、写成为原子操作，也不为线程提供所需同步。可用原子加或互斥锁。演示按给定交错推演，实际 C/C++ 非原子数据竞争属于未定义行为。'],
+['按身份逐级核对权限','先确定有效身份和附加组，再查祖先目录的执行权限，最后根据操作检查对象。传统权限先看属主，再看匹配的组，最后才到其他人。目录 r 允许枚举名字，x 允许通过名字查找。','目录为 0711，其他人知道文件名且文件可读时可打开它，却无法列出目录。目录改为 0744 后，其他人可能列出名字，却无法穿过目录读取文件。','新建权限 = 请求的模式 & ~umask。用 0666 和 0027 逐组三位相与得到 0640。排查真实主机还要看 ACL、sticky 位、挂载选项、能力和安全模块。练习按普通身份与基本权限位计算。','文件为 0444，能在可写目录里被删除吗？','删除修改的是父目录项。父目录有 w 和 x，且没有粘滞位、只读挂载等额外限制时可以删除。'],
+['可见、原子与持久','库缓冲、内核页缓存、设备持久介质是三道边界。fflush 推送库缓冲，write 通常让数据进入内核，fsync 请求同步文件数据与所需元数据。名字在父目录中，需单独考虑。','发布 config 时，在同一目录创建临时文件，循环写满内容，检查 fsync 与 close 的结果，rename 到目标名，再同步父目录。这样新的 open 看到完整版本，已打开旧文件的 fd 仍可读旧内容。','在每一步之后假想突然掉电，分别记录数据和目录项是否有持久化保证。失败时保留错误信息并考虑恢复。模型演示一种允许的崩溃结果，真实结果依赖文件系统、挂载模式和设备。','rename 成功后，为什么还要同步目录？','原子改名约束并发读者看到的名字切换。断电恢复涉及目录元数据写回，文件本身 fsync 不保证父目录中的新名字已持久化。']
+]
+const shellTips=[
+['cat events.log','先手数 ERROR，再单独运行 grep。保留行中同时包含的时间和描述，最后把匹配行交给 wc。','wc -l 统计换行符。若末行没有换行，行数与肉眼看到的可能不同。'],
+['cat services','对比 uniq services 与 sort services | uniq，让相同的服务名先相邻再去重。','要看每种服务的次数，可以试 sort services | uniq -c。'],
+['ls -li','建立链接后再次运行 ls -li，比较编号与链接数，再用 cat backup 验证内容。','若误把 ln 换成 cp，只能保证复制时内容相同，inode 会不同。'],
+['ls -li','创建软链接后先 cat shortcut，再移除原名，然后重复读取。','ls 显示了软链接这个对象，打开它时仍要解析目标路径。'],
+['stat events.log','从左到右按属主、组、其他人分解。读 4、写 2、执行 1。修改后再查 stat。','chmod 针对现有对象。umask 参与创建时的模式计算。'],
+['umask','从 666 分别去掉掩码挡住的权限，创建完用 stat config 复核。','touch 已存在的文件不会重新申请创建权限。需要重做时重置虚拟目录。'],
+['cat events.log','先观察 grep 输出的两行，再把内容写入新名字，最后执行 wc -l errors。','重复追加会让输出累积，覆盖重定向才能在重复运行时保持同一结果。'],
+['pwd','在当前目录用 mkdir 创建目标目录，再复制内容。比较 stat report 和 stat work/log。','目录层次与 inode 是两件事。内容、文件名、inode 可以分别相同或不同。']
+]
+const prep=(n)=>{const [h,a,b,c,q,v]=primers[n];return [['基础原理 · '+h,a],['代入具体数字与情境',b],['工程排查',c],['面试追问',q],['查看解析',v,'fold']]}
+const classicBlocks=a=>[['经典推演 · '+a.title,a.intro],['代码与条件',a.code,'code'],...a.steps.map((t,i)=>['第 '+(i+1)+' 步',t]),['背后机制',a.why],['易错点与适用范围',a.trap,'warn'],['想一想',a.ask+'\n'+a.options.map((x,k)=>'ABC'[k]+'  '+x).join('\n')],['核对答案',a.options[a.answer]+'。'+a.explain,'fold'],['延伸阅读 · Linux 手册条目',a.ref]]
+const formatVal=(field,v)=>field.options?.[v]??v
+for(const [n,t] of modules.entries())add('p'+n,primers[n][0],'原理入门',prep(n),()=>labPage(n*6))
+for(const [i,a] of articles.entries())add('a'+i,a.title,'经典推演',classicBlocks(a),()=>labPage(a.id))
+for(const x of labs){
+ const n=x.g,t=modules[n],a=articles[related(x.id)],end={...x.init,...x.answer}
+ const before=t.run(x.init),after=t.run(end),get=u=>meters[n](u.at(-1).s)
+ const label=k=>t.fields[k].name, val=(k,v)=>formatVal(t.fields[k],v)
+ const changes=x.keys.map(k=>label(k)+'　'+val(k,x.init[k])+(end[k]===x.init[k]?'（保持）':' → '+val(k,end[k]))).join('\n')
+ const cmp=get(before).map(([k,v],i)=>[k,v,get(after)[i][1]])
+ const f=after.findIndex((row,i)=>JSON.stringify(row)!==JSON.stringify(before[i]))
+ const at=f<0?after.length-1:f,trace=u=>u[at]?u[at].op+' · '+u[at].detail:'本次运行已结束。'
+ add('l'+x.id,x.title,'实验 '+pad(x.id+1)+' · '+t.title,[
+  ['关键原理',x.why],['先看什么',x.hint],['初始与参考 · 终点读数',cmp,'table'],
+  ['展开参数与分歧位置',changes+'\n\n从第 '+(at+1)+' 步起对照两次运行的状态和事件。\n原设置　'+trace(before)+'\n参考设置　'+trace(after),'fold'],
+  ['逐步检查参考过程',after.map((z,h)=>(h+1)+'. '+z.op+'　'+z.detail).join('\n\n'),'fold'],
+  ...prep(n),...classicBlocks(a)],()=>labPage(x.id),['p'+n,'a'+related(x.id)])
+}
+for(const [i,t] of shellTasks.entries()){
+ const [cmd,tip,pit]=shellTips[i]
+ add('s'+i,t[0],'命令沙盒', [['练习目标',t[1]],['先观察',cmd,'code'],['拆开操作',tip],['易错点',pit,'warn'],['参考命令',t[2],'fold'],['原理',t[3]],['可用命令范围',shellHelp,'fold']],()=>shellPage(i,true))
+}
+now=()=>page==='shell'?'s'+exercise:'l'+index
+liveText=()=>page==='shell'?'内存沙盒 · '+shellTasks[exercise][0]:page==='labs'?('第 '+(step+1)+' / '+timeline.length+' 步 · '+timeline[step].op+'\n'+timeline[step].detail):''
+
+const extendedLinux=[
+['从上电到第一项服务','板子已经打印内核版本，随后卡在挂载根目录。下一步该去看哪里？','以常见嵌入式 Linux 板为例，Boot ROM 先找到引导程序。引导程序初始化内存，把内核、设备树及可选的 initramfs 放到合适位置。内核依据设备树等信息初始化驱动并挂载根文件系统，启动 PID 1。系统可能使用 systemd，也可能使用精简的 init。','看到引导菜单说明已越过早期引导。看到内核打印说明控制权已交给内核。若出现 VFS 无法挂载根文件系统，核对 root=、设备枚举、存储控制器和文件系统驱动是否内建，或者能否从 initramfs 取得。若已看到登录界面而应用没启动，才转向服务依赖和应用日志。','串口沉默不能单独证明 CPU 没有运行。板端串口、波特率、控制台参数或时钟错误也会让日志不可见。','为什么普通应用不能直接充当能随意退出的 PID 1？','初始 PID 命名空间里的 init 负责维持用户空间生命周期，并需照顾被收养的子进程。系统的全局 PID 1 退出会引发严重故障。容器内的 PID 1 退出则会导致其 PID 命名空间被清理。'],
+['读懂 top 与负载平均值','一台 4 核主机，CPU 利用率约 30%，一分钟负载却达到 9。机器是不是一定缺 CPU？','Linux 的负载平均值是对可运行任务及不可中断睡眠任务数量的时间平滑。CPU 利用率反映时间花在哪里。前者是任务数，后者是时间比例，量纲不同。','假设约 1 个任务在计算、8 个任务长期处于 D 状态等待存储，平均负载可接近 9。4 个核心中只忙了约 1 个，CPU 占用可接近 25%。按线程看状态和等待位置，同时核对设备排队时间、吞吐与应用延迟。','一次 top 截图只覆盖短窗口。容器的 CPU 配额、绑定核心以及统计所用分母也会改变观感。D 状态可能有多种内核等待原因。','什么时候应优先分析 CPU 调度？','运行队列持续堆积、CPU 在可用核心上持续忙、任务的可运行等待时间同步上升时，重点比较时间片、配额和工作分布。'],
+['malloc、mmap 与内存账本','服务申请了 256 MiB 缓冲，虚拟地址空间骤增，常驻内存却几乎没变。','malloc 是分配器接口。分配器可能复用空闲块，也可能扩展堆或获得匿名映射。虚拟地址预留和实际物理页分配可能发生在不同时间。RSS 表示当前驻留内存，PSS 按共享者摊分共享页。','忽略大页和元数据，256 MiB / 4 KiB = 65,536 页。逐页首次写入可触发大量次缺页。若其中 64 MiB 由两个进程等额共享，每个进程 RSS 都可计入这 64 MiB，PSS 各计 32 MiB。','free 将块归还分配器，分配器可能缓存起来。因此 RSS 未立即下降本身无法证明发生泄漏。用稳定负载和长期趋势判断。','MAP_PRIVATE 和 MAP_SHARED 写入的可见性有何不同？','私有映射的修改不作为共享更新写回底层文件。共享映射可让其他映射观察修改，仍需同步协议，并单独处理持久化要求。'],
+['文件描述符为何会耗尽','服务每次轮转日志都重新 open，但偶尔忘记 close。两天后连创建网络连接都失败了。','文件、管道和 socket 都会占用描述符。进程自己的上限与系统打开文件资源限制是两类约束。dup 得到新的 fd，却可与旧 fd 指向相同的打开文件描述。','假设当前占用 224，软上限 1024，且 fd 连续。每分钟净泄漏 2 个，约 400 分钟耗尽剩余 800 个。可观察 /proc/<pid>/fd 的数量和对象类型，查找失败、早退和重复初始化分支。','只提高上限会延迟泄漏症状。检测 EMFILE 与 ENFILE 的差别，区分单进程限制和系统资源问题。','怎样避免子程序意外继承不相关的 fd？','创建时使用合适的 close-on-exec 标志，例如 open 的 O_CLOEXEC。该标志在成功 exec 时关闭 fd，fork 本身仍会复制描述符表。'],
+['从阻塞读取到 epoll','接收端同时管理大量空闲连接。为何一条连接只读了一部分数据，之后一直等不到新的边沿？','阻塞调用会让当前任务等待。非阻塞调用在暂时无法推进时可返回 EAGAIN。epoll 让线程等待一组描述符的就绪事件，就绪表示值得尝试 I/O，不承诺收齐一个应用消息。','管道已经排队 8 KiB，只读 2 KiB 后还剩 6 KiB。水平触发通常会继续报告可读。边沿触发若无新的状态变化，可能不再通知。常用做法是配非阻塞 fd，持续读取并处理短读，直到 EAGAIN、EOF 或其他需要处理的结果。','读到 0 与 EAGAIN 不同。前者在普通字节流且请求长度大于零时通常表示结束。处理写就绪也要保留尚未写完的数据。','为什么还需要应用层拆包？','TCP 与普通管道提供字节流。一次读取可能跨越多条消息或只含半条，接收方必须依照长度、分隔符等规则积累并解析。'],
+['条件变量与有界队列','两个消费者同时醒来，但队列里只有一项。后醒来的线程能直接取数据吗？','互斥锁保护队列内容和计数，条件变量帮助线程在条件不成立时等待。等待操作要原子地释放相关互斥锁并进入等待，返回前重新获得锁。','消费者先加锁，循环检查 count 是否为 0。若空则等待 not_empty。若非空则取走一项，递减 count，通知 not_full，再释放锁。假设只入队一次，两名消费者醒来后必须依次获得锁。第二人会发现 count 又变回 0。','把 while 改成 if 可能在虚假唤醒或其他线程先消费时越界。信号本身不存储队列的真实状态。','为什么生产者也要检查条件？','生产者在队列满时也必须等待，并在醒来后重新判断 count 是否小于容量。完整设计还应规定关闭、唤醒和排空策略。'],
+['为什么命令行能跑，服务却失败','开发者手动启动程序可以读到配置，改成后台服务后却报找不到文件或拒绝访问。','同一二进制在不同上下文里有不同的工作目录、环境、有效身份、附加组和文件系统视图。相对路径从当前工作目录解析，任何祖先目录缺少搜索权限都可能使打开失败。','开发者在 /srv/edge 运行，读取 ./etc/app.conf。服务从 / 启动时会尝试 /etc/app.conf。先核对实际解析路径和错误码，再核对运行账号、组、祖先目录执行权限和服务隔离设置。','别直接放宽所有权限。先区分 ENOENT 与 EACCES，再用恰好满足读取、写入和创建需求的权限修复。','配置可读为何仍不能创建日志？','读取文件和在目录新建名字检查的对象不同。创建通常需要目标目录的写和搜索权限，且文件系统允许写入。'],
+['批量写日志的延迟预算','设备每秒产生 100 条记录，每条 200 B。逐条同步很慢，应该怎样权衡？','缓冲能合并小写入，减少系统调用和设备同步次数，但会增加尚未持久化的数据量。先明确应用承诺的是收到、排队、写入还是持久保存。','净数据 20,000 B/s，连续一天约 1.728 GB。若每 50 条同步一次，理想稳态每秒约两次，最早的一条等待约 0.49 秒才凑齐这一批，还要加实际同步时延。低流量时加时间阈值可避免长期不刷。','断电风险取决于最后一次成功同步、设备特性和实际积压。持续写入速率超过设备处理能力时，增加缓冲只能延迟溢出。','怎样验证这套策略？','对照同步前后的吞吐、P99 确认延迟、积压深度和恢复后的最大序号，确认服务承诺与实际持久化点一致。']
+]
+extendedLinux.forEach(([title,q,overview,action,risk,followup,a],i)=>{
+ add('e'+i,title,'工程现场',[['工程问题',q],['先弄清机制',overview],['逐步分析',action],['容易误判',risk,'warn'],['面试追问',followup],['展开解答',a,'fold'],['配套练习','进入本主题的基础实验，复核其中的核心机制。扩展情境用于工程推理，部分系统行为超出教学模型的范围。']],()=>labPage(i*6),['p'+i,'l'+(6*i)])
+ for(let k=0;k<6;k++)catalog.get('l'+(i*6+k)).links.push('e'+i)
+ catalog.get('p'+i).links=['e'+i]
+})
+
+
+const host=document.createElement('div')
+host.id='studyReader'
+host.setAttribute('role','complementary')
+host.setAttribute('aria-label','随堂图书馆')
+const root=host.attachShadow({mode:'open'})
+const theme={Architecture:'#6edaca',Network:'#215fb9',Linux:'#087c69',Circuit:'#6342da'}
+host.style.setProperty('--accent',theme[subject])
+host.classList.toggle('night',subject==='Architecture')
+const glyph=(key,n=17)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+({
+book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',pin:'M7 4H17M8 4V10L5 14V15H19V14L16 10V4M12 15V21',search:'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',star:'M12 2L15 8.5L22 9.5L17 14L18 21L12 18L6 21L7 14L2 9.5L9 8.5Z',list:'M8 6H21M8 12H21M8 18H21M3 6H4M3 12H4M3 18H4',right:'M9 5L16 12L9 19',back:'M20 12H4M10 6L4 12L10 18',fold:'M4 5H20V19H4ZM14 5V19',target:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M12 2V6M12 18V22M2 12H6M18 12H22M11 12H13',type:'M2 18L8 5L14 18M5 13H11M16 8H22M19 8V17'
+})[key]+'"/></svg>'
+const get=id=>root.getElementById(id),escn=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const button=(id,tip,html,cls='ico')=>'<button type="button" class="'+cls+'" id="'+id+'" title="'+tip+'" aria-label="'+tip+'">'+html+'</button>'
+root.innerHTML='<style>:host{all:initial;position:fixed;right:0;bottom:0;z-index:8;width:var(--study-size);height:100dvh;color:#182d43;background:#fffefa;display:block;font:14px/1.72 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--ink:#1a2b42;--text:#3f5368;--mute:#65768c;--line:#e0e6ea;--paper:#fffefa;--box:#f4f6f7;--soft:color-mix(in srgb,var(--accent) 9%,var(--paper));--fade:color-mix(in srgb,var(--accent) 22%,var(--line));border-left:1px solid var(--line);box-shadow:-3px 0 14px #17263606;box-sizing:border-box;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}:host(.night){--ink:#f0f5ff;--paper:#131f2f;--text:#cbdaec;--line:#2b3c52;--mute:#9aafc9;--box:#1a2b3d;color-scheme:dark}:host(.bottom),:host(.shut){border-left:0;border-top:1px solid var(--line);width:100%;height:var(--study-dock);box-shadow:0 -3px 16px #162b4d0e}:host(.shut) #full,:host(:not(.shut)) #bar,[hidden]{display:none!important}*{box-sizing:border-box}button,input,select{font:inherit;color:inherit;border:0;outline-offset:2px;background:none;min-width:0;padding:0}button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:560;border-radius:7px}button:hover,summary:hover{color:var(--accent);background:var(--soft)}button:disabled{opacity:.45;pointer-events:none}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent)}svg{flex-shrink:0}#bar{height:100%;width:100%;justify-content:flex-start;gap:9px;padding:0 19px;color:var(--accent);border-radius:0;background:var(--paper)}#bar b{font-size:14px;white-space:nowrap}#bar span{font-size:13px;color:var(--text);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-right:auto}#full{display:flex;flex-direction:column;height:100%}header{padding:0 16px;display:flex;align-items:center;min-height:62px;gap:8px}header>svg{color:var(--accent)}h2{font-weight:700;font-size:17px;letter-spacing:.15px;margin:0 auto 0 0}.ico{width:30px;height:31px;color:var(--mute)}.chip{padding:4px 9px;color:var(--accent);font-size:12px;line-height:1.7;background:var(--soft)}#pin[aria-pressed=true]{color:var(--paper);background:var(--accent)}#toolbar{display:flex;gap:6px;align-items:center;padding:0 14px 13px;border-bottom:1px solid var(--line)}#toolbar label{display:flex;align-items:center;background:var(--box);padding:0 10px;border:1px solid var(--line);gap:7px;flex:1;min-width:0;height:36px;border-radius:8px;color:var(--mute)}input[type=search]{flex:1;font-size:13px;color:var(--ink);height:100%;width:100%}input::placeholder{color:var(--mute)}#toolbar label:focus-within{border-color:var(--accent)}input[type=search]:focus{outline:0}#toolbar button{width:36px;height:36px;border:1px solid var(--line);font-size:13px}#toolbar button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--fade)}#pages,#list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding:14px}#pages{padding:17px 18px 28px;overflow-wrap:anywhere}#list{padding:12px}.line{display:flex;gap:6px;align-items:center;justify-content:space-between}.label{color:var(--accent);font-size:12px;font-weight:680;letter-spacing:.25px}h1{font-size:21px;line-height:1.5;margin:4px 0 13px;font-weight:700;letter-spacing:-.3px}#star[aria-pressed=true]{color:#cc8800}#star[aria-pressed=true] svg{fill:#f8b534}#live{padding:12px 13px;font-size:13px;background:var(--soft);border-radius:9px;color:var(--text);line-height:1.75;white-space:pre-line;margin:0 0 16px}#live b{display:flex;align-items:center;gap:7px;color:var(--accent);margin-bottom:4px;font-size:12px}#live b:before{content:"";border-radius:50%;width:7px;height:7px;background:var(--accent)}#related{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}#related button{border:1px solid var(--fade);border-radius:6px;padding:3px 7px;font-size:12px;color:var(--accent);line-height:1.6}section{margin:18px 0 0}section h3,.heading{font-size:14px;line-height:1.6;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--ink)}section small{font:600 12px ui-monospace,monospace;color:var(--accent)}p,pre{white-space:pre-wrap;margin:0;font-size:var(--read-font,14px);line-height:1.9;color:var(--text);text-align:left}pre{padding:11px;border-radius:8px;background:#142336;color:#c8f2e8;font:12px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}details{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}details p{padding:0 11px 11px;font-size:var(--read-font,14px)}summary{color:var(--accent);font-weight:560;font-size:13px;padding:9px 11px;background:var(--soft)}details[open] summary{margin-bottom:9px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;margin-bottom:15px}th,td{padding:7px 5px;border-bottom:1px solid var(--line);line-height:1.5}th{color:var(--mute);font-size:12px;background:var(--box);font-weight:500}td:last-child{color:var(--accent);font-weight:600}.warn{background:var(--box);border-radius:9px;padding:12px 13px}.warn small{color:#cf7d1b}#list>.line{font-weight:650;color:var(--mute);font-size:13px;padding:0 3px 8px}.result{display:block;text-align:left;width:100%;border-radius:0;border-bottom:1px solid var(--line);padding:10px 8px;line-height:1.65}.result.active{background:var(--soft)}.result span{display:block;color:var(--mute);font-size:12px;font-weight:400}#list select{max-width:55%;font-size:13px;border:1px solid var(--line);padding:4px;color:var(--text);border-radius:6px;background:var(--paper)}#jump{width:100%;color:var(--paper);background:var(--accent);min-height:39px;margin-bottom:8px}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:6px 14px;gap:8px;background:var(--paper);font-size:13px;color:var(--text)}footer button{padding:5px 6px;gap:4px}footer .home{color:var(--accent)}.rc{background:var(--box);margin-top:10px;border-radius:9px;padding:11px}.rc label{display:flex;font-size:13px;align-items:center;gap:6px;white-space:nowrap}.rc input{accent-color:var(--accent);min-width:30px;flex:1}.rc span{font:13px monospace;min-width:60px;text-align:right}.rc output{white-space:pre-line;font-size:13px;display:block;margin-top:8px;color:var(--accent);font-weight:650}:host(.bottom) header{min-height:44px;padding:0 12px}:host(.bottom) #toolbar{padding:0 11px 7px}:host(.bottom) #pages{padding:10px 14px 26px}:host(.bottom) h2{font-size:15px}:host(.bottom) footer{padding:1px 10px}:host(.bottom) h1{font-size:18px;margin-bottom:8px}@media(max-height:540px){:host(.bottom) #toolbar{position:absolute;right:4px;top:7px;width:48%}:host(.bottom) header{width:50%;gap:4px}:host(.bottom) footer{display:none}:host(.bottom) #toolbar button{width:31px;height:30px}:host(.bottom) #toolbar label{height:30px}:host(.bottom) header>svg{display:none}}</style><button id="bar">'+glyph('book',20)+'<b>随堂图书馆</b><span id="peek"></span>'+glyph('up')+'</button>'+
+ '<div id="full"><header>'+glyph('book',22)+'<h2>随堂图书馆</h2>'+button('pin','固定本文',glyph('pin',14)+'固定本文','chip')+button('shrink','收起图书馆',glyph('fold'))+'</header>'+
+ '<div id="toolbar"><label>'+glyph('search',16)+'<input id="query" type="search" autocomplete="off" placeholder="搜索术语、例题、关卡" aria-label="搜索图书馆"></label>'+button('toc','浏览目录',glyph('list',19))+button('favs','我的收藏',glyph('star',18))+'</div>'+
+ '<div id="list" hidden></div><div id="pages" tabindex="0"></div>'+
+ '<footer>'+button('back','返回上一篇',glyph('back',15)+'返回','')+button('follow','跟随当前实验',glyph('target',16)+'当前实验','home')+button('size','切换正文字号',glyph('type',19))+button('up','返回页首',glyph('up'))+'</footer></div>'
+document.body.appendChild(host)
+const keyStore='study.v4.'+subject,readPrefs=()=>{try{return JSON.parse(localStorage.getItem(keyStore))||{}}catch{return {}}}
+let prefs=readPrefs(),pins=new Set(Array.isArray(prefs.saved)?prefs.saved:[])
+const save=()=>{prefs.saved=[...pins];try{localStorage.setItem(keyStore,JSON.stringify(prefs))}catch{}}
+const media=[]
+for(const sheet of document.styleSheets)for(const rule of sheet.cssRules)if(rule.media&&/width:/.test(rule.media.mediaText))media.push([rule,rule.media.mediaText])
+let small,shut,priorSize=-1
+function resizeReader(reset=false){
+ const narrow=innerWidth<1250
+ if(narrow!==small||reset===true){small=narrow;shut=prefs[small?'mobile':'desktop']??small}
+ const wd=shut||small?0:Math.min(390,Math.round(innerWidth*.243)),ht=shut?'44px':small?'min(48dvh,480px)':'0px'
+ host.classList.toggle('bottom',small);host.classList.toggle('shut',shut)
+ const props=document.body.style
+ props.setProperty('--study-size',wd+'px');props.setProperty('--study-dock',ht)
+ props.width='calc(100% - '+wd+'px)'
+ if(subject!=='Circuit')props.paddingBottom=ht
+ if(wd!==priorSize){
+  for(const [rule,orig] of media)rule.media.mediaText=orig.replace(/(width:\s*)(\d+)px/g,(_,a,n)=>a+(+n+wd)+'px')
+  priorSize=wd
+ }
+ if(subject==='Circuit')requestAnimationFrame(()=>transform())
+ get('shrink').innerHTML=glyph(small?'down':'fold',18)
+}
+function toggle(){shut=!shut;prefs[small?'mobile':'desktop']=shut;save();resizeReader();refresh()}
+addEventListener('resize',resizeReader)
+const sizeText=()=>host.style.setProperty('--read-font',(prefs.big?16:14)+'px')
+sizeText()
+resizeReader()
+let active='',locked=false,mode='',filter='',lastLive='',backStack=[],latest='',lastH=''
+const press=(k,v)=>get(k).setAttribute('aria-pressed',String(v))
+function pinned(){
+ press('pin',locked)
+ get('pin').innerHTML=glyph('pin',14)+(locked?'恢复跟随':'固定本文')
+ get('pin').title=locked?'取消固定，回到当前实验':'固定本文，切换实验时继续阅读'
+ get('pin').setAttribute('aria-label',get('pin').title)
+}
+function adjustRC(){
+ const q=get('calc')
+ if(!q)return
+ const [freq,cap,res]=Array.from(q.querySelectorAll('input'),(el,i)=>{const x=+(10**Number(el.value)).toPrecision(3);el.nextElementSibling.textContent=x+[' Hz',' nF',' Ω'][i];return x})
+ const X=1/(2*Math.PI*freq*cap*1e-9),fc=X*freq/res,H=1/Math.hypot(1,freq/fc)
+ q.querySelector('output').textContent='容抗 '+(+X.toPrecision(4))+' Ω　截止 '+(+fc.toPrecision(4))+' Hz\n输入幅值 1 V，输出 '+(+H.toPrecision(4))+' V\n增益 '+(20*Math.log10(H)).toFixed(2)+' dB　相位 '+(-Math.atan(freq/fc)*180/Math.PI).toFixed(1)+'°'
+}
+function rcMarkup(){return '<div class="rc" id="calc">'+['频率','电容','电阻'].map((t,i)=>'<label>'+t+'<input type="range" min="'+[0,0,1][i]+'" max="'+[5,5,6][i]+'" step="0.05" value="'+[3,2,4][i]+'" aria-label="'+t+'（对数刻度）"><span></span></label>').join('')+'<output></output></div>'}
+function bodyMarkup(x){
+ let no=0
+ return x.blocks.map(([h,t,k])=>{
+  if(t==null||t==='')return ''
+  if(k==='fold')return '<details><summary>'+escn(h)+'</summary><p>'+escn(t)+'</p></details>'
+  return '<section class="'+(k==='warn'?'warn':'')+'"><h3><small>'+String(++no).padStart(2,'0')+'</small>'+escn(h)+'</h3>'+
+  (k==='table'?'<table><thead><tr><th>项目</th><th>初始</th><th>参考</th></tr></thead><tbody>'+t.map(row=>'<tr>'+row.map(y=>'<td>'+escn(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':k==='code'?'<pre>'+escn(t)+'</pre>':'<p>'+escn(t)+'</p>'+(k==='rc'?rcMarkup():''))+'</section>'
+ }).join('')
+}
+function showLive(){
+ let v=active===now()?liveText():''
+ if(v!==lastLive){get('live').hidden=!v;get('liveBody').textContent=v;lastLive=v}
+}
+function showRecord(id,lock=false,push=false){
+ const x=catalog.get(id)
+ if(!x)return
+ if(push&&active&&active!==id)backStack.push([active,get('pages').scrollTop])
+ if(backStack.length>40)backStack.shift()
+ active=id;locked=lock;pinned()
+ get('back').disabled=!backStack.length
+ const others=x.links.map(k=>catalog.get(k)).filter(Boolean)
+ get('peek').textContent=(locked?'已固定 · ':'')+x.title
+ get('pages').innerHTML='<div class="line"><div class="label">'+escn(x.category)+'</div>'+button('star','收藏本文',glyph('star',19))+'</div><h1>'+escn(x.title)+'</h1>'+
+ '<div id="live" hidden><b>实验现场</b><span id="liveBody"></span></div>'+
+ (x.go?button('jump','进入对应实验','进入对应实验 '+glyph('right',15),''):'')+
+ (others.length?'<div id="related">'+others.map(y=>'<button data-id="'+y.id+'">'+escn(y.title)+'</button>').join('')+'</div>':'')+
+ bodyMarkup(x)+'<div style="margin-top:22px;text-align:center;color:var(--mute);font-size:12px">—　随堂图书馆　—</div>'
+ if(get('jump'))get('jump').hidden=active===now()||!locked
+ press('star',pins.has(active))
+ get('star').title=pins.has(active)?'取消收藏':'收藏本文'
+ get('pages').scrollTop=0;lastLive=null;showLive();adjustRC()
+}
+const norm=v=>String(v).toLowerCase().replace(/²/g,'2').replace(/iic/g,'i2c').replace(/μ/g,'µ').replace(/[-_\s]/g,'')
+const all=[...catalog.values()]
+const groupName=x=>x.id[0]==='l'?'实验讲解':x.id[0]==='p'?'基础原理':x.id[0]==='a'?'经典案例':x.category.split(' · ')[0]
+all.forEach(x=>{x.words=norm([x.title,x.category,...x.blocks.map(k=>k[0]+' '+k[1])].join(' '))})
+function listRecords(v,keep=false){
+ mode=v;get('pages').hidden=!!v;get('list').hidden=!v;get('up').disabled=false
+ press('favs',v==='star');press('toc',v==='all')
+ if(!v){get('query').value='';get('back').disabled=!backStack.length;filter='';return}
+ const kw=norm(get('query').value)
+ const set=v==='star'?all.filter(x=>pins.has(x.id)):all
+ const found=set.filter(x=>(!filter||groupName(x)===filter)&&x.words.includes(kw))
+ const rank=x=>(kw&&norm(x.title).includes(kw)?-4:0)+({'p':0,'d':1,'a':2,'c':3,'s':4,'l':5}[x.id[0]]??6)
+ found.sort((a,b)=>rank(a)-rank(b))
+ const opts=['',...new Set(all.map(groupName))]
+ const list=get('list')
+ list.innerHTML='<div class="line"><span>'+(v==='star'?'收藏':'目录')+' · '+found.length+' 条</span><select id="kind" aria-label="内容分类">'+opts.map(t=>'<option value="'+escn(t)+'" '+(t===filter?'selected':'')+'>'+escn(t||'全部分类')+'</option>').join('')+'</select>'+button('exit','返回正文','收起','chip')+'</div>'+
+ (found.length?found.map(x=>'<button data-id="'+x.id+'" class="result '+(x.id===active?'active':'')+'">'+escn(x.title)+'<span>'+escn(x.category)+'</span></button>').join(''):'<p>'+(v==='star'&&!pins.size?'点文章标题旁的星标即可收藏。':'没有找到匹配内容，试试缩短关键词或切换分类。')+'</p>')
+ if(!keep)list.scrollTop=0
+ get('back').disabled=false
+}
+function follow(){listRecords('');showRecord(now(),false,true)}
+function refresh(){
+ const id=now()
+ if(!active||(!locked&&id!==active))showRecord(id)
+ if(latest!==id){latest=id;if(locked&&get('live')){showLive();if(get('jump'))get('jump').hidden=active===id}}
+ if(!shut&&!mode)showLive()
+}
+root.addEventListener('click',ev=>{
+ ev.stopPropagation()
+ const el=ev.target.closest('button')
+ if(!el)return
+ const key=el.id
+ if(el.dataset.id){listRecords('');showRecord(el.dataset.id,true,true);return}
+ switch(key){
+ case 'bar':case 'shrink':toggle();break
+ case 'toc':case 'favs':{const cat=key==='toc'?'all':'star';get('query').value='';filter='';listRecords(mode===cat?'':cat);break}
+ case 'exit':listRecords('');get('back').disabled=!backStack.length;break
+ case 'follow':follow();break
+ case 'pin':if(locked)follow();else{locked=true;pinned();get('peek').textContent='已固定 · '+catalog.get(active).title;listRecords('')}break
+ case 'size':prefs.big=!prefs.big;save();sizeText();break
+ case 'star':if(pins.has(active))pins.delete(active);else pins.add(active);save();press('star',pins.has(active));el.title=pins.has(active)?'取消收藏':'收藏本文';break
+ case 'up':get(mode?'list':'pages').scrollTop=0;break
+ case 'back':if(mode){listRecords('');get('back').disabled=!backStack.length;break}if(backStack.length){const [k,y]=backStack.pop();showRecord(k,true);get('pages').scrollTop=y}break
+ case 'jump':catalog.get(active).go();showRecord(active,true);get('jump')?.setAttribute('hidden','');break
+ }
+})
+root.addEventListener('input',ev=>{ev.stopPropagation();if(ev.target.id==='query'){filter='';listRecords('all')}else if(ev.target.type==='range')adjustRC()})
+root.addEventListener('change',ev=>{ev.stopPropagation();if(ev.target.id==='kind'){filter=ev.target.value;listRecords(mode)}})
+root.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Escape'){ev.preventDefault();if(mode)listRecords('');else if(!shut)toggle()}if(ev.key==='Enter'&&ev.target.id==='query')get('list').querySelector('[data-id]')?.click()})
+root.addEventListener('pointerdown',ev=>ev.stopPropagation())
+refresh()
+setInterval(refresh,220)
+})()
+
+
+</script></body></html>

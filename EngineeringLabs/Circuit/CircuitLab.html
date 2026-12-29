@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>电路工坊 3.0 · 交互式电路实验室</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>电路工坊 3.2 · 交互式电路实验室</title>
 <style>*{box-sizing:border-box} :root{--p:#6949f4;--deep:#5636df;--muted:#737989;--line:#e5e6ed;--ink:#202233;--lav:#f1eeff;--lib:clamp(210px,16.7vw,254px);--panel:clamp(292px,22.6vw,352px);--head:70px;--pad:22px}body{margin:0;background:white;font:14px/1.5 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}svg{flex-shrink:0;vertical-align:middle}button,input,select,textarea{font:inherit;color:inherit}button,input,select{outline:0}button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:0;cursor:pointer;white-space:nowrap;font-weight:550;transition:background .14s,color .14s,border .14s,box-shadow .14s;border-radius:8px;user-select:none}button:hover{color:var(--p)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a593ff;outline-offset:2px}button:disabled{opacity:.32;cursor:default;pointer-events:none}input::placeholder{color:#999eab}input,select,textarea{min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:white}input[type=range]{accent-color:var(--p);padding:0;width:100%;cursor:pointer}h1,h2,h3,p{margin:0}h2{font-size:17px;display:flex;align-items:center;gap:9px;font-weight:700}h3{font-size:16px}p{line-height:1.8;color:#63687a}small,.muted{color:var(--muted);font-size:12px}b{font-weight:650}strong{font-weight:700}.ico{vertical-align:middle}.row,header,.headRight,nav,.brand,.tools,.search,.zoom,#stageTop,#stageBottom,#live,.flow,.line{display:flex;align-items:center}.row,.tools,#stageTop,#stageBottom{justify-content:space-between}.line{gap:9px}.sep{display:inline-block;width:1px;height:20px;background:var(--line);flex-shrink:0}.ghost{width:32px;height:32px;color:#686e82}.ghost:hover,.zoom button:hover{background:#f1effe;color:var(--p)}
 header{height:var(--head);border-bottom:1px solid var(--line);position:relative;z-index:3;padding:0 26px;justify-content:space-between}.brand{gap:11px;font-size:21px;font-weight:800;letter-spacing:.2px}.headRight{gap:20px}.headRight button{color:#4f5467}.headRight button:hover{color:var(--p)}#score,.xp{font:700 13px/1.2 Arial,sans-serif;color:#b36b07;background:#fff6df;border:1px solid #ffeaba;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:22px}#score svg,.xp svg{color:#f6a00a;fill:#ffcf59}nav{position:absolute;left:calc(50% + (var(--lib) - var(--panel)) / 2);transform:translateX(-50%);height:100%;gap:34px}nav button{height:100%;color:#646979;font-size:15px;position:relative;border-radius:0;gap:9px;font-weight:600;padding:0 7px}nav button.on{color:var(--p)}nav button.on:after{content:"";height:3px;border-radius:3px 3px 0 0;background:var(--p);position:absolute;inset:auto 0 -1px}
 main{height:calc(100dvh - var(--head));display:grid;grid-template-columns:var(--lib) minmax(0,1fr) var(--panel)}aside{background:white;min-height:0}#library{border-right:1px solid var(--line);display:flex;flex-direction:column}#panel{border-left:1px solid var(--line);overflow:auto}*{scrollbar-width:thin;scrollbar-color:#dedfe8 transparent}.libtop{padding:16px 17px 6px}.libtop h2 svg{color:var(--p)}.libtop .ghost{margin-right:-4px}.search{background:#f6f7fa;gap:9px;margin-top:14px;padding:0 11px;height:38px;border:1px solid #eff0f5;border-radius:9px;color:#888e9d}.search input{border:0;padding:0;background:none;outline:0;width:100%;color:var(--ink);font-size:13px}.search:focus-within{border-color:#9f8aff}#shelves{overflow:auto;flex:1;padding:0 16px 28px}.group{justify-content:space-between;height:46px;width:100%;font-size:13px;color:#515668;font-weight:650}.group svg{color:#8e93a1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}.tile{padding:8px 1px 9px;flex-direction:column;font-weight:500;font-size:12px;color:#3f4454;border:1px solid #e8e9ef;background:linear-gradient(#fdfdfe,#f8f9fc);gap:4px;border-radius:10px;cursor:grab;touch-action:pan-y}.tile:hover{border-color:#ac9cff;color:var(--deep);background:#f6f4ff;box-shadow:0 2px 7px #3a23880c}.tile:active{cursor:grabbing}.thumb{height:50px;width:100%;max-width:82px;overflow:visible}.thumb .glow{opacity:.6}.thumb .device{filter:drop-shadow(0 4px 3px #16214e24)}
@@ -75,13 +75,114 @@ header .headRight .bookLink:hover,.caseBtn:hover{background:#e5e0ff}
  .labControls.airControls label select{width:100%}
  .caseFilters{gap:4px}.caseFilters button{font-size:12px;padding:6px 8px}
 }
+
+/* 3.1 • Worked examples */
+#stageTop{gap:10px}#sceneName{max-width:65%;overflow:hidden}#stageTop .flow{margin-left:auto}
+#classicOpen{background:#f0edff;color:#5d42d7;font-size:13px;height:38px;padding:0 12px;border:1px solid #e2dbff;border-radius:10px}
+#classicOpen:hover{background:#e7e2ff}
+.exDirect{display:flex;justify-content:flex-start;word-break:break-all;white-space:normal;width:100%;padding:10px 8px;margin-top:14px;background:#f4f1ff;color:#5945be;font-size:12px}
+.exDirect svg:last-child{margin-left:auto}
+.exIntro{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:18px 22px;border-radius:13px;background:linear-gradient(118deg,#f2f0ff,#e1e2ff 74%,#dbf1fa)}
+.exIntro b,.exHead small{color:#6753cb;font-size:12px;font-weight:650}.exIntro h2{font-size:22px;color:#31285b;margin:3px 0}.exIntro p{font-size:13px;color:#5f6387}
+.exIntro button,.exHead button,.exQuiz button{height:38px;padding:0 14px;font-size:13px}
+.exFilters{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 0}
+.exFilters .search,.exFilters .caseFilters{margin:0}.exFilters .search{flex:1;max-width:285px;min-width:185px}
+#exRows{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.exCard,.exHead{display:flex;text-align:left;align-items:center;gap:13px;min-width:0}
+.exCard{padding:10px 13px;border:1px solid var(--line);border-radius:12px;justify-content:flex-start;white-space:normal;background:#fff}
+.exCard:hover{background:#f9f8ff;border-color:#bdaeff}
+.exPart{display:grid;place-items:center;width:57px;height:53px;border-radius:10px;flex-shrink:0}
+.exPart svg.thumb{width:58px;height:44px}.exPart.bg0{background:#eef0ff}.exPart.bg1{background:#fff4df}.exPart.bg2{background:#e7f7fa}.exPart.bg3{background:#e4f8f1}
+.exCaption{display:grid;gap:3px;min-width:0}.exCaption small{font-size:12px;font-weight:500}.exCaption b,.exQuiz small{color:#12846c}
+.exCaption strong{font-size:14px;line-height:1.45}.exCard>.ico,.exHead>button{margin-left:auto}.exCard>.ico{color:#98a1b7}
+.exNav{margin:-10px 0 5px}.exNav .line{gap:4px;color:#696f86;font-size:13px}
+.exHead{margin:0 0 18px;padding:11px 14px;background:#f3f2ff;border-radius:13px}
+.exHead h2{font-size:21px;margin-top:3px;color:#29284a}.exHead .exPart{border:1px solid #ffffffc4}
+.exSpread{display:grid;gap:26px;grid-template-columns:1.18fr 1fr}.exText,.exSide{min-width:0}
+.exText p,.exQuiz p{color:#515a70;line-height:1.78;font-size:14px;overflow-wrap:anywhere}
+.exText .exPrompt{color:#31394b;font-weight:600}.exText h3,.exQuiz h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.exText h3{margin:13px 0 4px}.exText h3 i{display:grid;place-items:center;border-radius:6px;height:21px;width:21px;font:700 12px/1 Arial;background:#ebe8ff;color:#6248d5}
+.exTrap{margin-top:14px;background:#fff6e7;border-radius:10px;padding:10px 13px}.exTrap b,.exTrap p{color:#8a571d;font-size:13px}.exTrap p{margin-top:3px}
+.exCalc{border-radius:14px;padding:14px 18px 11px;background:linear-gradient(135deg,#1c2a45,#111a2e);color:#d0deee;font-size:13px}
+#exPlot{width:100%;display:block;cursor:crosshair;margin:5px 0}
+#exOut{color:#6cf5cd;font-size:21px;line-height:1.3}#exValue{font-weight:600;color:white;letter-spacing:.3px}
+#exExtra{font-size:12px;color:#70eade;margin:0 0 11px;border-bottom:1px solid #34415c;padding-bottom:10px}
+#exX{display:block;accent-color:#a995ff;margin:8px 0;width:100%;height:18px}
+.exFoot{font-size:11px;color:#b8c9e2}.exFoot button{font-size:12px;color:inherit}.exFoot button:hover{color:white}.exFoot svg{width:13px}
+.exQuiz{margin-top:13px;border:1px solid #e1e4f1;border-radius:13px;padding:12px 14px;background:#fbfcff}
+.exQuiz h3 svg,.exQuiz summary{color:#644ddb}.exQuiz p{margin:6px 0 10px;font-size:13px}.exQuiz input{flex:1;width:80px;height:37px;font-size:14px}
+.exQuiz .line span{font-size:13px;color:#657085}.exQuiz button{padding-inline:10px}.exQuiz summary{margin:10px 0 0;font-size:12px;cursor:pointer}.exQuiz details p{margin-bottom:0}
+#exFeedback:not(:empty){padding:10px;border-radius:8px;margin-top:10px;background:#fff0df;color:#975323;font-size:13px;line-height:1.65}
+#exFeedback.good:not(:empty){background:#e5faf4;color:#15634f}
+.exBottom{margin-top:16px;display:flex;justify-content:space-between;gap:12px}.exBottom button{height:36px;font-size:13px}
+@media(max-width:1150px){#stageTop{left:12px;right:12px;gap:6px}#classicOpen{padding:0 8px}#classicOpen svg{display:none}}
+@media(min-width:921px) and (max-width:1010px){#sceneName{font-size:12px;padding:0 6px;gap:4px}.flow{font-size:11px}}
+@media(max-width:750px){
+ .exFilters{flex-wrap:wrap;gap:9px}.exFilters .search{width:100%;max-width:none}.exIntro{padding:13px 14px;flex-wrap:wrap}
+ .exIntro h2,.exHead h2{font-size:18px}.exHead{padding:12px;gap:8px;flex-wrap:wrap}.exHead .exPart{display:none}.exHead>button{margin-left:0}
+ .exSpread,#exRows{grid-template-columns:minmax(0,1fr);gap:11px}.exCard{gap:10px;padding:8px 11px}
+ .exText p{font-size:13px}.exCaption strong{font-size:14px}.exCaption small{font-size:11px}
+ .exCalc{padding:12px}.exQuiz{padding:11px}.exBottom button{padding-inline:10px}
+ #exOut{font-size:18px}.exFilters .caseFilters button{font-size:12px;padding:7px}
+ #exRows .exPart{width:46px;height:44px}.exCard .thumb{width:46px!important;height:40px!important}
+ .bookTools .fileline button{font-size:12px;padding-inline:5px;gap:4px}.bookTools .fileline svg{display:none}
+}
+@media(max-width:650px){#classicOpen{height:34px;font-size:12px}#sceneName{padding:0 7px;gap:4px}}
+@media(max-width:465px){#stageTop .flow{font-size:0;gap:0;padding-left:0}#sceneName{max-width:calc(100% - 117px)}}
+@media(max-width:355px){#sceneName{font-size:11px}#sceneName svg:first-child{display:none}.exFilters .caseFilters button{padding-inline:4px}#sceneName{padding:0 4px}}
+
+
+/* 3.2 embedded projects */
+#overlay:has(#proLab){right:var(--study-size,0px);bottom:var(--study-dock,0px)}
+#modal:has(#proLab){max-width:97%;max-height:96%;border-radius:15px}
+#modal:has(#proLab) .modalbody{padding:15px 19px 12px}
+#modal:has(#proLab) .modalhead{padding:11px 18px}
+#modal:has(#proLab) h2{font-size:18px}
+.proHero{border-radius:13px;background:linear-gradient(112deg,#192637,#243554 78%,#304971);color:white;padding:21px 25px;display:flex;align-items:center;gap:30px;justify-content:space-between}
+.proHero small{color:#7ce8d9;font-weight:700;font-size:12px}.proHero h2{margin:5px 0 6px;font-size:22px}.proHero p{color:#d1dff5;font-size:13px;line-height:1.8;max-width:510px}
+.proRing{flex-shrink:0;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:conic-gradient(#5ceccf var(--v),#ffffff20 0)}.proRing strong{display:grid;place-items:center;border-radius:50%;width:76px;height:76px;background:#273b5b;font-size:18px}
+.proCards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.projectCard{display:block;width:100%;padding:13px 16px;border:1px solid #e1e4ee;text-align:left;border-radius:12px}
+.projectCard:hover{background:#f5f4ff;border-color:#b2a8f2}.projectCard span,.projectCard h3,.proTitle b{display:flex;align-items:center;gap:7px}
+.projectCard span{color:#6144d4;font-weight:650;font-size:12px}.projectCard:nth-child(n+7) span{color:#057d6a}.projectCard small{font-size:11px;color:#9c6520}
+.projectCard h3{justify-content:space-between;font-size:16px;margin:8px 0 3px}.projectCard h3 svg{color:var(--muted)}.projectCard p{font-size:13px;color:#667390}
+.proSpec{font-size:13px;line-height:1.8;background:#f3f1ff;padding:10px 13px;border-radius:9px;color:#40395c}.proSpec b{color:#6043d3;margin-right:12px}
+.proGrid{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:20px;margin-top:12px}
+.proGrid section{min-width:0}.proTitle{gap:5px;margin-bottom:9px;min-height:26px}.proTitle b{font-size:14px}.proTitle b svg,#proScore{color:var(--p)}.proTitle .line{gap:6px}
+.proLink{font-size:12px;color:#5d43ca;font-weight:600;height:26px;gap:3px;white-space:nowrap}.proLink:hover{background:#f2eeff}.proLink svg{width:14px}
+#proLab :is(input,textarea){min-width:0;font:13px/1.74 ui-monospace,Consolas,monospace;border-radius:8px}
+#proLab textarea{display:block;width:100%;resize:vertical;padding:12px;tab-size:2;color:#233a57;border:1px solid #cfd9e8;background:#f6f8fc}
+#proLab textarea:focus{outline:2px solid #c1b9ff}
+#proCode{height:clamp(235px,42vh,454px);white-space:pre;overflow:auto}
+.proRun,.proHW{display:flex;gap:8px;margin:10px 0}.proRun button{flex:1;padding:0 7px;font-size:13px}
+.proHW label{flex:1;display:flex;gap:5px;align-items:center;color:#5a677e;font-size:13px}.proHW input{width:55%;height:32px;flex:1;padding:4px}
+#proStatus,#proCustomMsg{font-size:12px;line-height:1.7;color:var(--muted)}#proStatus.good{color:#08785d;font-weight:600}#proStatus.bad,#proCustomMsg{color:#b34232}
+#proLab details{background:#f7f8fb;border-radius:8px;margin:9px 0 0;padding:9px 12px}
+#proLab summary{cursor:pointer;color:#535d79;font-size:13px;font-weight:600}#proLab details p{font-size:13px;line-height:1.7;margin:6px 0}
+#proScore{font-weight:650;font-size:13px}#proTabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+#proTabs button{padding:6px 9px;border:1px solid #e1e6ed;border-radius:8px;font-size:12px;line-height:1.5}
+#proTabs .ok svg{color:#069a79}#proTabs .fail svg{color:#da6945}#proTabs button.here{background:#f2eeff;border-color:#b9abff;color:#5032cf}
+.proScope{border-radius:12px;background:#142137;color:#f4f9ff;padding:12px 15px 8px}.proScope .row{font-size:12px}.proScope span{color:#f5c472}.proScope em{color:#54e6c6;font-style:normal}
+#proGraph{display:block;width:100%;padding:0;cursor:crosshair;margin:3px 0 0}
+.proTransport{border-top:1px solid #374561;display:flex;align-items:center;gap:9px;padding-top:6px}.proTransport button{font-size:12px;color:#fff;min-height:29px;gap:4px;white-space:nowrap}.proTransport span{font:12px monospace;color:#cadaf4}.proTransport button:hover{color:#54e6c6}.proTransport input{flex:1;min-width:0;width:20%;accent-color:#75e5d4;padding:0;height:15px}
+.proData{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.proData div{border:1px solid #e5e9f0;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}.proData small{display:block;color:#6b7792;font-size:11px}.proData strong{font-size:13px;line-height:1.4}
+.proGood,.proIssue,.proVars{font-size:13px;line-height:1.7;padding:8px 11px;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+.proGood{background:#e7f8f3;color:#08775e}.proIssue{background:#fff1eb;color:#aa402a}.proGood div,.proIssue div{font-size:12px}
+.proVars{background:#f6f8fc;color:#4e5b76;font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.proLegend,.proFoot{font-size:12px;color:var(--muted);margin-top:6px}.proFoot{border-top:1px solid var(--line);gap:10px;padding-top:8px;margin-top:14px}
+#proValues{height:72px;margin:7px 0}.proFoot span{text-align:center}
+#classicOpen.proHighlight{background:#6846e6;color:white;border:0}.proLaunch{margin-top:13px}.proLaunch svg{width:17px}
+@media(max-width:890px){.proGrid{grid-template-columns:1fr}.proSource{display:flex;flex-direction:column}#proCode{height:230px}.proFoot span{display:none}.proGrid{gap:12px}.proHero{gap:10px;padding:14px}.proHero h2{font-size:18px}}
+@media(max-width:610px){.proCards{grid-template-columns:1fr}.proRing{display:none}#modal:has(#proLab) .modalbody{padding:10px}#modal:has(#proLab) .modalhead{padding:9px}#modal:has(#proLab) h2{font-size:14px}#proTabs button{padding:5px 7px}.proScope{padding:10px}.proTitle b{font-size:13px}.proData{grid-template-columns:repeat(2,1fr)}.proSpec{font-size:12px}.proTitle .line svg{display:none}}
+
 </style></head><body><div id="artDefs"></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="12" fill="#6949f8"/><path d="M5 23H12L22 7L19 18H31L18 34L21 23H16" stroke="#fff" stroke-linejoin="round" stroke-width="2.3" fill="white"/><circle cx="7" cy="23" r="2.6" fill="white"/><path d="M29 18H34" stroke="white" stroke-width="2.5"/><circle cx="33" cy="18" r="2.5" fill="white"/></svg>电路工坊</div><nav id="courses"></nav><div class="headRight"><button class="bookLink" data-a="books"><i data-icon="BookOpen"></i>图书馆</button><button id="score" data-a="awards"></button><i class="sep"></i><button data-a="files" title="保存、导入或导出电路"><i data-icon="FolderOpen"></i><span>我的电路</span></button><button data-a="help" title="操作指南"><i data-icon="CircleHelp"></i></button></div></header>
 <main>
 <aside id="library"><div class="libtop"><div class="row"><h2><i data-icon="Blocks"></i>元件库</h2><button class="ghost" data-a="manual" title="元件手册"><i data-icon="BookOpen"></i></button></div><label class="search"><i data-icon="Search"></i><input id="search" placeholder="搜索元件…" autocomplete="off"></label></div><div id="shelves"></div></aside>
 <section id="work"><div class="tools"><div class="row btns" id="toolbuttons"></div><div class="row" id="runner"></div></div>
 <div id="stage"><svg id="scene" xmlns="http://www.w3.org/2000/svg"><g id="world"><g id="lines"></g><g id="pieces"></g><g id="marks"></g><g id="draft"></g></g></svg>
-<div id="stageTop"><button id="sceneName" data-a="lessons"></button><button class="flow" data-a="flow" id="flow">电流动画<span></span></button></div>
+<div id="stageTop"><button id="sceneName" data-a="lessons"></button><button id="classicOpen" data-a="classics"><i data-icon="BookMarked"></i>经典例题</button><button title="切换电流动画" aria-label="切换电流动画" class="flow" data-a="flow" id="flow">电流动画<span></span></button></div>
 <div id="tooltip" hidden></div><div id="notice"></div><div id="floatmode"></div>
 <div id="stageBottom"><div class="zoom"><button data-a="minus" title="缩小"><i data-icon="Minus"></i></button><button data-a="fit" id="percent">100%</button><button data-a="plus" title="放大"><i data-icon="Plus"></i></button><i class="sep"></i><button data-a="fit" title="适应画布"><i data-icon="Scan"></i></button></div>
 <button class="caseBtn" data-a="cases"><i data-icon="CircuitBoard"></i>工程案例</button><div id="live"></div></div>
@@ -329,6 +430,8 @@ function compile(code,device){
    if(x==='('){node=expr();need(')')}
    else if(x==='!'||x==='-')node=[x==='!'?'!':'neg',expr(7)]
    else if(x==='remote'||x==='digitalRead'||x==='analogRead'){need('(');node=[x,expr()];need(')')}
+   else if(['millis','netReady','uartLost'].includes(x)){need('(');need(')');node=[x]}
+   else if(x==='remoteAge'){need('(');node=[x,expr()];need(')')}
    else if(x==='uartRead'){need('(');need(')');node=['uartRead']}
    else if(x==='i2cRead'){need('(');let arg=expr();need(',');node=['i2cRead',arg,expr()];need(')')}
    else if(/^(?:\d+|0x[0-9a-f]+)$/i.test(x))node=+x
@@ -368,11 +471,21 @@ function compile(code,device){
  return vm
 }
 function runVM(m,t,v){
+ if(m.esp&&m.air.mode&&!connected(m)&&m.air.stamps){m.air.remote={};m.air.stamps=null}
  if(m.error||m.wait>t+1e-8)return
  function pin(x){if(!(x>=0&&x<=7&&Number.isInteger(x)))throw Error('引脚不存在');return x}
  function val(n){
    if(typeof n==='number')return n
    if(typeof n==='string'){if(!Object.hasOwn(m.vars,n))throw Error('未知变量 '+n);return m.vars[n]}
+   if(n[0]==='millis')return Math.floor(t*1000+1e-6)
+   if(n[0]==='uartLost')return m.link?.lost||0
+   if(n[0]==='netReady'){if(!m.esp)throw Error('netReady 需要 ESP32');return +connected(m)}
+   if(n[0]==='remoteAge'){
+     if(!m.esp)throw Error('remoteAge 需要 ESP32')
+     const ch=val(n[1]);if(!Number.isInteger(ch)||!range(ch,1,8))throw Error('通道范围为 1～8')
+     const stamp=m.air.stamps?.[ch]
+     return stamp==null||!connected(m)?-1:Math.max(0,Math.floor(1000*(t-stamp)+1e-6))
+   }
    if(n[0]==='uartRead'){let byte=m.link?.pop()??-1;if(byte>=0)m.popped=byte;return byte}
    if(n[0]==='i2cRead')return m.link?.transfer(m,val(n[1]),val(n[2]))??-1
    let [op,x,y]=n,a=val(x),b=y==null?0:val(y)
@@ -411,7 +524,7 @@ function runVM(m,t,v){
    if(k==='digitalWrite')m.out[pin(a)]=+!!val(y)
    if(k==='analogWrite'){if(a!==4)throw Error('PWM 输出请选择 '+(m.esp?'IO5':'PA8'));m.mode[4]=3;m.out[4]=clamp(val(y),0,255)}
    if(k==='timer1'){if(m.esp)throw Error('ESP32 使用 pwmHz 设置 PWM');let hz=72e6/((a+1)*(val(y)+1));if(hz<.1||hz>50||!Number.isFinite(hz))throw Error('教学定时器范围 0.1～50 Hz');m.hz=hz}
-   if(k==='Serial.println'){m.log.push(t.toFixed(3)+' s   '+a);if(m.log.length>10)m.log.shift()}
+   if(k==='Serial.println'){m.onPrint?.(a,t);m.log.push(t.toFixed(3)+' s   '+a);if(m.log.length>10)m.log.shift()}
    if(k==='delay'){m.wait=t+Math.max(0,a)/1e3;break}
   }
   if(m.pc>=m.ops.length)m.pc=m.loop
@@ -462,7 +575,7 @@ function sendCommand(){
  let vm=sim.ref[radioID].vm,value=$('cmdInput').value,k=+$('channel').value
  if(!connected(vm))return $('cmdStatus').textContent='消息未送达，请先恢复链路。'
  if(value===''||!Number.isInteger(+value)||!range(+value,0,255))return $('cmdStatus').textContent='请输入 0～255 的整数。'
- vm.air.remote[k]=+value;vm.air.cmd={k,value:+value,mode:vm.air.mode}
+ vm.air.remote[k]=+value;(vm.air.stamps??={})[k]=sim.time;vm.air.cmd={k,value:+value,mode:vm.air.mode}
  $('cmdStatus').textContent='已送达 CH '+k+'，值为 '+value+'。程序下次读取后生效。'
  result=null
  if(playing)sim.tick(60)
@@ -558,7 +671,7 @@ function busLink(board,c){
   }
   return {hz,addr,reg,wr,data,out,ok,status,bus,limit,frame,fault:fault||(status==='地址 NACK'?'目标地址没有设备应答':status==='寄存器 NACK'?'寄存器不存在或只读':'')}
  }
- let api={count:0,history:[],last:null,tx:null,rx:null,sent:0,received:0,
+ let api={limit:Infinity,lost:0,count:0,history:[],last:null,tx:null,rx:null,sent:0,received:0,
   line,iic,
   record(q){api.history.unshift(q);api.history.length=Math.min(10,api.history.length);api.last=q;api.count++;return q},
   transmit(byte,m){
@@ -566,6 +679,7 @@ function busLink(board,c){
   },
   receive(byte,m){
    let pkt=line(byte&255,m,'rx');api.rx=pkt
+   if(pkt.ok&&queue.length>=api.limit){api.lost++;pkt.ok=false;pkt.fault='接收队列已满，丢弃新字节'}
    if(pkt.ok){queue.push(pkt.got);api.received++}
    return api.record(pkt)
   },
@@ -620,7 +734,7 @@ function newSim(b){
   ref[c.id]=d;return d
  })
  ids.GND=n
- for(const d of list)if(d.vm)d.vm.link=busLink(b,d.c)
+ for(const d of list)if(d.vm){d.vm.link=busLink(b,d.c);if(b.rxLimit===8)d.vm.link.limit=8}
  
  let links=b.w.map(w=>[ids[w.a],ids[w.b]]),m=Array.from({length:n},()=>new Float64Array(n+1))
  let v=new Float64Array(n+1),curr=new Float64Array(n+1),t=0,err='',needs=true
@@ -1372,6 +1486,10 @@ const levelKey=()=>course+'-'+idx,lesson=()=>lessons[course][idx],component=id=>
 function toast(s){clearTimeout(oldToast);$('toast').textContent=s;oldToast=setTimeout(()=>$('toast').textContent='',2900)}
 function topbar(){
  $('courses').innerHTML=courses.map((name,i)=>btn('course:'+i,name,['CircuitBoard','Activity','Cpu','Radio'][i],course===i?'on':'')).join('')
+ const adv=!!lesson()?.pro,pro=$('classicOpen')
+ pro.classList.toggle('proHighlight',adv)
+ pro.dataset.a=adv?'proOpen':course>=2?'proShelf':'classics'
+ pro.innerHTML=adv?ico('SquareTerminal',16)+'工程调试':course>=2?ico('Cpu',16)+'进阶工程':ico('BookMarked',16)+'经典例题'
  $('score').innerHTML=ico('Trophy',17)+won.size*50+' XP'
  $('sceneName').innerHTML=ico('Layers',17)+esc(lesson()?.title||b.name||'自由实验')+ico('ChevronDown',15)
  $('flow').classList.toggle('on',flow);$('stage').classList.toggle('noFlow',!flow)
@@ -1473,7 +1591,7 @@ function showDetails(){
   let l=lesson(),done=won.has(levelKey())
   d.innerHTML=`<div class="row"><div class="sidehead">${ico('Target',20)}${l?'挑战任务':'自由实验'}</div>${btn('lessons','全部关卡 '+ico('ChevronRight',14),'','more')}</div>
    <div class="hero">${robot()}<small>${l?'第 '+pad(idx+1)+' 关':(idx<-1?'扩展实验':'开放实验台')}</small><h3>${l?.name||bonus[-2-idx]?.name||'创造你的电路'}</h3>${l?'<span class="xp">'+ico(done?'Check':'Zap',13)+(done?'已通关':'+50 XP')+'</span>':''}</div>`+
-  (l?'<div id="goals"></div><div class="actions">'+btn('hint','提示','Lightbulb','soft')+(done&&result?.every(Boolean)?btn('next','下一关','ArrowRight','primary'):btn('verify','验证电路','CircleCheck','primary'))+'</div>'+(hint?'<div class="hint">'+l.hint+'</div>':'')+(result?'<div class="feedback">'+(result.every(Boolean)?'全部达成，挑战成功！':'还有目标尚未达成，试试提示。')+'</div>':''):'<p class="propTxt">'+(bonus[-2-idx]?.tip||'拖入元件，点击两个引脚连线。点击导线或使用仪表检查电流、电压。点击元件可调参数。')+'</p><div class="actions">'+btn('save','保存电路','Save','primary')+btn('help','指南','BookOpen','soft')+'</div>')
+  (l?'<div id="goals"></div><div class="actions">'+btn('hint','提示','Lightbulb','soft')+(done&&result?.every(Boolean)?btn('next','下一关','ArrowRight','primary'):btn(l.pro?'proOpen':'verify',l.pro?'工程调试':'验证电路','CircleCheck','primary'))+'</div>'+(hint?'<div class="hint">'+l.hint+'</div>':'')+(result?'<div class="feedback">'+(result.every(Boolean)?'全部达成，挑战成功！':'还有目标尚未达成，试试提示。')+'</div>':''):'<p class="propTxt">'+(bonus[-2-idx]?.tip||'拖入元件，点击两个引脚连线。点击导线或使用仪表检查电流、电压。点击元件可调参数。')+'</p><div class="actions">'+btn('save','保存电路','Save','primary')+btn('help','指南','BookOpen','soft')+'</div>')
   d.insertAdjacentHTML('beforeend',panelLinks())
  }
  updateDetails()
@@ -1651,7 +1769,7 @@ function refreshScene(force=false){
 }
 function transform(){
  let el=$('stage'),w=el.clientWidth,h=el.clientHeight
- baseScale=Math.min(w/810,(h-92)/560,1.43)
+ baseScale=Math.min(w/810,Math.max(1,h-92)/560,1.43)
  scale=baseScale*zoom
  let a=w/2+(pan.x-400)*scale,b=h/2+(pan.y-280)*scale
  $('world').setAttribute('transform','translate('+a+','+b+') scale('+scale+')')
@@ -2037,7 +2155,7 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(activeModal)closeDialog();else{closeSide();selectTool();selectItem(null)}return}
- if(e.target.id==='editor'&&e.key==='Tab'){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');return}
+ if(['editor','proCode'].includes(e.target.id)&&e.key==='Tab'){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');return}
  if(e.target.matches('input,textarea,select')){if(e.key==='Enter'&&e.target.matches('input'))e.target.blur();return}
  if(activeModal)return
  let key=e.key.toLowerCase(),k=e.ctrlKey||e.metaKey?({s:'save',z:e.shiftKey?'redo':'undo',y:'redo'})[key]:({v:'pick',h:'pan',w:'wire',e:'erase',delete:'delete',backspace:'delete',r:'rotate',' ':'play','+':'plus','-':'minus'})[key]
@@ -2113,8 +2231,8 @@ function panelLinks(){
  }
  if(k==='radio')note='本地虚拟链路 · 消息与耗电估算'
  if(k==='power')note='查看压差、损耗和效率'
- return (k?'<div class="liveLab">'+paneBtn(k)+'<small id="miniMetric">'+note+'</small></div>':'')+(l?.brief?'<p class="caseBrief">'+l.brief+'</p>':'')+
- '<div class="row miniLinks">'+btn('related','相关课程','BookOpen','more')+btn('cases','工程案例','CircuitBoard','more')+'</div>'
+ return (l?.pro?btn('proShelf','切换进阶工程','Layers','soft full proLaunch'):course>=2?btn('proShelf','进阶工程 · 8 项','Cpu','soft full proLaunch'):'')+(k?'<div class="liveLab">'+paneBtn(k)+'<small id="miniMetric">'+note+'</small></div>':'')+(l?.brief?'<p class="caseBrief">'+l.brief+'</p>':'')+
+ currentClassicLink()+'<div class="row miniLinks">'+btn('related','相关课程','BookOpen','more')+btn('cases','工程案例','CircuitBoard','more')+'</div>'
 }
 function caseList(filter=-1){
  let list=[[1,8,'USB 传感器供电板','5 V → 3.3 V','LDO 压差、去耦与温升','BatteryCharging'],[1,12,'锂电池手持终端','3.0～4.2 V','宽输入范围与低电量电流','Zap'],[1,17,'温度采集前端','50 Hz 工频','在抑制噪声和保留有用信号之间取舍','Activity'],[1,18,'麦克风耦合级','20 Hz 音频','高通截止频率与直流偏置隔离','Waves'],[2,10,'PC 调试接口','USART2','3.3 V TTL 收发与回显测试','SquareTerminal'],[2,14,'数字温度探头','I²C1 · 400 kHz','上拉、线电容与速度预算','Cpu'],[0,8,'低功耗遥控按键','3.3 V GPIO','确定空闲电平并降低按下耗流','Pointer'],[1,11,'工业控制器电源','12 V → 5 V','反馈电阻与输出精度','CircuitBoard'],[1,20,'电源输出滤波','LC 二阶','滤波衰减与谐振峰值','ChartSpline'],[1,2,'低侧晶体管驱动','NPN','控制端限流与饱和压降','Microchip']]
@@ -2122,7 +2240,7 @@ function caseList(filter=-1){
  const full=list.length
  if(filter>=0)list=list.filter(item=>item[0]===filter)
  const chooser='<div class="caseFilters">'+['全部',...courses].map((s,i)=>btn('filterCases:'+(i-1),s,'',i-1===filter?'soft':'neutral')).join('')+'</div>'
- dialog(ico('CircuitBoard',22)+'工程案例 · '+full,'<div class="row"><p>选择应用场景。点击元件可查看作用和选型理由。</p>'+btn('compare','开发板选型','Cpu','soft')+'</div>'+chooser+'<div class="caseGrid">'+list.map(([i,j,name,tag,text,icon])=>btn('jump:'+i+'-'+j,'<div class="row">'+ico(icon,23)+'<small>'+tag+'</small></div><h3>'+name+'</h3><p>'+text+'</p>','','caseCard')).join('')+'</div><p class="foot">案例使用可编辑的教学电路，聚焦单项设计决策，实物设计还要核对具体料号与板级条件。</p>','cases',820)
+ dialog(ico('CircuitBoard',22)+'工程案例 · '+full,'<div class="row"><p>选择应用场景。点击元件可查看作用和选型理由。</p>'+btn('proShelf','进阶工程','Cpu','primary')+btn('compare','开发板选型','Cpu','soft')+'</div>'+chooser+'<div class="caseGrid">'+list.map(([i,j,name,tag,text,icon])=>btn('jump:'+i+'-'+j,'<div class="row">'+ico(icon,23)+'<small>'+tag+'</small></div><h3>'+name+'</h3><p>'+text+'</p>','','caseCard')).join('')+'</div><p class="foot">案例使用可编辑的教学电路，聚焦单项设计决策，实物设计还要核对具体料号与板级条件。</p>','cases',820)
 }
 function powerPanel(){
  let p=calcPower(sim),c=component('U1')
@@ -2276,6 +2394,7 @@ function diagnostic(scan){
 }
 function learnAction(k,str,n){
  switch(k){
+ default:classicAction(k,n);break
  case 'jump':{let [i,j]=str.split('-').map(Number);loadBoard(i,j);break}
  case 'analyze':{let t=sectionType();if(t==='radio')openRadio();else if(t==='ac')sweepPanel();else if(t==='power')powerPanel();else busPanel();break}
  case 'radio':openRadio();break
@@ -2343,20 +2462,21 @@ unit(5,'验证矩阵与量产测试','1-12','把需求转换成可重复的测�
 unit(5,'工程面试怎样讲项目','2-10','用“需求、约束、方案、计算、测量、复盘”组织回答。优先讲自己做过的选择及验证证据，并明确仿真与实物的界限。','遇到故障题先定义可复现条件，再按供电、电气、时序、协议、软件逐层排除。每一步都说明用什么仪器、预期看到什么、异常时下一步做什么。','例题：新板串口偶发丢包。说明数据速率与错误形态，检查电平与采样点，统计 PE、FE、ORE，再评估中断延迟、队列深度和最坏消费速度。最后用长时间压力测试验证修复。','面试官问“怎么证明修好了”，更有说服力的是？','重启一次正常|代码已经提交|相同复现条件下前后指标及边界回归',2,'要能区分暂时没有观察到错误与错误根因已被验证。')
 
 let currentChapter=0,bookStage=0,passed=new Set(readStore('read',[]))
-function chapterFor(){
+function chapterFor(i=course,j=idx){
+ if(lessons[i]?.[j]?.pro)return lessons[i][j].pro.book
  let byLevel=[[16,16,16,16,17,17,16,16,18,2],[1,2,4,6,3,13,14,15,10,11,12,13,14,14,5,5,6,7,8,8,9,9],[18,20,18,19,20,19,21,21,22,21,23,25,25,24,26,25]]
  byLevel[0].push(16,16,16,16)
  byLevel[1].push(33,34,35,36,37,38,39,40,33,36)
  byLevel[2].push(41,42,43,44,45,46,47,48)
  byLevel.push([49,50,51,52,53,54,54,55,56,56])
- return byLevel[course]?.[idx]??[16,0,18,49][course]
+ return byLevel[i]?.[j]??[16,0,18,49][i]
 }
 function books(stage=bookStage){
  bookStage=stage
  let first=chapters.findIndex((q,i)=>!passed.has(i))
  dialog(ico('BookOpen',21)+'工程图书馆',`<div class="bookHero"><div><small>学习路线　/　${stages.length} 个阶段</small><h2>从第一盏灯到整板验证</h2><p>自测已通过 ${passed.size} / ${chapters.length} 节</p></div>${btn('chapter:'+Math.max(0,first),first<0?'从头复习':passed.size?'继续学习':'开始学习','Play','primary')}</div>
- <div class="row bookTools"><label class="search">${ico('Search')}<input id="librarySearch" placeholder="搜索容抗、LDO、UART、I2C…" autocomplete="off"></label><div class="fileline">${btn('cases','工程案例','CircuitBoard','neutral')}${btn('manual','元件手册','Blocks','neutral')}</div></div>
- <div class="libraryGrid"><div class="stageList">${stages.map((s,i)=>btn('tabBook:'+i,'<b>0'+(i+1)+'</b>'+s+'<span>'+chapters.filter((c,j)=>c.stage===i&&passed.has(j)).length+'/'+chapters.filter(c=>c.stage===i).length+'</span>','',stage===i?'active':'')).join('')}</div><div id="bookRows"></div></div><p class="foot">零基础可按顺序学习。配套实验练习关键原理，工程评审与量产能力还需通过实物项目积累。</p>`,'books',800)
+ <div class="row bookTools"><label class="search">${ico('Search')}<input id="librarySearch" placeholder="搜索容抗、LDO、UART、I2C…" autocomplete="off"></label><div class="fileline">${btn('classics','经典例题','BookMarked','soft')}${btn('cases','工程案例','CircuitBoard','neutral')}${btn('manual','元件手册','Blocks','neutral')}</div></div>
+ <div class="libraryGrid"><div class="stageList">${stages.map((s,i)=>btn('tabBook:'+i,'<b>'+pad(i+1)+'</b>'+s+'<span>'+chapters.filter((c,j)=>c.stage===i&&passed.has(j)).length+'/'+chapters.filter(c=>c.stage===i).length+'</span>','',stage===i?'active':'')).join('')}</div><div id="bookRows"></div></div><p class="foot">零基础可按顺序学习。配套实验练习关键原理，工程评审与量产能力还需通过实物项目积累。</p>`,'books',800)
  $('librarySearch').oninput=bookRows;bookRows()
 }
 function bookRows(){
@@ -2518,7 +2638,7 @@ unit(7,'温度越界与报警回差','2-19',
 unit(7,'旋钮调速与硬件 PWM','2-20',
  '把电位器接 PA0，程序换算占空比，TIM1 从 PA8 输出脉冲。硬件定时器可以在程序处理串口和按键时继续计数。实验用 LED 指示控制量，实物电机还需功率级、续流和启动保护。',
  '定时器频率由计数时钟、预分频和重装值决定，调占空比主要改变每个周期内的高电平时间。游戏为便于观察使用慢速 PWM。实际选频还要平衡可闻噪声、驱动损耗与调节分辨率。',
- '在 72 MHz 教学时钟下设 PSC = 7199、ARR = 999，频率 10 Hz，周期 100 ms。将 12 位 ADC 映射到 0～255。旋钮放在四分之一处，示波器应看到每周期约 25 ms 的高电平。再试四分之三位置。',
+ '在 72 MHz 教学时钟下设 PSC = 7199、ARR = 499，频率 20 Hz，周期 50 ms。载入「限幅调速」，把 12 位 ADC 映射到 51～255，保证至少 20% 占空比。旋钮在中点时输出约 60%，每周期约 30 ms 为高电平。再试两端。',
  '看见占空比升到 75%，能否断言实际风扇转速为额定转速的 75%？',
  '能，二者严格成正比|能，只需频率固定|还要结合负载和转速反馈',2,
  'PWM 给出驱动命令。负载转矩、摩擦和电源压降都会影响速度，闭环控制还需要测速。')
@@ -2532,7 +2652,7 @@ unit(7,'锂电池欠压检测与分压耗电','2-21',
 unit(7,'把采样结果送到上位机','2-22',
  '调试台离控制板很近，USB 转串口配合 USART2 可查看采样值。较长的工业布线可选 RS-485 收发器，仍要自行规定消息边界和站点地址。先约定字节含义、量程与发送频率。',
  '12 位采样有 4096 个码，一个字节只能表达 256 个值。若只需趋势，可把原码除以 16。若需无损传送，则用两字节并约定顺序。共享数据线需要严格控制发送使能，三态缓冲器实验可观察释放总线的过程。',
- '将输入调到接近量程中点，观察 ADC 原码和 TX 记录。原码 2048 若缩为高 8 位应得 128，直接取低字节则为 0。另算链路预算，115200 波特、8N1 每字节占 10 位，理论上限是 11520 B/s。四字节一帧最多约 2880 帧/s，尚未计入空闲时间。',
+ '先载入「串口采温」，将温度设为 26 °C。程序用原码换算摄氏度后发送，TX 应为 0x1A。若改为传原码，2048 缩为高 8 位应得 128，直接取低字节则为 0。另算链路预算，115200 波特、8N1 每字节占 10 位，理论上限是 11520 B/s。四字节一帧最多约 2880 帧/s，尚未计入空闲时间。',
  '上位机收到的单字节在旋钮缓慢升高时周期性回零，应先查什么？',
  '是否只发送了低字节|采样定时器的溢出周期|串口空闲电平',0,
  '每越过 256 的整数倍，低字节就回到 0。对照原始码和线上字节可快速确认截断问题。')
@@ -2607,17 +2727,782 @@ unit(8,'上报间隔、电池寿命与低压预警','3-8',
 chapters[16].why+=' 对照新项目时，先确定输入和输出的含义。同或门判断两位是否相同，00 也会输出 1。二选一 MUX 用 S 决定 Y 取 A 或 B。三态缓冲器使能关闭后会释放总线，这一状态记作 Z。二四译码器用两位地址选择一路输出，地址 10 对应从零开始编号的 Y2。'
 chapters[16].example+=' 再试数字电路第 13 关。上拉电阻 10 kΩ 接 3.3 V，三态门主动拉低时约流过 0.33 mA。关断使能后，电压被上拉到高电平，电流降到微安级。用表笔验证高阻与低电平的区别。'
 
+// Compact worked examples with a separate, local calculation pad. The sketches
+// use analytical models; the lab button returns to the actual circuit solver.
+const classics=[]
+function classicPart(i,j,artwork,title,task,idea,work,lab,pitfall,model,quiz){
+ classics.push({i,j,artwork,title,task,idea,work,lab,pitfall,model,quiz})
+}
+const numEx=(v,dp=2)=>String(+v.toFixed(dp))
+const pairEx=x=>x.toString(2).padStart(2,'0')
+const maskEx=x=>(1<<x).toString(2).padStart(4,'0')
+classicPart(0,6,'XOR','半加器的 1 + 1','只用两个逻辑门，把 A、B 相加。Y1 显示和位，Y2 显示进位。',
+ '两输入都为 1 时，结果要写成二进制 10。个位归零，较高一位变成 1。异或门负责判断恰有一个 1，与门负责检测同时为 1。',
+ 'S = A ⊕ B，C = A · B。按 00、01、10、11 枚举，S 依次为 0、1、1、0，C 依次为 0、0、0、1。数值 = 2C + S。',
+ '先把 IN1 和 IN2 都设为 1，观察初始错误。点 U1 把或门改为异或门，保留 U2 与门。逐一切换四组输入，对照两个指示灯，再验证。',
+ '把或门当作异或门，前三组输入都能通过。只要漏测 11，就发现不了逻辑错误。',
+ ['输入 AB','',0,3,1,3,'和位 S','',x=>(x>>1)^(x&1),x=>'进位 C = '+(x===3?1:0)+'　十进制和 = '+((x>>1)+(x&1)),pairEx],
+ ['若再加入来自低位的进位 1，A、B 也都为 1，三者相加的十进制结果是多少？','',3,0,'三个 1 相加得 3，即二进制 11。加入进位输入后就需要全加器。'])
+classicPart(0,5,'DFF','用一位记忆做二分频','4 Hz 方波送入 D 触发器，只用一根反馈线得到 2 Hz 方波。',
+ '把反相输出接到 D，每遇到上升沿，Q 就采样原来的反值。经过两个上升沿才回到原状态，下降沿不触发更新。',
+ '输入周期 Tin = 1 / 4 = 0.25 s。Q 每 0.25 s 翻转一次，完整周期为 0.5 s。输出频率 fQ = 1 / 0.5 = 2 Hz。',
+ '把 CLK1 设为 4 Hz。点示波器看 Y1，选择 1 s 的窗口。再把红表笔移到 CLK1 输出，比较两个波形在相同时间里的完整周期数。',
+ '一次翻转只完成半个周期。统计全部边沿会把方波频率高估一倍。',
+ ['输入频率','Hz',1,20,1,4,'Q 输出','Hz',x=>x/2,x=>'输出周期 '+numEx(2000/x,1)+' ms'],
+ ['输入为 24 Hz，串联两个同样的二分频器，最终频率是多少？','Hz',6,0,'每一级除以 2，24 ÷ 2 ÷ 2 = 6 Hz。'])
+classicPart(0,12,'TRI','共享总线怎样交接','3.3 V 总线通过 10 kΩ 上拉，D 固定为 0。关闭使能后，为什么电压反而升高？',
+ '主动输出低电平时，电流从电源经上拉电阻流入驱动器。关闭使能后输出转为高阻，外部电阻决定了空闲电位。',
+ '忽略驱动管压降，主动拉低时 I ≈ 3.3 V / 10 kΩ = 0.33 mA。关闭输出后，10 MΩ 指示输入只取约 0.33 µA，故 Y 约为 3.30 V。',
+ '先点电流档测 R1，再点电压档测 Y1。切换 IN2 使 EN 为低，复测两项。预期电流降到微安级，高电平由上拉提供。',
+ '高阻 Z 代表输出释放，对应的电压由其他支路决定。两路推挽输出同时接管且电平相反时会出现大电流。',
+ ['上拉电阻','kΩ',1,30,1,10,'拉低时电流','mA',x=>3.3/x,x=>'按理想低电平估算　耗散 '+numEx(10.89/x)+' mW'],
+ ['把上拉换成 4.7 kΩ，忽略输出压降，拉低时电流约为多少？保留两位小数。','mA',.70,.006,'3.3 ÷ 4.7 ≈ 0.702 mA。减小阻值让上升更快，也增加低电平耗流。'])
+classicPart(0,13,'DEC','两根地址线选中四路','一个控制器要从四个外设中选一路。A 是高位、B 是低位，要求只选编号 2。',
+ '两个二值输入有四种组合。译码器把地址变成四根互斥的使能线，稳态时只有对应一路有效。',
+ '编号 n = 2A + B。取 A = 1、B = 0 得 2。按 Y3、Y2、Y1、Y0 排列，输出为 0100。Y2 = A ∧ (¬B)。',
+ '切换 IN1 到 1、IN2 到 0，确认只有 Y2 发亮。然后遍历 00、01、11，检查每次恰好只有一盏灯亮。',
+ '先确认地址高低位与输出极性。实际低有效片选需要反相或选用低有效译码器，地址切换还可能产生毛刺。',
+ ['地址 AB','',0,3,1,2,'有效输出编号','',x=>x,x=>'Y3 到 Y0　'+maskEx(x),pairEx],
+ ['要独立寻址 8 路，用二进制编码至少需要几根地址线？','根',3,0,'2² 只有 4 种状态，2³ 才有 8 种。还需要全关状态时，可以另加一个使能输入。'])
+
+classicPart(1,0,'LED','5 V 点亮一盏红灯','电源 5 V，红灯正向压降按 2 V 估算，目标电流在 12～15 mA 之间。如何选 R1？',
+ 'LED 在导通附近的电流对电压很敏感。串联电阻承担余下压差，把电流限制到可预测的范围。',
+ 'R 最小约 (5 − 2) / 0.015 = 200 Ω，最大约 250 Ω。取常用值 220 Ω，电流约 13.64 mA，电阻耗散约 41 mW。',
+ '观察初始 330 Ω 下约 9.26 mA 的读数。点 R1 输入 220，按回车，预期约 13.69 mA。换蓝灯比较电流，再换回红灯验证。',
+ '只用 5 V 除以 R 会漏掉灯的压降。试算固定为 2 V，实验台会根据实际电流重新算结压降。',
+ ['电阻 R1','Ω',150,680,10,220,'红灯电流','mA',x=>3000/x,x=>'电阻功率约 '+numEx(9000/x,1)+' mW'],
+ ['仍用 5 V 供电，换压降约 3 V 的蓝灯。若目标为 10 mA，理想限流电阻是多少？','Ω',200,0,'R = (5 − 3) / 0.010 = 200 Ω。量产还要用最高供电和最低正向压降复核电流。'])
+classicPart(1,2,'NPN','NPN 为何不再放大','3.3 V 逻辑源经 10 kΩ 接基极，集电极串 470 Ω 接 5 V，发射极接地。β 取 100。',
+ '基极提供驱动，集电极电流还受外部负载限制。两种机制谁先达到上限，决定三极管是在放大区还是接近饱和。',
+ '按 VBE ≈ 0.7 V，IB ≈ 0.26 mA。按 β 估得 26 mA，但饱和压降取 0.2 V 时负载只允许 (5 − 0.2) / 470 ≈ 10.21 mA。因此预计进入饱和。',
+ '单击 IN1 变高。用电流档依次点 Q1 的 B、C 脚，再测 C 对地电压。把 R2 换到 100 kΩ，观察电流与集电极电压反向变化。恢复 10 kΩ 验证。',
+ 'β 是放大区近似值，饱和时不能继续套用。真实设计还要用器件手册给出的饱和测试条件核对基极驱动。',
+ ['基极电阻 R2','kΩ',2,100,1,10,'集电极电流','mA',x=>Math.min(260/x,4800/470),x=>'基极 '+numEx(2600/x,1)+' µA　'+(260/x>4800/470?'负载限流':'基极驱动限制')],
+ ['若 R2 为 100 kΩ，β 仍取 100、VBE 取 0.7 V，集电极电流估算是多少？','mA',2.6,.01,'IB = 2.6 V / 100 kΩ = 26 µA。放大 100 倍得 2.6 mA，低于负载上限。'])
+classicPart(1,3,'C','RC 充电为什么是 63%','1 kΩ 和 100 µF 串联，电容从 0 V 开始，给它一个 3.3 V 阶跃。100 ms 后能充到多少？',
+ '开始时电阻两端压差最大，充电最快。电容电压越接近电源，电流越小，因此它逐渐逼近目标电压。',
+ '时间常数 τ = RC = 0.1 s。VC(t) = 3.3 × (1 − exp(−t/τ))。经过一个 τ，达到 63.2%，约 2.09 V。五个 τ 后约为 3.28 V。',
+ '把 C1 改为 100 µF，看示波器上的充放电曲线。2 Hz、50% 方波的高电平只持续 250 ms，可把 CLK1 降到 0.5 Hz 看更完整的充电段，再恢复原频率。',
+ '计算板按理想单次阶跃。实验台有信号源内阻且周期性放电，第二次充电往往带有残余电压。',
+ ['充电时间','ms',0,500,5,100,'电容电压','V',x=>3.3*(1-Math.exp(-x/100)),x=>'已充至终值的 '+numEx(100*(1-Math.exp(-x/100)),1)+'%'],
+ ['电阻不变，电容增至 220 µF。新的时间常数是多少？','ms',220,0,'1000 Ω × 220 µF = 0.22 s = 220 ms。'])
+classicPart(1,17,'ML','从两个指标反推 RC','温度信号频率 1 Hz，要求保留至少 97%。工频干扰 50 Hz，要求只留下 10% 以内。R = 10 kΩ。',
+ '在输出点对地接电容。频率越高，容抗越低，更多交流电流被旁路。要同时检查通带和阻带，才能确定电容值。',
+ '低通增益 = 1 / √(1 + (f/fc)²)。代入两项要求得到 3.99 ≤ fc ≤ 5.03 Hz。由 C = 1/(2πRfc)，取 3.3 µF，fc ≈ 4.82 Hz。1 Hz 保留 97.9%，50 Hz 保留 9.6%。',
+ '点「容抗与扫频」，用 0.1 µF 记住基准曲线，再调到 3.3 µF。分别看 1 Hz 和 50 Hz 的幅值，最后在 50 Hz 应用到电路并验证。',
+ '若只追求降低工频幅值，选到 10 µF 会让 1 Hz 的信号也只剩约 84.7%，真实变化会被低估。',
+ ['频率','Hz',0,100,1,50,'保留幅度','%',x=>100/Math.hypot(1,2*Math.PI*x*.033),x=>x?'3.3 µF 的容抗约 '+numEx(1e6/(2*Math.PI*x*3.3),1)+' Ω':'理想电容直流稳态开路'],
+ ['保持同一截止频率，将电阻改成 20 kΩ，电容应改为多少？原电容 3.3 µF。','µF',1.65,.005,'截止频率取决于 RC 乘积。电阻加倍，电容减半，3.3 ÷ 2 = 1.65 µF。'])
+classicPart(1,18,'ML','麦克风怎样隔直保低音','串联耦合电容，输出电阻 10 kΩ。要求 20 Hz 至少保留 89%，2 Hz 漂移压到 25% 以下。',
+ '把电容放到信号通路上，从电阻两端取输出。稳定直流不能持续通过电容，音频变化可以驱动后级电阻。',
+ '取 C = 1.6 µF，fc ≈ 9.95 Hz。高通增益 = f / √(f² + fc²)。20 Hz 时约 89.5%，2 Hz 时约 19.7%。',
+ '点扫频，改 C1 为 1.6 µF。输入 2 Hz，再改到 20 Hz，观察输出峰值由约 0.197 V 提升到 0.895 V。保持 20 Hz 应用并验证。',
+ '电容过小会削弱低音，过大会放过原本要抑制的慢漂移。后级输入电阻改变也会改变截止频率。',
+ ['频率','Hz',0,100,1,20,'保留幅度','%',x=>100*x/Math.hypot(x,1/(.032*Math.PI)),x=>'1 V 峰值输入　输出 '+numEx(1000*x/Math.hypot(x,1/(.032*Math.PI)),1)+' mV'],
+ ['R 保持 10 kΩ，电容换成 3.2 µF，新的截止频率约为多少？保留一位小数。','Hz',5,.05,'容量加倍后截止频率减半，9.95 ÷ 2 ≈ 4.97 Hz，保留一位小数为 5.0 Hz。'])
+
+classicPart(1,11,'FB','12 V 降到 5 V 的反馈网络','开关稳压器将反馈端维持在 0.8 V。下臂电阻 10 kΩ，如何算出上臂，使输出达到 5 V？',
+ '反馈端只取输出的一部分。若采样电压低于基准，控制器会提高输出。增大上臂使同一输出对应的采样电压下降，因此新的稳态输出反而升高。',
+ 'Vout = 0.8 × (1 + R上 / R下)。反求 R上 = 10 × (5 / 0.8 − 1) = 52.5 kΩ。分压支路电流约 0.8 V / 10 kΩ = 80 µA。',
+ '点 U1，把上臂从 30 改为 52.5，单位 kΩ。保持下臂 10，打开电源分析。在 50 Ω 负载下应接近 5 V、100 mA，含内阻时实测略低。',
+ '不要把电压比直接当成两臂的电阻比。反馈网络还应考虑标准阻值、精度和输入偏置。游戏只计算稳态。',
+ ['上臂电阻','kΩ',10,100,.5,52.5,'理想输出','V',x=>.8*(1+x/10),x=>'反馈 '+numEx(.8*(1+x/10)*10/(10+x))+' V　分压电流 80 µA'],
+ ['改做 3.3 V 输出，基准 0.8 V、下臂 10 kΩ 不变。上臂应取多少？','kΩ',31.25,.005,'10 × (3.3 / 0.8 − 1) = 31.25 kΩ。选用近似标准值后应重新计算输出容差。'])
+classicPart(1,10,'LDO','LDO 输出正常却发烫','负载 200 mA，输出 3.3 V。环境温度 40 °C、热阻 65 °C/W，希望结温低于 85 °C。',
+ '线性稳压器把多余的输入输出压差转化成热量。按负载电流先算耗散，再用热阻估算温升，才能判断芯片是否适合长期工作。',
+ '9 V 输入时，P ≈ (9 − 3.3) × 0.2 = 1.14 W，结温约 114.1 °C。改用上级 5 V 电源后，P ≈ 0.34 W，结温约 62.1 °C。',
+ '稳定后点电源分析，记录当前损耗和结温。把 V1 从 9 V 改成 5 V，再开面板复测。两次都要同时检查输出电压和负载电流。',
+ '不能无限压低输入，低于压差要求时会掉压。实际热阻取决于封装、铺铜和散热。计算板忽略静态电流。',
+ ['输入电压','V',3.6,12,.1,5,'估算结温','°C',x=>40+13*(x-3.3),x=>'损耗 '+numEx((x-3.3)*.2,3)+' W　'+(40+13*(x-3.3)<85?'低于 85 °C':'达到或超过 85 °C')],
+ ['改用 6 V 输入，其他条件不变，估计结温是多少？','°C',75.1,.06,'损耗 0.54 W，温升 0.54 × 65 = 35.1 °C，加上环境 40 °C 得 75.1 °C。'])
+classicPart(1,31,'LOOP','4～20 mA 长线为何欠量程','压力变送器满量程输出 20 mA，往返线阻 300 Ω、采样电阻 150 Ω。要求变送器端压至少 11 V。',
+ '变送器要调节自身压降才能维持目标电流。当电源余量不足，它就无法维持 20 mA，使满量程压力看起来偏低。',
+ '目标电流下，线缆压降 6 V，采样压降 3 V。另预留端压 11 V，理想最低供电 20 V。选 24 V 后，变送器实际可分到约 15 V。',
+ '先用 12 V 观察电流不足。把 V1 改为 24 V，电压档跨接 R1 两端，确认约 3 V。跨接 X1 两端，确认约 15 V，再测串联电流。',
+ '回线也有压降，R1 负端并非 0 V。曲线显示维持 20 mA 时的电压预算，负余量表示目标无法满足，实际电流会下降。',
+ ['供电电压','V',12,30,1,24,'相对 11 V 目标余量','V',x=>x-20,x=>'目标电流下可分给 X1 约 '+(x-9)+' V'],
+ ['供电 24 V、采样 150 Ω，仍要求变送器端压至少 11 V，忽略电源内阻，往返线阻上限是多少？','Ω',500,0,'扣去变送器和采样电阻，线缆最多分到 10 V。10 V / 0.020 A = 500 Ω，实际选线还应留裕量。'])
+
+const idealCodeEx=mv=>Math.round(4095*mv/3300)
+const pwmEx=x=>51+Math.floor(Math.round(4095*x/100)*204/4095)
+classicPart(2,16,'TEMP','STM32 温度表偏高 50 °C','TMP36 类传感器接 PA0，25 °C 时输出 750 mV。程序却显示 75 °C，故障在哪里？',
+ '先量传感器输出，再看 ADC 原码，最后看软件换算。此传感器每升高 1 °C 增加 10 mV，且 0 °C 时已有 500 mV 偏置。',
+ '原码约 round(750 × 4095 / 3300) = 931。毫伏 = (原码 × 3300 + 2047) / 4095，使用整数除法取近似值。温度 = (毫伏 − 500) / 10。',
+ '将 X1 调到 25 °C，点编程观察错误输出。在示例中载入「温度换算」，写入运行。把 X1 再改到 15 和 37 °C，对照 PA0 电压与串口监视结果。',
+ '直接把毫伏数除以 10 会多算 50 °C。若误差随温度成比例增大，应再查斜率和参考电压。实物乘法需要足够宽的整数。',
+ ['环境温度','°C',-40,125,1,25,'理想 ADC 原码','码',x=>idealCodeEx(500+10*x),x=>'PA0 输入 '+(500+10*x)+' mV　漏减偏置读数 '+(x+50)+' °C'],
+ ['传感器输出 870 mV，按同样斜率和偏置应显示几度？','°C',37,0,'(870 − 500) ÷ 10 = 37 °C。比对多个温度点有助于区分零点偏移与增益误差。'])
+classicPart(2,20,'MCU','旋钮到底也有启动占空比','STM32F103 的 PA8 输出 20 Hz 教学 PWM。旋钮从 0% 转到 100%，输出限定为 20%～100%。',
+ '微型风机可能在过低占空比下无法维持转动。先保留 20% 的下限，再用剩余范围表示旋钮位置。实验用 LED 代替功率驱动和机械负载。',
+ '定时器频率为 72 MHz / (7199 + 1) / (499 + 1) = 20 Hz。输出码 = 51 + 原码 × 204 / 4095。中点约得 153，即 60% 占空比，每周期高电平约 30 ms。',
+ '编程载入「限幅调速」并写入运行。把 RV1 设为 0%、50%、100%，分别查看编程面板 PWM 百分比和示波器 PA8 波形。目标约为 20%、60%、100%。',
+ '旋钮中点对应输出范围的中点，直接乘 255 会丢掉下限。占空比也无法单独保证实际转速，实物要核对启动和反馈。',
+ ['旋钮位置','%',0,100,1,50,'输出占空比','%',x=>pwmEx(x)*100/255,x=>'输出码 '+pwmEx(x)+'　高电平 '+numEx(pwmEx(x)*50/255)+' ms'],
+ ['若周期仍为 50 ms，目标占空比改为 80%，每周期高电平应持续多久？','ms',40,0,'高电平时长 = 50 × 0.8 = 40 ms，剩下 10 ms 为低电平。'])
+classicPart(2,10,'USB','UART 回显与一帧的时间','电脑用 115200 波特、8N1 给 STM32 发十六进制 4B，要求原样回传。',
+ 'TX 接对端 RX 并共地。UART 没有独立时钟线，接收端靠起始位同步，并在每一位的中间采样。回显可以同时测试两个方向。',
+ '8N1 包括起始 1 位、数据 8 位、停止 1 位。每位约 8.68 µs，一帧约 86.81 µs。0x4B 十进制为 75，数据从 D0 先发，依次为 1 1 0 1 0 0 1 0。',
+ '编程载入「USART2 回显」并写入运行。打开 UART 总线调试，在 PC 发送框填 4B，点 PC 发送。检查 RX、TX 两条记录及采样点，两个方向都应收到 0x4B。',
+ '发送一个字节 0x4B 与发送两个字符 4、B 不同。回显往返还会增加软件等待时间，不能只用单帧时长衡量响应。',
+ ['波特率','Bd',9600,230400,9600,115200,'单帧时长','µs',x=>1e7/x,x=>'8N1 连续发送上限 '+x/10+' B/s'],
+ ['改用 9600 波特、8N1，连续传完 96 字节，忽略间隔需要多少毫秒？','ms',100,0,'96 × 10 = 960 位，960 / 9600 = 0.1 s = 100 ms。'])
+classicPart(2,14,'TMP','I²C 提速后为何读不到','把温度总线从 100 kHz 提到 400 kHz。每条线电容 120 pF，上升时间预算 300 ns，灌电流预算 3 mA。',
+ '开漏输出只能主动拉低。器件松开总线后，电阻要给总线电容充电。上拉太大使边沿太慢，太小又会增加拉低电流。',
+ '30% 到 70% 的上升时间约 0.8473 × R × C。R 最大约 2.95 kΩ。按低电平 0.4 V 计算，R 最小约 0.97 kΩ。取 2.2 kΩ，预计 224 ns、1.32 mA。',
+ '把 i2cBegin 参数改成 400000 并写入运行。先观察 4.7 kΩ 时约 478 ns 的提示。把 R1、R2 都设为 2200 Ω，打开 I²C 总线调试，检查两条线上升时间与应答。',
+ '只改一根上拉仍会有另一根线超时。最后一个读字节的 NACK 是主机正常结束读取，与地址阶段无人应答不同。',
+ ['每线上拉','kΩ',.5,8,.1,2.2,'上升时间','ns',x=>.8473*x*120,x=>'拉低电流 '+numEx(2.9/x)+' mA　'+(2.9/x>3?'电流超标':.8473*x*120>300?'上升太慢':'两项均合格')],
+ ['若每线电容升至 200 pF，仍用 2.2 kΩ，上升时间约多少纳秒？取整数。','ns',373,.5,'0.8473 × 2.2 × 200 ≈ 373 ns，超过 300 ns。应重算允许的上拉窗口。'])
+
+classicPart(3,1,'ESP','ESP32 冷柜数据送不到网关','温度读数正常，接收强度 −60 dBm，网关要求用 Wi-Fi 在 CH 1 上报。虚拟程序却选择了 BLE。',
+ 'ESP32-S3 可用两种无线接口。Wi-Fi 连接接入点，BLE 对接附近的虚拟手机。两端要先约定传输方式、消息通道和数值单位，才能正确消费数据。',
+ '游戏设 Wi-Fi 接收门限 −80 dBm。接收强度 −60 dBm 时，余量为 −60 − (−80) = 20 dB。功率比为 10² = 100。信号够强也无法弥补通信方式选错。',
+ '先看无线实验台中的链路名称。载入「无线温度计」并写入运行，保持接入点开启。把 X1 设为 37 °C，等新消息显示 CH 1、37。关闭接入点，观察丢弃计数，再恢复。',
+ '发送成功只代表虚拟链路送达，真实系统还需应用层确认。这里仅按门限判断，无射频或 IP 协议栈。',
+ ['接收强度','dBm',-105,-30,1,-60,'Wi-Fi 余量','dB',x=>x+80,x=>x>=-80?'接入点开启时达到门限':'未达到门限，消息被丢弃'],
+ ['另一台设备测得 −72 dBm，门限仍为 −80 dBm。余量还有多少？','dB',8,0,'−72 − (−80) = 8 dB。若要求 10 dB 余量，还差 2 dB。'])
+classicPart(3,2,'SOIL','温室湿度为何越湿数值越小','土壤探头干端 2800 mV，湿端 800 mV。网关在 CH 2 需要 0～100 的百分数，当前程序却上传了毫伏。',
+ '电容式探头的调理电路决定输出方向。先用干湿两点建立标尺，再把测得的电压投影到相对含水范围内。',
+ '湿度 = (2800 − mV) × 100 / 2000。2300 mV 对应 25%，1300 mV 对应 75%。整数运算用 (2810 − mV) / 20，在标定范围内加半个步长再截断。',
+ '编程载入「湿度上报」并写入。把 X1 分别设为 25% 和 75%。观察 IO1 电压下降，网关 CH 2 的新消息从 25 增至 75。',
+ '原始电压与百分数的变化方向相反。真实探头要按土质重做标定，两点插值得到的相对值并不等于体积含水率。',
+ ['探头输出','mV',800,2800,20,2300,'相对含水读数','%',x=>(2800-x)/20,x=>'IO1 理想原码约 '+idealCodeEx(x)+'　CH 2 上报 '+(2800-x)/20],
+ ['换一支探头，干端 2600 mV，湿端 1000 mV，当前 2000 mV，线性插值的读数是多少？','%',37.5,.01,'(2600 − 2000) / (2600 − 1000) × 100% = 37.5%。'])
+classicPart(3,6,'LED','手机发了 128，灯却没亮','BLE 命令发往 CH 1，接收程序却读取 CH 2。IO5 输出 20 Hz 教学 PWM，命令范围 0～255。',
+ '先确认命令送达，再核对读写通道，最后检查 PWM 和灯电流。通道不匹配时，接收程序读到的是另一个通道的默认值。',
+ '目标占空比 = 128 / 255 ≈ 50.20%。20 Hz 周期为 50 ms，高电平 25.10 ms。3.3 V 理想方波的平均电压约 1.66 V。',
+ '载入「蓝牙调光」并写入，打开无线实验台，选 CH 1，发送 128。观察 IO5 约 50%。再试 0 与 255，最后重新发送 128 并验证。示波器可查看脉冲宽度。',
+ '万用表的瞬时读数可能在高低电平间跳变。应观察完整周期或取平均。真实灯的视觉亮度与占空比不一定线性。',
+ ['下发亮度','',0,255,1,128,'高电平时长','ms',x=>50*x/255,x=>'占空比 '+numEx(100*x/255)+'%　理想均值 '+numEx(3.3*x/255)+' V'],
+ ['频率改为 40 Hz，命令仍为 128，高电平持续约多少毫秒？保留两位小数。','ms',12.55,.006,'周期 25 ms，乘 128 / 255 得约 12.55 ms。占空比不变，脉宽减半。'])
+classicPart(3,8,'ESP','遥测节点能用几天','每次发送耗流 120 mA、持续 10 ms，空闲耗流 2 mA。要求上报间隔 0.9～1.5 s，平均电流不超过 3.3 mA。',
+ '把每个状态消耗的电荷相加，再除以一个完整周期，就得到平均电流。延长间隔减少发送次数，也会增加最坏上报延迟。',
+ '周期 T 用秒。平均电流 = [120 × 0.01 + 2 × (T − 0.01)] / T = 2 + 1.18 / T。0.25 s 时约 6.72 mA，1 s 时约 3.18 mA。由电流限制得 T 至少约 0.908 s。',
+ '在无线实验台记录初始周期与耗电。编程载入「低占空比遥测」并写入，等待至少两条上报。复核 1000 ms 和约 3.18 mA，返回任务验证。',
+ '主画布万用表只测外接支路。无线电流为独立估算，未计稳压损耗、传感器、重连、低温或电池老化。',
+ ['上报周期','s',.1,5,.05,1,'估算平均电流','mA',x=>avgPower(x),x=>'1000 mAh 理想续航 '+numEx(1000/avgPower(x)/24,1)+' 天'],
+ ['周期 1 s，若只有这部分负载，容量 2000 mAh，理想续航约多少天？保留一位小数。','天',26.2,.05,'2000 ÷ 3.18 ÷ 24 ≈ 26.2 天。实物还要按可用容量、供电效率和其他耗流下调。'])
+
+
+// Local practice progress is intentionally independent of the lab XP and library quizzes.
+const classicDone=new Set(readStore('classics',[])),classicValues=[],classicDrafts=[]
+let classicPage=0,classicGroup=-1,classicSearch=''
+const matchingClassic=()=>classics.findIndex(c=>c.i===course&&c.j===idx)
+function currentClassicLink(){
+ const n=matchingClassic()
+ return n<0?'':btn('worked:'+n,'例 '+pad(n+1)+'　'+classics[n].title+ico('ChevronRight',15),'BookMarked','exDirect')
+}
+function classicIndex(group=-1,keep=false){
+ classicGroup=group
+ if(!keep)classicSearch=''
+ const n=matchingClassic(),next=classics.findIndex((_,k)=>!classicDone.has(k))
+ let k=n>=0?n:Math.max(next,0)
+ dialog(ico('BookMarked',21)+'经典例题 · '+classics.length+' 题',
+ '<div class="exIntro"><div><b>电路工坊　/　算一遍，量一遍</b><h2>用仿真检验你的计算</h2><p>每题都有可调曲线、解题过程和配套电路。变式练习已完成 '+classicDone.size+' / '+classics.length+'。</p></div>'+
+ btn('worked:'+k,(n>=0?'本关例题':next>=0?'继续练习':'重新练习')+'　'+pad(k+1)+ico('ArrowRight',17),'','primary')+'</div>'+
+ '<div class="exFilters"><div class="caseFilters">'+['全部',...courses].map((t,i)=>btn('exGroup:'+(i-1),t,'',i-1===group?'soft':'neutral')).join('')+'</div>'+
+ '<label class="search">'+ico('Search',17)+'<input type="search" id="exSearch" placeholder="搜 RC、I²C、上拉…" aria-label="搜索经典例题"></label></div>'+
+ '<div id="exRows"></div><p class="foot">变式练习单独记进度。点「进入实验」打开原关卡，使用「验证电路」获得经验值。</p>','classics',910)
+ $('exSearch').value=classicSearch
+ $('exSearch').oninput=e=>{classicSearch=e.target.value;classicRows()}
+ classicRows()
+}
+function classicRows(){
+ const norm=s=>s.toLowerCase().replaceAll('²','2').replaceAll('iic','i2c').replace(/[\s-]/g,'')
+ let q=norm(classicSearch)
+ $('exRows').innerHTML=classics.map((c,n)=>{
+  if(classicGroup!==-1&&classicGroup!==c.i||!norm([c.title,c.task,c.idea,c.work,c.lab,c.pitfall,courses[c.i]].join(' ')).includes(q))return ''
+  return btn('worked:'+n,'<span class="exPart bg'+c.i+'">'+thumb(c.artwork)+'</span><span class="exCaption"><small>例 '+pad(n+1)+'　'+courses[c.i]+'　'+(classicDone.has(n)?'<b>已练习</b>':'')+'</small><strong>'+c.title+'</strong></span>'+ico('ChevronRight',17),'','exCard')
+ }).join('')||'<p class="foot">当前分类下没有匹配例题，请试试「全部」或更短的关键词。</p>'
+}
+function workedExample(n){
+ let c=classics[n]
+ if(!c)return
+ classicPage=n
+ const [label,unit,lo,hi,step,initial,out]=c.model
+ const [prompt,answerUnit]=c.quiz
+ const param=classicValues[n]??initial
+ let lessonLabel=courses[c.i]+' · 第 '+pad(c.j+1)+' 关'
+ const section=(i,head,body)=>'<section><h3><i>'+i+'</i>'+head+'</h3><p>'+body+'</p></section>'
+ dialog(ico('BookMarked',21)+'经典例题',
+ '<div class="row exNav">'+btn('exBack','全部例题','ChevronLeft','readmore')+
+ '<div class="line">'+btn('worked:'+((n+classics.length-1)%classics.length),'','ChevronLeft','ghost','上一题')+'<b>'+pad(n+1)+' / '+classics.length+'</b>'+btn('worked:'+((n+1)%classics.length),'','ChevronRight','ghost','下一题')+'</div></div>'+
+ '<div class="exHead"><span class="exPart bg'+c.i+'">'+thumb(c.artwork)+'</span><div><small>'+lessonLabel+'　/　'+lessons[c.i][c.j].title+'</small><h2>'+c.title+'</h2></div>'+btn('exLab','进入实验','Play','primary')+'</div>'+
+ '<div class="exSpread"><div class="exText"><p class="exPrompt">'+c.task+'</p>'+
+ section(1,'先看原理',c.idea)+section(2,'代入数值',c.work)+section(3,'动手验证',c.lab)+
+ '<div class="exTrap"><b>'+ico('TriangleAlert',16)+' 常见误区</b><p>'+c.pitfall+'</p></div></div>'+
+ '<div class="exSide"><div class="exCalc"><div class="row"><span>'+out+'</span><b id="exOut"></b></div>'+
+ '<svg viewBox="0 0 350 144" id="exPlot" role="img" aria-label="'+label+'与'+out+'的关系"></svg><div id="exExtra"></div>'+
+ '<label class="row" for="exX">'+label+'<output id="exValue"></output></label><input id="exX" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+param+'">'+
+ '<div class="row exFoot">试算独立于实验台'+btn('exRestore','还原','RotateCcw','')+'</div></div>'+
+ '<div class="exQuiz"><div class="row"><h3>'+ico('PencilLine',16)+' 换个条件再算算</h3><small id="exPassed">'+(classicDone.has(n)?'已通过':'')+'</small></div><p>'+prompt+'</p>'+
+ '<div class="line"><input id="exAnswer" type="number" step="any" inputmode="decimal" autocomplete="off" aria-label="填写数值" placeholder="输入数值"><span>'+answerUnit+'</span>'+btn('exCheck','核对答案','Check','soft')+'</div>'+
+ '<div id="exFeedback" role="status"></div><details><summary>查看计算过程</summary><p>'+c.quiz[4]+'</p></details></div></div></div>'+
+ '<div class="exBottom">'+btn('exReading','相关课程','BookOpen','neutral')+btn('worked:'+(n+1)%classics.length,n===classics.length-1?'回到第一题':'下一道例题','ArrowRight','soft')+'</div>',
+ 'worked',960)
+ $('exAnswer').value=classicDrafts[n]??''
+ $('exAnswer').oninput=e=>{classicDrafts[n]=e.target.value;$('exFeedback').textContent=''}
+ $('exAnswer').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();checkClassic()}}
+ $('exX').oninput=plotClassic
+ $('exPlot').onclick=e=>{
+   const r=$('exPlot').getBoundingClientRect()
+   $('exX').value=lo+clamp((350*(e.clientX-r.left)/r.width-44)/291,0,1)*(hi-lo)
+   plotClassic()
+ }
+ plotClassic()
+}
+function plotClassic(){
+ let c=classics[classicPage],x=+$('exX').value
+ classicValues[classicPage]=x
+ let [label,unit,lo,hi,step,initial,out,dimension,y,sub,show=String]=c.model
+ let val=y(x)
+ $('exOut').textContent=numEx(val,2)+' '+dimension
+ $('exValue').textContent=show(x)+' '+unit
+ $('exExtra').textContent=sub(x)
+ const discrete=hi-lo===3&&step===1
+ const N=discrete?3:Math.min(180,Math.round((hi-lo)/step))
+ const xs=Array.from({length:N+1},(_,i)=>+(lo+(hi-lo)*i/N).toFixed(6))
+ const vals=xs.map(y),ly=Math.min(0,...vals),hy=Math.max(1,...vals)
+ const px=u=>44+291*(u-lo)/(hi-lo),py=v=>112-95*(v-ly)/(hy-ly)
+ const caption=(xx,yy,text,anchor='middle')=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+anchor+'" font-size="11" fill="#b4c6df">'+text+'</text>'
+ const segment=(x,y,X,Y,col='#38455f',w=1,dash='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ let g='',ink='#60efca'
+ for(let j=0;j<4;j++){
+  let v=ly+(hy-ly)*j/3,u=lo+(hi-lo)*j/3
+  let tick=discrete?show(u):numEx(u,(hi-lo>300?0:1))
+  g+=segment(44,py(v),335,py(v))+segment(px(u),15,px(u),112)+caption(36,py(v)+4,numEx(v,Math.abs(v)>=1000?0:1),'end')+caption(px(u),133,tick)
+ }
+ if(ly<0)g+=segment(44,py(0),335,py(0),'#ffc65b',1,'4 4')
+ if(discrete)g+=xs.map((v,i)=>segment(px(v),112,px(v),py(vals[i]),ink,3)+circ(px(v),py(vals[i]),3,ink)).join('')
+ else g+='<path d="'+xs.map((v,i)=>(i?'L':'M')+px(v).toFixed(2)+' '+py(vals[i]).toFixed(2)).join('')+'" stroke="'+ink+'" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'
+ $('exPlot').innerHTML=g+segment(px(x),11,px(x),112,'#cfbdff',1.5,'4 3')+circ(px(x),py(val),6,'#edf7ff')+circ(px(x),py(val),3.5,'#8056ef')
+}
+function checkClassic(){
+ let field=$('exAnswer'),v=field.valueAsNumber,out=$('exFeedback'),c=classics[classicPage]
+ const [,unit,goal,tol,reason]=c.quiz
+ let valid=Number.isFinite(v),ok=valid&&Math.abs(v-goal)<=tol+1e-9
+ out.classList.toggle('good',ok)
+ out.textContent=!valid?'请先填写数值。':ok?'答对了。'+reason:'结果偏'+(v>goal?'大':'小')+'。请复核'+(unit?'单位和':'')+'计算过程。'
+ if(ok){classicDone.add(classicPage);saveStore('classics',[...classicDone]);$('exPassed').textContent='已通过'}
+ out.scrollIntoView({block:'nearest'})
+}
+function classicAction(k,n){
+ switch(k){
+ case 'classics':classicIndex();break
+ case 'exGroup':classicIndex(n,true);break
+ case 'exBack':classicIndex(classicGroup,true);break
+ case 'worked':workedExample(n);break
+ case 'exRestore':$('exX').value=classics[classicPage].model[5];plotClassic();break
+ case 'exCheck':checkClassic();break
+ case 'exReading':{let c=classics[classicPage];chapter(chapterFor(c.i,c.j));break}
+ case 'exLab':{
+  const {i,j}=classics[classicPage]
+  if(course===i&&idx===j){closeDialog();closeSide();selectTool();selectItem(null)}
+  else loadBoard(i,j)
+  toast('已打开配套实验 · 从任务栏下方可回看例题')
+  break
+ }
+ }
+}
+
+
+// Replay freshly cloned circuits. Inputs change without resetting the program or its memory.
+const proProjects=[]
+stages.push('单片机进阶')
+extraBookFoot.push('本组使用教学解释器，变量在两次 loop 之间保留。移植时把跨周期状态放在静态或全局变量中，核对时钟、引脚复用、真实中断时延和安全边界。')
+function addPro(p){
+ const i=p.i??2,j=lessons[i].length
+ Object.assign(p,{i,j,id:proProjects.length,book:chapters.length,key:i+'-'+j})
+ p.board.c.find(c=>c.id==='MCU1').code=p.starter
+ const check=(s,d)=>proCheck(p,d).map(z=>z.pass)
+ project(i,p.title,p.name,p.goals,p.hint,p.board,check,g=>{g('MCU1').code=p.answer;p.fix?.(g)},p.brief,p.roles,p.labels||appLabels,true,p.kind||'')
+ lessons[i][j].pro=p
+ const answers=p.quiz.slice(1,4),shift=p.id%3
+ const options=answers.slice(shift).concat(answers.slice(0,shift))
+ unit(stages.length-1,p.topic,p.key,p.concept,p.why,p.example,p.quiz[0],options.join('|'),(p.quiz[4]+3-shift)%3,p.quiz[5])
+ proProjects.push(p)
+}
+function proCheck(p,design,profiles=p.profiles){
+ return profiles.map(([label,sequence],n)=>{
+  const rows=[]
+  let reason=''
+  try{
+   const test=copy(design),find=id=>test.c.find(c=>c.id===id)
+   if(test.c.length>18||test.c.filter(c=>isCPU(c.t)).length!==1||test.c.some(c=>['AC','CLK'].includes(c.t)))throw Error('回放限一个主控、18 个元件，使用内置的 1 ms 步进时钟。')
+   for(const c of p.board.c)if(find(c.id)?.t!==c.t)throw Error('请保留 '+c.id+' · '+P[c.t].name)
+   if(p.board.rxLimit)test.rxLimit=p.board.rxLimit
+   const net=netmap(test)
+   if(find('LED1')&&(!net('MCU1.4','R1.0')||!net('R1.1','LED1.0')||!net('LED1.1','MCU1.9')))throw Error('请检查 PA8 或 IO5 到 R1、LED1 和地的连线。')
+   if(find('Y1')&&!net('MCU1.4','Y1.0'))throw Error('请把 Y1 接到 PA8。')
+   if(find('X1')&&!net('MCU1.0','X1.2'))throw Error('请把温度计输出接到第一个 ADC 输入。')
+   const s=newSim(test),m=vmOf(s)
+   const tick=(ms=1)=>{for(let k=0;k<ms;k++){s.step();if(s.err)throw Error(s.err)}}
+   const row=(stimulus,goal,actual,ok,ref,value,note,extra='')=>{
+    rows.push({time:Math.round(s.time*1000),stimulus,goal:String(goal),actual:String(actual),ok:!!ok,ref,value,note,extra,vars:Object.entries(m.vars).slice(0,16).map(([k,v])=>k+'='+v).join('  ')})
+   }
+   tick()
+   p.play({s,m,find,tick,row},sequence,n)
+  }catch(e){reason=e.message}
+  const bad=rows.findIndex(y=>!y.ok)
+  return {label,n,rows,reason,bad,pass:!reason&&rows.length>0&&bad<0}
+ })
+}
+const firmware=(init,body,ms)=>'void setup() {\n  '+init.replaceAll('\n','\n  ')+'\n  delay(2);\n}\n\nvoid loop() {\n  '+body.replaceAll('\n','\n  ')+(ms?'\n  delay('+ms+');':'')+'\n}'
+const heatRead='int raw = analogRead(PA0);\nint mv = (raw * 3300 + 2047) / 4095;\nint temp = (mv - 500) / 10;'
+const hotInit='pinMode(PA8, OUTPUT);\nint on = 0;\nint count = 0;'
+const proLight=(s,m)=>m.mode[4]===1&&(m.out[4]?s.I('LED1.0')>.001&&s.I('LED1.0')<.012:Math.abs(s.I('LED1.0'))<.0001)
+const proState=x=>x?'开启':'关闭'
+addPro({
+ title:'机柜温控与抗抖',name:'拒绝瞬时尖峰',tag:'ADC · 滞回 · 连续判决',icon:'Activity',difficulty:3,
+ brief:'风扇不能因为一次毛刺就起停。LED1 代替风扇使能指示，PA0 每 10 ms 采集一次温度。',
+ spec:'初始关闭。连续三次 ≥35 °C 才开启，连续三次 ≤30 °C 才关闭。中间区间保持输出，任意一次不满足当前切换条件都应清零计数。',
+ goals:['滤除孤立尖峰','连续 3 次才切换','跨阈值后正确重计'],
+ hint:'在 setup 初始化 on 和 count。只累计与当前状态相反的有效样本。切换后清零，观察 35、34、35、35 是否误开。',
+ board:nodeBoard(false,'TEMP',''),roles:{...rolesFor(false,'TEMP'),LED1:'验证保护输出的真实电流。亮灯代表请求散热，风机需要独立功率驱动。'},
+ starter:firmware(hotInit,heatRead+'\n// TODO 记住上次状态，过滤尖峰\non = temp >= 35;\ndigitalWrite(PA8, on);',10),
+ answer:firmware(hotInit,heatRead+'\nif ((!on && temp >= 35) || (on && temp <= 30)) {\n  count = count + 1;\n} else {\n  count = 0;\n}\nif (count >= 3) {\n  on = !on;\n  count = 0;\n}\ndigitalWrite(PA8, on);',10),
+ profiles:[['瞬时干扰',[24,35,34,50,26,36,36,32,28]],['完整升降温',[30,35,36,35,33,31,30,30,30,32]],['边界反复穿越',[36,36,33,35,35,35,30,32,30,30,31,28,29,30]]],
+ play({s,m,find,tick,row},seq){
+  let on=0,count=0
+  for(const t of seq){
+   find('X1').p[0]=t;tick(10)
+   count=(on?t<=30:t>=35)?count+1:0
+   if(count===3){on=1-on;count=0}
+   const y=+(s.I('LED1.0')>.001)
+   row(t+' °C',proState(on),proState(y),proLight(s,m)&&m.adc!=null&&y===on,on,y,'在不满足条件时清空连续计数。切换依据是三次连续采样。','参考计数 '+count+' · LED '+fmt(s.I('LED1.0'),'A'))
+  }
+ },
+ topic:'温控器的滞回与时间滤波',concept:'滞回把温度轴划成开、保持、关三个区域。同样是 32 °C，从低温升上来时风扇关着，从高温降下来时仍在转。这段记忆靠状态变量保留。',
+ why:'滞回只能抑制阈值附近的小幅噪声。单个高幅尖峰仍会越过两条边界，所以还要在时间上要求连续成立。10 ms 采一次，第三个有效样本距第一个 20 ms，最坏判决延迟接近 30 ms。',
+ example:'35 °C 对应 850 mV，12 位码约 1055。先乘 3300，再加 2047 后整除 4095。输入 35、35、34、35、35、35 时，第 3 次清零，第 6 次打开。真实系统应按传感器误差与允许温升确定阈值和延迟。',
+ quiz:['风扇已开启，依次测得 30、30、31、30 °C，应当怎样？','关闭并清零','保持开，关断计数为 1','保持开，计数为 3',1,'31 °C 中断了原来的连续序列。最后一次 30 °C 重新开始计数。']
+})
+const cmdBoard=serialBoard('',4)
+cmdBoard.c.push(make('OUT',820,150,[],'Y1'));cmdBoard.w.push({a:'MCU1.4',b:'Y1.0'})
+const parserInit='uartBegin(115200, 0);\npinMode(PA8, OUTPUT);\nint state = 0;\nint cmd = 0;\nint last = 0;'
+addPro({
+ title:'串口指令解析器',name:'让坏帧失效',tag:'USART2 · 状态机 · 超时',icon:'SquareTerminal',difficulty:4,kind:'uart',
+ brief:'上位机用三字节控制执行器。必须收齐并验证整帧才允许改变 Y1。请用工程调试成帧试跑。总线调试可检查单字节，手动逐字节点击通常会超过帧间时限。',
+ spec:'115200 8N1。帧为 A5、命令 00 或 01、两者之和的低 8 位。正确后设置 PA8 并回 06，校验或命令错回 15，坏帧不得改变输出。关断帧校验值也是 A5，先完成合法帧。其余位置收到 A5 时重新同步。相邻字节间隔 ≥20 ms 静默丢弃半帧，忽略帧外噪声。数字均为十六进制。',
+ goals:['完整帧才执行与回执','坏帧隔离并重新同步','超时丢弃与连续收帧'],hint:'用 state 区分找帧头、等命令、等校验。uartRead() 没有数据时返回 −1。millis() 给出仿真毫秒数。先判断超时，再解析新字节。',
+ board:cmdBoard,roles:{...lessons[2][10].roles,Y1:'显示通过校验后锁存的使能位。错帧、噪声和半帧都不应影响它。'},labels:{MCU1:[108,180]},
+ starter:firmware(parserInit,'int x = uartRead();\n// TODO 先缓存命令，校验通过再执行\nif (x >= 0) {\n  digitalWrite(PA8, x == 1);\n  uartWrite(0x06);\n}',0),
+ answer:firmware(parserInit,'int x = uartRead();\nint now = millis();\nif (now - last >= 20) { state = 0; }\nif (x >= 0) {\n  last = now;\n  if (state == 2 && x == (0xA5 + cmd) % 256) {\n    digitalWrite(PA8, cmd);\n    uartWrite(0x06);\n    state = 0;\n  } else if (x == 0xA5) { state = 1; }\n  else if (state == 1) {\n    if (x == 0 || x == 1) {\n      cmd = x;\n      state = 2;\n    } else {\n      uartWrite(0x15);\n      state = 0;\n    }\n  } else if (state == 2) {\n    uartWrite(0x15);\n    state = 0;\n  }\n}',0),
+ profiles:[['启停与回执',[0x88,165,1,166,165,0,165]],['校验错与重同步',[165,1,164,165,3,165,165,1,166,165,0,10]],['超时与连续帧',[165,1,[166,20],0,165,[1,19],166,165,0,165,165,1,166]]],
+ play({s,m,tick,row},seq){
+  let state=0,cmd=0,y=0,a=0
+  for(let v of seq){
+   let [x,gap]=Array.isArray(v)?v:[v,3]
+   tick(gap-1);let rx=m.link.receive(x,m);tick()
+   if(gap>=20)state=0
+   let ack=-1
+   if(state===2&&x===165+cmd){ack=6;y=cmd;state=0}
+   else if(x===165)state=1
+   else if(state===1){if(x<=1){state=2;cmd=x}else{ack=21;state=0}}
+   else if(state===2){ack=21;state=0}
+   let got=+high(s.V('Y1.0')),count=m.link.sent-a,out=count?m.link.tx.got:-1
+   a=m.link.sent
+   row('RX '+hex(x)+' · +'+gap+' ms',y+' / '+hex(ack),got+' / '+hex(out),rx.ok&&m.uart?.[0]===115200&&m.uart[1]===0&&m.mode[4]===1&&y===got&&ack===out&&count===+(ack>=0),y,got,rx.fault||'对照 Y1 / TX。校验位置的 A5 也可能是关断帧校验值，要先验算已有命令。','参考状态 '+['等帧头','等命令','等校验'][state]+' · Y1 / TX')
+  }
+ },
+ topic:'串口粘包、拆包与重同步',concept:'USART 只把电平恢复成字节。帧边界需要应用协议定义，接收中断、DMA 半满或一次读取的结束都不天然表示业务帧已完整。状态机把上一次停下的位置保留到下一个字节到达。',
+ why:'坏数据不能先执行再撤回。先缓存在 cmd，确认校验和命令范围才写 GPIO。有效关断帧 A5 00 A5 的校验值也等于帧头，所以在等校验状态先判断是否匹配，匹配时优先完成当前帧，其他位置的 A5 才用于重新同步。',
+ example:'发送 A5 01 A4 会收到 15，Y1 不变。随后发送 A5 01 A6，Y1 置高且收到 06。115200 8N1 每字节约 86.8 µs。20 ms 是应用层容忍间隔，实验按毫秒注入。加和能漏检抵消错误，量产要明确长度、超时和误码检测要求。',
+ quiz:['刚收完 A5 01，隔 20 ms 才收到 A6，应怎样处理？','开启并回复 06','静默丢弃，不改变输出','执行命令后回复 15',1,'到达超时边界时先回到找帧头状态。A6 不是新帧的起点。']
+})
+
+const guarded=copy(thermostat)
+guarded.c.find(c=>c.id==='T1').p[2]=180
+const guardInit='i2cBegin(400000);\npinMode(PA8, OUTPUT);\nint on = 0;\nint lost = 0;\nint cold = 0;'
+addPro({
+ title:'I²C 失联保护风扇',name:'断线也要散热',tag:'400 kHz · RC 预算 · NACK',icon:'Unplug',difficulty:4,kind:'i2c',
+ brief:'探头加了长排线，数据偶发丢失。检查 R1、R2 和 400 kHz 时序，同时修改故障处理逻辑。',
+ spec:'SCL、SDA 每线按 100 至 220 pF 验收，tr ≤300 ns，灌电流 ≤3 mA。每 10 ms 从 0x48 的寄存器 0 读温度。≥40 °C 或连续两次读取失败就开启，连续两次有效且 ≤34 °C 才关闭。其他情况保持。初始关闭。',
+ goals:['快模式电气裕量','连续丢包强制开启','有效低温两次解除'],hint:'先把两根线上拉都调到 1.5 kΩ。失败读数为 −1，应打断低温计数。有效读数无论高低都应清除连续失败计数。',
+ board:guarded,roles:{...lessons[2][23].roles,Y1:'PA8 对应风扇使能。失联视为温度未知，先进入持续散热的保护态。'},labels:lessons[2][23].labels,
+ starter:firmware(guardInit,'int t = i2cRead(0x48, 0);\n// TODO 区分 NACK 与正常低温\non = t >= 40;\ndigitalWrite(PA8, on);',10),
+ answer:firmware(guardInit,'int t = i2cRead(0x48, 0);\nif (t < 0) {\n  lost = lost + 1;\n  cold = 0;\n} else {\n  lost = 0;\n  if (t <= 34) { cold = cold + 1; }\n  else { cold = 0; }\n}\nif (t >= 40 || lost >= 2) { on = 1; }\nif (cold >= 2) { on = 0; }\ndigitalWrite(PA8, on);',10),
+ fix:g=>{g('R1').p[0]=1500;g('R2').p[0]=1500},
+ profiles:[['长线 220 pF',[30,40,37,33,34,41]],['掉线与恢复',[25,-1,26,-1,-1,35,34,34]],['重试中断',[40,-1,33,-1,33,37,33,34,-1]]],
+ play({s,m,find,tick,row},seq,n){
+  const t=find('T1');t.p[2]=[220,100,180][n]
+  const addr=t.p[0];let on=0,bad=0,cold=0,last=0
+  for(const v of seq){
+   t.p[0]=v<0?3:addr;t.p[1]=Math.max(v,0);tick(10)
+   bad=v<0?bad+1:0;cold=v>=0&&v<=34?cold+1:0
+   if(bad>=2||v>=40)on=1
+   if(cold>=2)on=0
+   let q=m.link.read,y=+high(s.V('Y1.0'))
+   let valid=q&&q.addr===72&&q.reg===0&&q.hz===400000&&q.out===v&&q.status===(v<0?'地址 NACK':'ACK')&&m.link.count===last+1
+   row(v<0?'探头失联':v+' °C',proState(on),proState(y),valid&&m.mode[4]===1&&on===y,on,y,!valid?(q?.fault||'核对总线速率、地址、寄存器与采样周期。'):'失败与有效低温分别累计，遇中断条件重新计数。',q?q.status+' · SCL / SDA 上升 '+q.bus.map(x=>Math.round(x.tr)+' ns').join(' / '):'无总线访问')
+   last=m.link.count
+  }
+ },
+ topic:'I²C 上拉窗口与失效保护',concept:'开漏总线靠上拉和线电容充电。上拉过弱使时钟和数据上升过慢，上拉过强会超过设备的灌电流能力。总线失联后，读数的有效性必须先于温度门限判断。',
+ why:'30% 至 70% 的上升时间约为 0.8473RC。220 pF 时 Rmax = 300 ns / (0.8473 × 220 pF) ≈ 1.61 kΩ。Rmin = (3.3 − 0.4) V / 3 mA ≈ 967 Ω。1.5 kΩ 对应约 280 ns 和 1.93 mA，实物还要核算器差及探头电容。',
+ example:'序列 25、失败、失败、34、失败、33、34 的输出为 0、0、1、1、1、1、0。这里用地址不应答模拟探头掉线，未模拟 SCL 拉伸与物理卡线。实物需给阻塞读设置超时，并按设备手册决定总线恢复方式。',
+ quiz:['读失败时若把 −1 当成温度，会出现什么问题？','必然烧坏传感器','连续故障会误关风扇','自动变为上一次的温度',1,'−1 满足低温比较，却表示数据不可用。先判断事务是否成功。']
+})
+const batt=nodeBoard(false,'BAT','')
+batt.c.push(make('S',237,385,[0],'S1',1),make('G',237,502,[],'G3'))
+batt.w.push({a:'MCU1.1',b:'S1.0',via:'hv'},{a:'S1.1',b:'G3.0'})
+const battInit='pinMode(PA1, INPUT_PULLUP);\npinMode(PA8, OUTPUT);\nint locked = 0;\nint prev = 0;'
+const battRead='int raw = analogRead(PA0);\nint mv = (raw * 6600 + 2047) / 4095;\nint pressed = !digitalRead(PA1);'
+addPro({
+ title:'电池欠压锁存器',name:'杜绝自动重启',tag:'休眠耗电 · ADC · 按键沿',icon:'BatteryCharging',difficulty:4,
+ brief:'电池欠压后即使卸载回弹也要保持切断。S1 是人工复位键，LED1 代表允许负载启动。',
+ spec:'用等值 R2、R3 把电池分压到 PA0。4.2 V 时分压耗流 ≤25 µA，戴维南电阻 ≤60 kΩ。每 10 ms 采样，初始允许。≤3.20 V 立即锁存关闭。仅在 ≥3.70 V 且 S1 出现新的按下沿时恢复。比较门限允许 ADC 误差 ±10 mV。',
+ goals:['分压功耗与源阻抗','欠压切断并锁存','带电压条件的手动复位'],hint:'试用 100 kΩ + 100 kΩ。PA0 的教学输入电阻为 10 MΩ，换算满量程要从 6600 修正到 6633 mV。PA1 上拉，S1 按下读到 0。保存上一次 pressed，松手再按才是新事件。可用 3210 与 3690 mV 留出采样误差。',
+ board:batt,roles:{...rolesFor(false,'BAT'),S1:'人工复归按钮，按下时 PA1 接地。先松后按才产生新按下沿。',LED1:'亮代表允许放电。这里只验证逻辑，实际电池仍需硬件保护。'},labels:{...appLabels,S1:[65,30]},
+ starter:firmware(battInit,battRead+'\n// TODO 电压回弹后保持切断\ndigitalWrite(PA8, mv > 3200);',10),
+ answer:firmware(battInit,battRead.replace('6600','6633')+'\nif (mv <= 3210) { locked = 1; }\nif (locked && mv >= 3690 && pressed && !prev) {\n  locked = 0;\n}\nprev = pressed;\ndigitalWrite(PA8, !locked);',10),
+ fix:g=>{g('R2').p[0]=100000;g('R3').p[0]=100000},
+ profiles:[['满电预算',[[4200,0],[3800,0],[3300,0]]],['电压回弹',[[3900,0],[3200,0],[3300,0],[3600,0],[3900,0],[3850,1]]],['长按跨越阈值',[[3700,0],[3150,0],[3600,1],[3700,1],[3800,0],[3700,1],[3000,1],[4100,1],[4100,0],[4100,1]]]],
+ play({s,m,find,tick,row},seq){
+  const a=find('R2').p[0],b=find('R3').p[0],ok=a===b&&4.2/(a+b)<=25e-6&&a*b/(a+b)<=60000
+  let lock=0,prev=0
+  for(const [v,press] of seq){
+   find('V1').p[0]=v/1000;find('S1').p[0]=press;tick(10)
+   if(v<=3200)lock=1
+   if(v>=3700&&press&&!prev)lock=0
+   prev=press
+   let y=+(s.I('LED1.0')>.001),sense=Math.round(s.V('MCU1.0')*2000),i=Math.abs(s.I('R2.0'))
+   let elec=ok&&Math.abs(sense*(1+a/2e7)-v)<8&&Math.abs(i-v/1000/(a+b))<.2e-6&&m.mode[1]===2&&high(s.V('MCU1.1'))===!press
+   row(v+' mV · '+(press?'按':'松'),proState(1-lock),proState(y),elec&&m.adc!=null&&m.reads>0&&proLight(s,m)&&y===1-lock,1-lock,y,elec?'回弹只允许复位，不能自动接通。长按跨越电压门限也不应触发。':'核对 R2、R3、PA1 上拉与接线。满电分压电流须 ≤25 µA。','满电预算 '+(4.2e6/(a+b)).toFixed(1)+' µA · PA0×2 = '+sense+' mV')
+  }
+ },
+ topic:'低功耗采样与欠压锁存',concept:'负载接入后电池端电压会因内阻下降。切断负载，电池电压又会回升。如果仅用一个阈值判断开关，设备可能循环上电。设置锁存位，把是否允许恢复与是否已经恢复分开。',
+ why:'R2=R3=R 时，分压耗流为 4.2/(2R)，故 R 至少 84 kΩ。等效源阻抗为 R/2，要求 R 不超过 120 kΩ。100 kΩ 对应 21 µA、50 kΩ。模型中 PA0 输入电阻为 10 MΩ，下臂与其并联后，电池电压是引脚电压的 2.01 倍，所以满量程为 6633 mV。源阻抗太高时 ADC 采样电容可能来不及充满，需查采样时间或考虑缓冲。',
+ example:'3.15 V 触发切断。在 3.60 V 按住 S1，回到 3.80 V 时仍不得开启。先松手再按才恢复。教学按键无机械抖动，实物应先消抖。此实验不包含锂电保护芯片、MOSFET 安全区与温度联锁。',
+ quiz:['比较前后两次 pressed 的目的是什么？','降低电阻耗电','识别新的按下沿','提高 ADC 分辨率',1,'只检测当前按下电平会把一次长按错误地当作持续授权。']
+})
+
+const dualBoard=copy(txBoard);dualBoard.rxLimit=8
+const dualInit='uartBegin(115200, 0);\nint next = 2;'
+const dualServe='int x = uartRead();\nif (x >= 0) { uartWrite((x + 1) % 256); }'
+addPro({
+ title:'突发串口与定时采样',name:'消除阻塞延时',tag:'UART · 环形缓冲 · 截止时间',icon:'Timer',difficulty:5,kind:'uart',
+ brief:'上位机成批发送测试字节，板端还要定期采温。只靠 delay 会让 8 字节接收队列溢出。',
+ spec:'115200 8N1。每个字节按到达顺序回复 (x+1)%256，最迟在到达后第 8 个仿真步内完成，不能丢字节。独立在 t=2、12、22… ms 用 Serial.println 输出整数摄氏度，误差允许 ±1 ms，每周期只输出一次。',
+ goals:['按序处理满队列','不丢包并按期采样','跨 255 回绕与空闲段'],
+ hint:'一轮 loop 最多 1 ms。移除 delay，在每轮轮询 uartRead，再用 millis() >= next 判断是否采样。next 每次加 10，保留相位。uartLost() 可查看溢出计数。',
+ board:dualBoard,roles:lessons[2][22].roles,labels:lessons[2][22].labels,
+ starter:firmware(dualInit,dualServe+'\n'+heatRead+'\nSerial.println(temp);\n// TODO 解除两个任务之间的阻塞',10),
+ answer:firmware(dualInit,dualServe+'\nif (millis() >= next) {\n  next = next + 10;\n  '+heatRead.replaceAll('\n','\n  ')+'\n  Serial.println(temp);\n}'),
+ profiles:[['单次满队列',[[3,[10,20,30,40,50,60,70,80]]]],['交错突发',[[3,[12,15,21,99,4,5,66,78]],[11,[2,4,6,8,33,44,11,67]],[20,[9,8,7,6,5,4,3,2]],[29,[18,90,22,46]]]],['边界字节',[[5,[0,254,255,0]],[9,[1,255,64,128]],[22,[6,0,255,3,200,201,203]],[28,[253,254,255,0,128,250]]]]],
+ play({s,m,find,tick,row},seq,n){
+  const queue=[],log=[],temps=[[23,31,14,55],[19,38,26,12],[0,36,98,5]][n]
+  const tx=m.link.transmit
+  let reply=[],expected=[],issue='',printed=0
+  m.link.transmit=(x,vm)=>{tx(x,vm);reply.push(m.link.tx)}
+  m.onPrint=(v,t)=>log.push([v,Math.round(t*1000)])
+  for(let t=1;t<=40;t++){
+   const sample=Math.floor((t-1)/10),temp=temps[sample]
+   find('X1').p[0]=temp
+   let burst=seq.find(q=>q[0]===t)?.[1]||[]
+   for(let x of burst){let packet=m.link.receive(x,m);queue.push([x,t]);if(!packet.ok)issue=packet.fault}
+   reply=[];expected=[];tick()
+   for(const pk of reply){
+    const request=queue.shift()
+    if(!request){issue='未收到请求却发出了多余应答。';break}
+    const want=(request[0]+1)%256
+    expected.push(hex(want))
+    if(pk.got!==want||!pk.ok)issue='应答顺序或数值有误，检查加一与 255 回绕。'
+   }
+   if(queue.length&&t-queue[0][1]>=7)issue='最老请求超过 8 步的响应预算。避免在主循环中阻塞。'
+   if(t%10===4){
+    let rec=log[printed++]
+    if(!rec||Math.abs(rec[1]-(t-2))>1||rec[0]!==temp||log.length!==printed)issue='采样偏离 2 + 10n ms 或温度换算错误。核对 next 和采样次数。'
+   }
+   if(t===40&&(log.length!==4||queue.length))issue='存在额外采样或未处理完的串口请求。'
+   const oldest=queue.length?t-queue[0][1]+1:0
+   row(burst.length?'收到 '+burst.length+' B':temp+' °C',expected.join(' ')||'—',reply.map(k=>hex(k.got)).join(' ')||'—',!issue&&m.uart?.[0]===115200&&m.uart[1]===0&&!m.link.lost&&!(t===40&&m.adc==null),8,oldest,issue||'检查波特率、帧格式与 ADC 采样。','最老待回 '+oldest+' 步 · 丢包 '+m.link.lost+' · 采样 '+log.map(([v,t])=>v+'°@'+t).join(' '))
+  }
+ },
+ axis:'最长等待 / 步',legend:'时限',
+ topic:'定时任务与串口积压预算',concept:'串口数据到达和温度采样有不同的节拍。将接收、处理、定时上报放入互不阻塞的短步骤，用到期时间驱动周期任务。实验以 8 字节有界 FIFO 表示接收环形缓存，满后丢新字节。',
+ why:'115200 8N1 每秒最多 11520 字节。连续满速时，8 字节只够约 0.694 ms。本实验的突发由驱动成批交付，速率受到限制，不能据此宣称每毫秒轮询一次可处理真实满速流。实物可用 DMA、空闲检测和环形缓存，并监测读写指针是否追尾。',
+ example:'第 3 ms 到达 8 字节，每步服务 1 字节，直到第 10 ms 才清空。第 11 ms 可以再接一批。若每次服务后阻塞 10 ms，第二批到来前可能只处理了 1 个。周期任务用 next += 10 的等价赋值减少长期漂移。实物还要考虑时钟回绕。',
+ quiz:['若每 5 ms 交付 8 个字节，最多每毫秒处理一个，长期会怎样？','缓存不变','每 5 ms 净积压 3 个字节，最终溢出','每轮都有空闲',1,'长期平均到达率必须小于可持续服务能力，增大缓存只能推迟溢出。']
+})
+const piInit='timer1(7199, 499);\nint sum = 0;'
+const piRead='int x = analogRead(PA0);\nint mv = (x * 3300 + 2047) / 4095;\nint e = 950 - mv;'
+addPro({
+ title:'恒温箱 PI 闭环',name:'负载扰动下稳温',tag:'TIM1 · 反馈 · 积分限幅',icon:'ChartSpline',difficulty:5,
+ brief:'在工程调试器里，PA8 实际高电平比例决定虚拟加热功率，X1 把温度反馈给 PA0。普通画布上可手动改变 X1。',
+ spec:'TIM1 设 20 Hz，每 50 ms 调节一次，占空比指令 0～255。目标 45 °C，不得超过 48 °C。第 36 周期起须保持 44～46 °C，若第 41 周期加入冷负载，允许 25 周期恢复。测试共 80 周期。',
+ goals:['冷机起动且不过冲','不同环境下消除静差','冷负载后重回温度带'],hint:'e = 950 − mv，单位为 0.1 °C。先尝试 P = e/2，积分器每周期累加 e 并限制在 0～2550，输出 P + sum/10。观察扰动后积分量怎样改变。',
+ board:nodeBoard(false,'TEMP',''),roles:{...rolesFor(false,'TEMP'),LED1:'加热指令指示。调试器每 50 ms 对 50 个实际高低电平采样，估算本周期平均加热量。',X1:'虚拟恒温箱反馈。实验台上手动调温，工程工况回放时由热模型自动更新。'},
+ starter:firmware(piInit,piRead+'\n// TODO 仅比例调节，检查稳态差值\nint duty = e / 2;\nanalogWrite(PA8, duty);',50),
+ answer:firmware(piInit,piRead+'\nsum = sum + e;\nif (sum > 2550) { sum = 2550; }\nif (sum < 0) { sum = 0; }\nint duty = e / 2 + sum / 10;\nif (duty > 255) { duty = 255; }\nif (duty < 0) { duty = 0; }\nanalogWrite(PA8, duty);',50),
+ profiles:[['18 °C 冷机',[18,18]],['暖机低负载',[32,29]],['中途加冷负载',[25,25,14]]],
+ axis:'箱温 / °C',legend:'目标',
+ play({s,m,find,tick,row},[initial,ambient,disturb]){
+  let t=initial
+  for(let k=1;k<=80;k++){
+   const env=k>=41&&disturb!=null?disturb:ambient
+   find('X1').p[0]=t
+   let active=0
+   for(let j=0;j<50;j++){tick();active+=+(s.I('LED1.0')>.001)}
+   t+=.10*(env+51*active/50-t)
+   const steady=k>=36&&!(disturb!=null&&k>=41&&k<66)
+   const setup=m.hz===20&&m.mode[4]===3&&m.adc!=null
+   row('环境 '+env+' °C','45 °C',t.toFixed(2)+' °C',setup&&t<=48&&(!steady||Math.abs(t-45)<=1),45,t,!setup?'检查 TIM1 频率、PA8 PWM、LED 和 PA0 采样。':t>48?'出现过冲。检查积分饱和与比例增益。':'已到稳态验收区，检查积分量、负载变化与输出限幅。','实测高电平 '+active*2+'% · '+(steady?'验收 44～46 °C':'动态区 ≤48 °C'))
+  }
+ },
+ topic:'从比例控制到 PI 抗饱和',concept:'热箱按加速的一阶离散模型运行。每周期 T新 = T旧 + 0.1 × (环境等效温度 + 51D − T旧)，D 为指示灯电流超过 1 mA 的采样比例。冷负载用等效环境温度下降表示，忽略真实加热器延迟和非线性。',
+ why:'只有比例项时，误差为零便没有驱动，箱体仍在散热，所以存在静差。积分项记录持续误差，稳态时提供抵消散热的基准功率。积分限幅避免长时间饱和后持续过热。积分增益与采样周期有关，不可直接复制到实物控制器。',
+ example:'环境 25 °C、目标 45 °C，稳态需 D ≈ 20/51 = 39.2%，约 100/255。环境变为 14 °C 时约需 60.8%。72 MHz ÷ 7200 ÷ 500 得 20 Hz，一周期 50 ms。本模型以 1 ms 采样，实测占空比步距约 2%。',
+ quiz:['稳态误差接近零时，仍需要的加热功率主要来自哪里？','比例项','积分器保留的非零状态','把 ADC 值清零',1,'积分器在误差为零时保持先前累积值，抵消持续散热。']
+})
+
+const coldInit='netBegin(WIFI);\npinMode(IO5, OUTPUT);\nint peak = -99;\nint pending = 0;'
+const coldRead=heatRead.replace('PA0','IO1')+'\ndigitalWrite(IO5, temp >= 8);'
+addPro({
+ i:3,title:'冷链断网补报',name:'保留最坏温度',tag:'Wi-Fi · 边缘告警 · 去重',icon:'Radio',difficulty:4,
+ brief:'运输箱进入信号盲区时仍需本地报警。恢复后让网关知道断网期间出现过的最高温度。',
+ spec:'每 20 ms 采样，温度 ≥8 °C 时 IO5 亮。联网每次用 CH1 发送当前整数温度。离线禁止发送，只暂存这段离线期的最高值。恢复首轮先在 CH2 补报最高值一次，再发 CH1。负温也要正确。',
+ goals:['在线采样和本地告警','掉线峰值仅补报一次','负温与连续两次断网'],hint:'用 netReady() 判断连接。pending 表示已有未补报数据，首个离线样本无条件初始化峰值，发送完成再清除标志。',
+ board:nodeBoard(true,'TEMP',''),roles:{...rolesFor(true,'TEMP'),LED1:'本地越温告警。网络状态不能阻止 IO5 响应当前温度。'},
+ starter:firmware(coldInit,coldRead+'\n// TODO 离线时保留峰值\npublish(1, temp);',20),
+ answer:firmware(coldInit,coldRead+'\nif (netReady()) {\n  if (pending) {\n    publish(2, peak);\n    pending = 0;\n  }\n  publish(1, temp);\n} else {\n  if (!pending || temp > peak) { peak = temp; }\n  pending = 1;\n}',20),
+ profiles:[['在线温度边界',[[4,1],[7,1],[8,1],[9,1],[5,1]]],['故障与重连',[[5,1],[8,0],[15,0],[3,0],[2,1],[1,1]]],['冷启动与弱信号',[[-20,0],[-12,0],[-15,0],[-18,1],[8,2],[11,2],[5,1],[10,1]]]],
+ axis:'本地报警',play({s,m,find,tick,row},seq){
+  let peak=null
+  for(const [t,link] of seq){
+   find('X1').p[0]=t;m.device.p[1]=+!!link;m.device.p[0]=link===2?-91:-60
+   const a=m.air,num=a.count+a.dropped
+   tick(20)
+   let target=[]
+   if(link===1){if(peak!=null)target.push('2→'+peak);target.push('1→'+t);peak=null}
+   else peak=peak==null?t:Math.max(peak,t)
+   const got=a.history.slice(0,a.count+a.dropped-num).reverse().map(q=>q.ok?q.channel+'→'+q.value:'丢包')
+   const y=+(s.I('LED1.0')>.001),goal=+(t>=8)
+   row(t+' °C · '+['断网','在线','弱信号'][link],target.join(' ')||'静默',got.join(' ')||'静默',a.mode===1&&m.adc!=null&&goal===y&&proLight(s,m)&&target.join()===got.join(),goal,y,'检查本地灯与 CH 编号。断网期间不要尝试发送，重连时先发峰值再发当前值。','IO5 '+proState(y)+' · 参考待补 '+(peak??'无'))
+  }
+ },
+ topic:'边缘告警与断网补偿',concept:'实时控制走本地路径，联网功能只负责传出信息。离线存峰值占固定空间，有利于受限设备，但会失去持续时间和变化轨迹，需要根据业务选择缓存粒度。',
+ why:'把初始最大值写成 0，在全负温时会虚构一个未出现的高温。用 pending 区分空缓存与有效数值。恢复后先提交历史摘要，再给实时通道发送当前值，避免数据含义混淆。',
+ example:'离线样本 −20、−12、−15，恢复时 −18。第一组消息是 CH2 的 −12 与 CH1 的 −18，下一轮只应出现 CH1。本模型联网即投递成功。真实系统要等应用确认后再删除待发数据，并用事件编号去重，必要时把缓存写入非易失存储。',
+ quiz:['只保存离线最高温时，能否判断超温持续了多少分钟？','能','不能，还需时间或累计时长','补报两次即可',1,'峰值保留了幅度，没有保留持续时间。']
+})
+const bleInit='netBegin(BLE);\npwmHz(20);\nint level = 0;'
+addPro({
+ i:3,title:'BLE 灯控失联保护',name:'过期命令失效',tag:'BLE · 看门狗 · 斜率限制',icon:'Timer',difficulty:5,
+ brief:'灯带不能在重连后沿用过期的高亮命令。接收新值后柔和变化，超时或失联时立即关闭。',
+ spec:'BLE 的 CH1 为 0～255 亮度。IO5 使用 20 Hz PWM，每 10 ms 向目标靠近 32 级，剩余不足 32 就到达目标。尚未收到、断连或指令年龄 ≥100 ms 时立即清零。重连必须等待新命令。有效期从最近一次接收开始。',
+ goals:['双向斜坡与限幅','超时关闭和重发续期','重连隔离旧指令'],hint:'remoteAge(1) 返回自接收以来的毫秒数，无有效命令时为 −1。先排除超时，再对 remote(1) − level 限幅。失联直接清零，不走缓降。',
+ board:nodeBoard(true,null,''),roles:{...rolesFor(true,null),MCU1:'以 BLE 接收 CH1 亮度命令，并记录接收时刻。IO5 输出 20 Hz 教学 PWM。',LED1:'灯带亮度替身。用 PWM 指令值检查斜坡，示波器则观察真实高低电平。'},
+ starter:firmware(bleInit,'// TODO 检查指令时效，限制单步变化\nlevel = remote(1);\nanalogWrite(IO5, level);',10),
+ answer:firmware(bleInit,'int age = remoteAge(1);\nif (age < 0 || age >= 100) {\n  level = 0;\n} else {\n  int delta = remote(1) - level;\n  if (delta > 32) { delta = 32; }\n  if (delta < -32) { delta = -32; }\n  level = level + delta;\n}\nanalogWrite(IO5, level);',10),
+ profiles:[['渐亮与渐暗',[null,150,null,null,null,null,33,null,null,null,0]],['续期与超时',[64,null,null,null,null,null,null,null,64,...Array(11).fill(null)]],['失联重新授权',[220,null,null,'off','off',null,null,90,null,null,4]]],
+ axis:'PWM 指令',play({s,m,find,tick,row},seq){
+  let target=null,y=0,age=-1
+  for(const cmd of seq){
+   m.device.p[0]=cmd==='off'?-100:-55
+   if(cmd==='off'){target=null;age=-1}
+   else if(cmd!=null){
+    target=cmd;age=0
+    if(connected(m)){m.air.remote[1]=cmd;(m.air.stamps??={})[1]=s.time}
+   }else if(age>=0)age+=10
+   y=target==null||age>=100?0:y+clamp(target-y,-32,32)
+   tick(10)
+   const level=m.out[4]
+   row(cmd==='off'?'失联':cmd==null?'等待':'CH1 '+cmd,y,level,m.air.mode===2&&m.mode[4]===3&&m.hz===20&&level===y,y,level,'检查 32 级步幅、过期边界及断线清零。超时应直接置零。','指令年龄 '+(age<0?'无':age+' ms')+' · PWM '+(level/2.55).toFixed(1)+'%')
+  }
+ },
+ topic:'指令时效与安全降级',concept:'链路显示连接只表示通信路径可用，不能证明上层应用仍在刷新控制指令。用接收时间维护有效期，区分合法的亮度 0、尚未收到、超时、断线四种情况。',
+ why:'在正常状态对相邻输出差值限幅可以降低亮度突变。故障状态若也按同一斜率缓降，满量程最多需要 8 个周期才灭灯。本题要求下一轮检测到故障立即关闭，所以保护路径要优先执行。',
+ example:'上次输出 96，新目标 20，后续输出 64、32、20。若年龄恰好达到 100 ms，应立即输出 0。本实验用短有效期便于观察，真实产品要按心跳周期、通信抖动和风险分析确定。断线后清空接收时戳，需要新命令。',
+ quiz:['相同亮度命令在第 80 ms 再次到达，何时过期？','100 ms','180 ms','相同命令不会刷新',1,'新接收事件更新时戳，即使请求值相同也能续期。']
+})
+
+
+const proFormats=[
+ '依次输入 −40 至 125 的整数温度，每项持续 10 ms。',
+ '十进制字节，或 [字节, 间隔毫秒]。例如 [165,1,[166,20]]。普通字节间隔为 3 ms。间隔允许 2～60 ms。',
+ '逐次输入 0～125 °C，−1 代表探头失联。自定义按 220 pF 测试。',
+ '每项为 [毫伏, 按键]，按下为 1，松开为 0，范围 2800～4200 mV。避免设在阈值附近 ±10 mV 的容差区。',
+ '每项为 [到达时刻, 字节数组]。时刻 3～32 ms 且严格递增，每批 1～8 个十进制字节。采温序列固定为 23、31、14、55 °C。过量输入可主动制造溢出。',
+ '依次给出初始温度、环境温度和可选的第 41 周期等效环境温度。均为 0～40 °C 整数，例如 [20,25,16]。',
+ '每项为 [温度, 网络]。−40～125 °C，网络取 0 断网、1 正常、2 弱信号。',
+ '依次输入亮度 0～255、null 表示没有新指令、"off" 表示失联。每项 10 ms。'
+]
+function validStimuli(p,x){
+ const between=(v,min,max)=>Number.isInteger(v)&&range(v,min,max),byte=v=>between(v,0,255),pair=v=>Array.isArray(v)&&v.length===2
+ return Array.isArray(x)&&range(x.length,1,60)&&[
+  ()=>x.every(v=>between(v,-40,125)),
+  ()=>x.every(v=>byte(v)||pair(v)&&byte(v[0])&&between(v[1],2,60)),
+  ()=>x.every(v=>between(v,-1,125)),
+  ()=>x.every(v=>pair(v)&&between(v[0],2800,4200)&&between(v[1],0,1)),
+  ()=>x.every((v,i)=>pair(v)&&between(v[0],3,32)&&(!i||v[0]>x[i-1][0])&&Array.isArray(v[1])&&range(v[1].length,1,8)&&v[1].every(byte)),
+  ()=>range(x.length,2,3)&&x.every(v=>between(v,0,40)),
+  ()=>x.every(v=>pair(v)&&between(v[0],-40,125)&&between(v[1],0,2)),
+  ()=>x.every(v=>v===null||v==='off'||byte(v))
+ ][p.id]()
+}
+let workbench=null,proClock=null
+const proDrafts=new WeakMap()
+function proStop(){
+ clearInterval(proClock);proClock=null
+ if($('advancePro'))$('advancePro').innerHTML=ico('Play',15)+'回放'
+}
+function proShelf(){
+ const count=proProjects.filter(o=>won.has(o.key)).length
+ dialog(ico('Cpu',22)+'单片机进阶工程',
+ '<div class="proHero"><div><small>STM32F103　/　ESP32-S3</small><h2>在故障中调试一块板</h2><p>选择工程，打开「工程调试」。沿时间轴找到第一个错误，改程序或元件，再用三组工况验收。</p></div><div class="proRing" style="--v:'+count/8*100+'%"><strong>'+count+' / 8</strong></div></div>'+
+ '<div class="proCards">'+proProjects.map(p=>'<button data-a="jump:'+p.key+'" class="projectCard"><div class="row"><span>'+ico(p.icon,18)+courses[p.i]+' · '+pad(p.j+1)+'</span><small>'+(won.has(p.key)?'✓ 已通过':['进阶','高难','挑战'][p.difficulty-3]+'　'+'●'.repeat(p.difficulty)+'○'.repeat(5-p.difficulty))+'</small></div><h3>'+p.title+ico('ArrowUpRight',16)+'</h3><p>'+p.tag+'</p></button>').join('')+'</div><p class="foot">每关首次通过获得 50 XP。代码基于本地教学解释器。可在调试器中自定工况，并在随堂图书馆查询设计方法。</p>','proShelf',890)
+}
+function proOpen(commit=false){
+ const p=lesson()?.pro,c=component('MCU1')
+ if(!p)return proShelf()
+ if(!c||!isCPU(c.t))return toast('请先恢复 MCU1，或在关卡菜单重置本实验。')
+ const previous=proDrafts.get(b)
+ const draft=!commit&&previous?.original===c.code?previous.draft:c.code
+ const hw=p.id===2?['R1','R2']:p.id===3?['R2','R3']:[]
+ dialog(ico('SquareTerminal',21)+'工程调试 · '+p.title,
+ '<div id="proLab"><div class="proSpec"><b>'+courses[p.i]+'　'+pad(p.j+1)+'</b>'+p.spec+'</div>'+
+ '<div class="proGrid"><section class="proSource"><div class="row proTitle"><b>'+ico('CodeXml',17)+' MCU1 · 程序</b><div class="line"><button id="proRestore" class="proLink" data-a="proRestore" hidden>撤回</button>'+btn('proLoad:0','初始','RotateCcw','proLink')+btn('proLoad:1','参考','BookOpen','proLink')+'</div></div>'+
+ '<textarea aria-label="工程程序" spellcheck="false" id="proCode" maxlength="3500">'+esc(draft)+'</textarea>'+
+ (hw.length?'<div class="proHW">'+hw.map(id=>'<label>'+id+' <input type="number" min="0.1" max="10000000" step="any" data-res="'+id+'" value="'+(component(id)?.p[0]??0)+'"> Ω</label>').join('')+'</div>':'')+
+ '<div class="proRun">'+btn('proTrial','试跑','Play','soft')+btn('proSubmit','写入并验收','CircleCheck','primary')+'</div><p id="proStatus" role="status"></p>'+
+ '<details><summary>提示与教学语法</summary><p>'+p.hint+'</p><p>仅支持 setup、loop、整型变量、if / else 和教学接口。变量在各轮之间保留。每步 1 ms。delay 暂停主循环，millis() 读当前毫秒数。可在普通编程面板查看通用语法。</p></details></section>'+
+ '<section class="proReplay"><div class="row proTitle"><b>'+ico('Activity',17)+' 工况回放</b><span id="proScore"></span></div><div id="proTabs"></div><div id="proSignal"></div>'+
+ '<details id="proCustom"><summary>自定义工况 · 独立试跑</summary><p>'+proFormats[p.id]+' 使用 JSON 数组，最多 60 项。</p><textarea id="proValues" aria-label="自定义工况">'+JSON.stringify(p.profiles[0][1])+'</textarea><div class="row">'+btn('proCopy','复制当前序列','','proLink')+btn('proCustomRun','运行自定义','Play','soft')+'</div><p id="proCustomMsg"></p></details></section></div>'+
+ '<div class="row proFoot">'+btn('close','返回电路','ArrowLeft','proLink')+'<span>回放从复位开始，试跑不改动电路。参考代码不会改动电阻。</span>'+btn('proShelf','工程目录','Layers','proLink')+'</div></div>','proLab',1120)
+ workbench={p,hw,records:[],profile:0,cursor:0}
+ const changed=()=>{
+  proStop()
+  $('proStatus').textContent='草稿已修改，试跑后更新曲线。'
+  $('proScore').textContent='待重新运行'
+  proDrafts.set(b,{original:component('MCU1').code,draft:$('proCode').value})
+ }
+ $('proCode').oninput=changed
+ for(const el of document.querySelectorAll('[data-res]'))el.oninput=changed
+ proRun(commit)
+}
+function proRun(commit=false,custom=false){
+ proStop()
+ const w=workbench,p=w.p,d=copy(b),chip=d.c.find(c=>c.id==='MCU1')
+ chip.code=$('proCode').value
+ const feedback=$('proStatus')
+ feedback.className=''
+ let config
+ try{
+  for(const id of w.hw){
+   const r=d.c.find(c=>c.id===id),v=+document.querySelector('[data-res="'+id+'"]').value
+   if(r?.t!=='R'||!range(v,.1,1e7))throw Error('检查 '+id+' 与阻值范围。')
+   r.p[0]=v
+  }
+  const vm=compile(chip.code,chip)
+  if(vm.error)throw Error('程序错误 · '+vm.error)
+  if(custom){
+   try{config=JSON.parse($('proValues').value)}catch{}
+   if(!validStimuli(p,config))throw Error('检查自定义序列中的括号、数值或单位。')
+  }
+ }catch(e){
+  if(custom)$('proCustomMsg').textContent=e.message
+  feedback.className='bad';feedback.textContent=e.message
+  $('proScore').textContent='未运行'
+  return
+ }
+ $('proCustomMsg').textContent=''
+ w.records=proCheck(p,d,custom?[['自定义',config]]:p.profiles)
+ w.custom=config
+ w.profile=Math.max(0,w.records.findIndex(r=>!r.pass))
+ const passed=w.records.filter(t=>t.pass).length,all=passed===w.records.length
+ $('proScore').textContent=(custom?'自定义 · ':'')+passed+' / '+w.records.length+' 通过'
+ if(commit){
+  if(component('MCU1').code!==chip.code||w.hw.some(id=>component(id).p[0]!==d.c.find(x=>x.id===id).p[0])){
+   checkpoint();component('MCU1').code=chip.code
+   for(const id of w.hw)component(id).p[0]=d.c.find(x=>x.id===id).p[0]
+  }
+  proDrafts.delete(b)
+  playing=true;selection=null;result=w.records.map(r=>r.pass)
+  const first=!won.has(levelKey())
+  if(all){won.add(levelKey());saveStore('won',[...won])}
+  redraw()
+  feedback.innerHTML=all?'全部通过'+(first?'，获得 50 XP':'')+'！ '+(proProjects[p.id+1]?btn('jump:'+proProjects[p.id+1].key,'下一工程','ArrowRight','proLink'):btn('proShelf','查看进度','Trophy','proLink')):'已写入。已定位到首个异常，请检查输入和输出。'
+ }else feedback.textContent=custom?'自定义测试不计入通关。':all?'试跑通过，点击「写入并验收」保存到当前电路。':'试跑已结束，当前电路未改动。'
+ feedback.className=all?'good':''
+ proSelect(w.profile)
+}
+function proSelect(n){
+ const w=workbench;proStop();w.profile=n
+ let test=w.records[n],rows=test.rows
+ $('proTabs').innerHTML=w.records.map((x,i)=>btn('proSelect:'+i,x.label,x.pass?'CircleCheck':'CircleDot',(i===n?'here ':'')+(x.pass?'ok':'fail'))).join('')+(w.custom?btn('proTrial','恢复标准工况','RotateCcw',''):'')
+ if(test.reason||!rows.length){
+  $('proSignal').innerHTML='<div class="proIssue">'+esc(test.reason||'无回放记录')+'</div>'
+  return
+ }
+ w.cursor=test.bad<0?rows.length-1:test.bad
+ const W=560,H=124,X=i=>23+W*i/Math.max(rows.length-1,1)
+ const min=Math.min(...rows.map(z=>Math.min(z.value,z.ref)),w.p.id===5?40:0),max=Math.max(min+1,...rows.map(z=>Math.max(z.value,z.ref)))
+ const Y=v=>26+H*(1-(v-min)/(max-min))
+ const path=key=>rows.map((u,i)=>(i?(w.p.id===5?' L'+X(i)+' ':' H'+X(i)+' V'):'M'+X(i)+' ')+Y(u[key])).join('')
+ const ticks=Array.from({length:5},(_,n)=>'<path d="M23 '+(26+n*31)+'h560" stroke="#324359"/>').join('')
+ $('proSignal').innerHTML='<div class="proScope"><div class="row"><b>'+esc(w.p.axis||'输出电平')+'</b><span>┄ '+esc(w.p.legend||'预期')+'　<em>━ 实测</em></span></div>'+
+ '<svg viewBox="0 0 608 185" id="proGraph" aria-label="回放曲线">'+ticks+
+ '<path stroke="#51e3be" stroke-width="3.2" fill="none" d="'+path('value')+'"/><path stroke="#f4c070" fill="none" stroke-dasharray="6 5" stroke-width="2.4" d="'+path('ref')+'"/>'+
+ rows.map((x,i)=>x.ok?'':'<circle cx="'+X(i)+'" cy="'+Y(x.value)+'" r="3.5" fill="#ff808d"/>').join('')+
+ '<g font-size="13" fill="#abc1d7"><text x="23" y="16">'+(+max.toFixed(2))+'</text><text x="23" y="173">'+rows[0].time+' ms</text><text x="582" y="173" text-anchor="end">'+rows.at(-1).time+' ms</text></g><path id="proMark" stroke="white" opacity=".78" d="M0 14V155"/></svg>'+
+ '<div class="proTransport"><button id="advancePro" data-a="proPlay">'+ico('Play',15)+'回放</button>'+btn('proStep:-1','','StepBack','', '上一步')+'<input type="range" min="0" max="'+(rows.length-1)+'" id="proScrub" aria-label="选择回放步骤">'+btn('proStep:1','','StepForward','','下一步')+'<span id="proCount"></span></div></div>'+
+ '<div id="proPoint"></div><div class="row proLegend"><small>红点为检查失败的步骤</small>'+(test.bad<0?'本组通过':btn('proErr','首个异常','Target','proLink'))+'</div>'
+ w.X=X
+ $('proScrub').oninput=e=>{proStop();proSeek(+e.target.value)}
+ $('proGraph').onclick=e=>{let box=e.currentTarget.getBoundingClientRect();proStop();proSeek(Math.round(((e.clientX-box.left)*608/box.width-23)/W*(rows.length-1)))}
+ proSeek(w.cursor)
+}
+function proSeek(i){
+ const w=workbench,rec=w.records[w.profile]
+ if(!$('proMark'))return
+ i=w.cursor=clamp(i,0,rec.rows.length-1)
+ const r=rec.rows[i]
+ $('proMark').setAttribute('transform','translate('+w.X(i)+' 0)')
+ $('proScrub').value=i;$('proCount').textContent=(i+1)+' / '+rec.rows.length
+ $('proPoint').innerHTML='<div class="proData">'+[['时间',r.time+' ms'],['输入',r.stimulus],['预期',r.goal],['实测',r.actual]].map(([a,v])=>'<div><small>'+a+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+
+ '<div class="'+(r.ok?'proGood':'proIssue')+'">'+(r.ok?'本步通过':esc(r.note))+'<div>'+esc(r.extra)+'</div></div><div class="proVars"><b>变量</b> '+esc(r.vars||'暂无记录')+'</div>'
+ if(i===rec.rows.length-1)proStop()
+}
+function proAction(k,n){
+ const w=workbench
+ if(k==='proShelf')return proShelf()
+ if(k==='proOpen')return proOpen()
+ if(!w||!$('proLab'))return
+ switch(k){
+  case 'proLoad':
+   w.savedCode=$('proCode').value
+   $('proCode').value=n===1?w.p.answer:w.p.starter
+   $('proCode').dispatchEvent(new Event('input'));$('proRestore').hidden=false;break
+  case 'proRestore':$('proCode').value=w.savedCode;$('proCode').dispatchEvent(new Event('input'));$('proRestore').hidden=true;break
+  case 'proSubmit':proRun(true);break
+  case 'proTrial':proRun();break
+  case 'proSelect':proSelect(n);break
+  case 'proCopy':$('proValues').value=JSON.stringify(w.custom||w.p.profiles[w.profile][1]);break
+  case 'proCustomRun':proRun(false,true);break
+  case 'proErr':proStop();proSeek(w.records[w.profile].bad);break
+  case 'proStep':proStop();proSeek(w.cursor+n);break
+  case 'proPlay':
+   if(proClock){proStop();return}
+   proSeek(0)
+   if(w.records[w.profile].rows.length<2)break
+   $('advancePro').innerHTML=ico('Pause',15)+'暂停'
+   proClock=setInterval(()=>proSeek(w.cursor+1),w.records[w.profile].rows.length>30?170:480);break
+ }
+}
+
 function dialog(title,html,k='',width=540){
- activeModal=k||'open';$('overlay').hidden=false
+ proStop();activeModal=k||'open';$('overlay').hidden=false
  $('modal').style.width=width+'px';$('modal').innerHTML='<div class="modalhead row"><h2>'+title+'</h2>'+btn('close','','X','ghost','关闭')+'</div><div class="modalbody">'+html+'</div>'
 }
-function closeDialog(){$('overlay').hidden=true;$('modal').innerHTML='';activeModal=''}
+function closeDialog(){proStop();$('overlay').hidden=true;$('modal').innerHTML='';activeModal=''}
 $('overlay').onpointerdown=e=>{if(e.target===$('overlay'))closeDialog()}
 function lessonMenu(){
- dialog(ico('Layers',21)+courses[course]+' · 实验关卡','<div class="fileline" style="margin-bottom:16px">'+btn('cases','工程案例','CircuitBoard','neutral')+''+btn('free','自由实验','FilePlus2','soft')+btn('resetLesson','重置当前实验','RotateCcw','neutral')+'</div><div class="levels">'+lessons[course].map((l,i)=>btn('lev:'+i,'<b>'+pad(i+1)+'</b><div><strong>'+l.title+'</strong><small>'+l.name+'</small></div>'+ico(won.has(course+'-'+i)?'CircleCheck':'ChevronRight',19),'',idx===i?'sel':'')).join('')+'</div><h3 class="groupName">'+(course===3?'选型对照':'扩展实验')+'</h3><div class="fileline">'+(course===3?btn('compare','ESP32 与 STM32','Cpu','soft'):'')+bonus.map((o,i)=>o.course===course?btn('bonus:'+i,o.name,'CircuitBoard','soft'):'').join('')+'</div><p class="foot">可以从任何一关开始。每关首次通过获得 50 XP。切换关卡会在本次会话中保留接线与参数。</p>','lessons',740)
+ dialog(ico('Layers',21)+courses[course]+' · 实验关卡','<div class="fileline" style="margin-bottom:16px">'+btn('proShelf','进阶工程','Cpu','primary')+btn('cases','工程案例','CircuitBoard','neutral')+btn('classics','经典例题','BookMarked','soft')+btn('free','自由实验','FilePlus2','soft')+btn('resetLesson','重置当前实验','RotateCcw','neutral')+'</div><div class="levels">'+lessons[course].map((l,i)=>btn('lev:'+i,'<b>'+pad(i+1)+'</b><div><strong>'+l.title+'</strong><small>'+l.name+'</small></div>'+ico(won.has(course+'-'+i)?'CircleCheck':'ChevronRight',19),'',idx===i?'sel':'')).join('')+'</div><h3 class="groupName">'+(course===3?'选型对照':'扩展实验')+'</h3><div class="fileline">'+(course===3?btn('compare','ESP32 与 STM32','Cpu','soft'):'')+bonus.map((o,i)=>o.course===course?btn('bonus:'+i,o.name,'CircuitBoard','soft'):'').join('')+'</div><p class="foot">可以从任何一关开始。每关首次通过获得 50 XP。切换关卡会在本次会话中保留接线与参数。</p>','lessons',740)
 }
 function verify(){
  if(!lesson())return
+ if(lesson().pro)return proOpen(true)
  if(sim.err){toast(sim.err);return}
  result=lesson().check(sim,b)
  if(result.every(Boolean)){
@@ -2633,7 +3518,7 @@ function manual(){
  dialog(ico('BookOpen')+'元件手册',groups.map((s,i)=>'<h3 class="groupName">'+s+'</h3><div class="grid manual">'+keys.filter(t=>P[t].g===i).map(t=>btn('guide:'+t,thumb(t)+'<span>'+P[t].name+'</span>','','tile')).join('')+'</div>').join(''),'manual',620)
 }
 function help(){
- dialog(ico('CircleHelp')+'实验指南',`<div class="prose"><h3>新版应用实验</h3><p>数字电路、模拟电路、STM32 和 ESP32 共 80 关。可在工程案例中按课程筛选。点击左侧元件库的书本查阅 50 种元件的接线、原理与选型。点图中元件可直接展开「为什么选它」。</p><h3>体验无线控制</h3><p>进入 ESP32 第 6 关，点编程，选择「远程开灯」并写入。打开无线实验台，往 CH 1 发送 1，回到任务验证。关闭虚拟接入点，观察 IO5 回落。此处只模拟消息，不会连接外部设备。</p><h3>从图书馆开始</h3><p>顶部图书馆提供分级课程、面试自测和配套实验。画布下方的工程案例可直接进入典型设计。单击元件查看电路中的作用，开关和逻辑输入单击切换并显示解释，右键可固定属性。</p><h3>从一盏灯开始</h3><p>进入模拟电路第一关，点击 R1 修改阻值，按回车应用。看右侧万用表的电流，完成目标后点击「返回任务」和「验证电路」。点击黑色开关可以断开回路。</p>
+ dialog(ico('CircleHelp')+'实验指南',`<div class="prose"><h3>单片机进阶工程</h3><p>在 STM32 或 ESP32 画布顶部选择「进阶工程」。进入后用「工程调试」回放、修改代码并进行三组工况验收。</p><h3>经典例题</h3><p>关卡菜单里可打开 20 道经典例题。先拖动参数检查计算，再做可判分的变式练习，点「进入实验」打开对应关卡。试算不会改动接线，可从任务栏下方回看本关例题。</p><h3>应用实验</h3><p>数字电路、模拟电路、STM32 和 ESP32 共 88 关。可在工程案例中按课程筛选。点击左侧元件库的书本查阅 50 种元件的接线、原理与选型。点图中元件可直接展开「为什么选它」。</p><h3>体验无线控制</h3><p>进入 ESP32 第 6 关，点编程，选择「远程开灯」并写入。打开无线实验台，往 CH 1 发送 1，回到任务验证。关闭虚拟接入点，观察 IO5 回落。此处只模拟消息，不会连接外部设备。</p><h3>从图书馆开始</h3><p>顶部图书馆提供分级课程、面试自测和配套实验。画布下方的工程案例可直接进入典型设计。单击元件查看电路中的作用，开关和逻辑输入单击切换并显示解释，右键可固定属性。</p><h3>从一盏灯开始</h3><p>进入模拟电路第一关，点击 R1 修改阻值，按回车应用。看右侧万用表的电流，完成目标后点击「返回任务」和「验证电路」。点击黑色开关可以断开回路。</p>
  <h3>搭建与接线</h3><p>点击画布左上角的实验名，选择关卡或空白实验。单击或拖入左侧元件，拖动元件可移动。点两个圆形引脚即可连线，也能从引脚拖到另一个引脚。点击引脚后再点导线可建立分支。导线交叉但没有圆点时不相连。拖动导线可调整走线。开关和逻辑输入单击切换，右键查看属性。电源、二极管及电容等可以用「反接」交换两端的接线。</p>
  <h3>电流方向与电压</h3><p>白点与箭头按常规电流方向运动，速度仅作大小示意。线色表示相对地电位，红色高于 3.4 V，紫色为 0.1～3.4 V，蓝色为低电位，灰色为接近零的静止支路。LED 亮度按正向电流变化。</p>
  <h3>万用表和示波器</h3><p>点击「电压」后点导线或引脚放红表笔，再点击黑色测点标签选择参考点，读数是红减黑。默认黑表笔接公共地，选择地符号可复位。单击导线直接读电流，或点「电流」再选引脚。电流以流入器件为正，导线方向见导线属性。分支节点的不同支路电流可能不同。仪表是无扰动虚拟探头，真实电流表需串入回路。</p><p>示波器跟随测点，横轴为仿真时间，竖轴自动缩放。放大可看采样统计。若出现混叠，缩短显示时长。暂停后可单步前进。</p>
@@ -2648,7 +3533,7 @@ function codePanel(){
  <div class="codewrap"><textarea id="editor" spellcheck="false" maxlength="3500" aria-label="教学程序">${esc(c.code)}</textarea><div class="debug"><h3>实时引脚</h3><div id="ports"></div><div id="debugVals"></div><h3>串口监视</h3><pre id="serial"></pre></div></div><p id="compileMsg"></p>
  
  ${c.t==='ESP'?radioHelp():''}
- ${sectionType()==='uart'||sectionType()==='i2c'?btn('analyze','打开总线调试','SquareTerminal','soft full'):''}<details class="prose"><summary>通用语法与 STM32 引脚说明</summary><p>执行简化的 STM32duino 风格 C 语句。setup 执行一次，之后每个仿真步最多执行一轮 loop。支持 int、bool、uint16_t 变量、赋值、整数四则运算、比较、逻辑运算、if / else，双斜杠注释。支持十进制与 0x 开头的十六进制整数。解释器忽略 C 类型宽度，暂不支持自定义函数、循环语句、库与寄存器直写。</p><p>pinMode(引脚, 模式) 支持 INPUT、INPUT_PULLUP、INPUT_ANALOG 和 OUTPUT。digitalRead 返回 0 或 1，digitalWrite 写 HIGH 或 LOW。analogRead 可读取 PA0～PA3、PB0、PB1，返回 0～4095。Serial.println(值) 输出整数，delay(毫秒) 暂停程序，定时器继续工作。</p><p>通信教学函数可配合 USB 转串口或 I²C 温度传感器使用。uartBegin(115200, 0) 的第二个参数 0/1/2 分别对应无、偶、奇校验。uartWrite(0x55) 发送单字节，uartRead() 返回接收字节，空队列返回 −1。</p><p>i2cBegin(100000) 设置时钟，i2cRead(0x48, 0x00) 读取单字节，失败返回 −1。i2cWrite(0x48, 0x01, 35) 设置阈值。均使用 7 位地址。总线按事务级仿真，每种协议支持一对主机与外设。模型忽略中断延迟、仲裁和时钟拉伸。</p><p>教学函数 timer1(PSC, ARR) 配置 TIM1，频率为 72 MHz ÷ (PSC+1) ÷ (ARR+1)，范围 0.1～50 Hz。analogWrite(PA8, 0～255) 设置占空比。此处使用虚拟引脚模型，数字输出约 30 Ω，上拉约 40 kΩ。并未实现完整工具链。</p></details>`,'code',780)
+ ${sectionType()==='uart'||sectionType()==='i2c'?btn('analyze','打开总线调试','SquareTerminal','soft full'):''}<details class="prose"><summary>通用语法与 STM32 引脚说明</summary><p>执行简化的 STM32duino 风格 C 语句。setup 执行一次，之后每个仿真步最多执行一轮 loop。支持 int、bool、uint16_t 变量、赋值、整数四则运算、比较、逻辑运算、if / else，双斜杠注释。支持十进制与 0x 开头的十六进制整数。解释器忽略 C 类型宽度，暂不支持自定义函数、循环语句、库与寄存器直写。</p><p>pinMode(引脚, 模式) 支持 INPUT、INPUT_PULLUP、INPUT_ANALOG 和 OUTPUT。digitalRead 返回 0 或 1，digitalWrite 写 HIGH 或 LOW。analogRead 可读取 PA0～PA3、PB0、PB1，返回 0～4095。Serial.println(值) 输出整数，delay(毫秒) 暂停程序，定时器继续工作。</p><p>通信教学函数可配合 USB 转串口或 I²C 温度传感器使用。uartBegin(115200, 0) 的第二个参数 0/1/2 分别对应无、偶、奇校验。uartWrite(0x55) 发送单字节，uartRead() 返回接收字节，空队列返回 −1。</p><p>i2cBegin(100000) 设置时钟，i2cRead(0x48, 0x00) 读取单字节，失败返回 −1。i2cWrite(0x48, 0x01, 35) 设置阈值。均使用 7 位地址。总线按事务级仿真，每种协议支持一对主机与外设。millis() 返回当前仿真毫秒数，uartLost() 读取累计接收溢出数。ESP32 支持 netReady() 查询连接，remoteAge(通道) 查询指令年龄，未收到或失联返回 −1。模型忽略中断延迟、仲裁和时钟拉伸。</p><p>教学函数 timer1(PSC, ARR) 配置 TIM1，频率为 72 MHz ÷ (PSC+1) ÷ (ARR+1)，范围 0.1～50 Hz。analogWrite(PA8, 0～255) 设置占空比。此处使用虚拟引脚模型，数字输出约 30 Ω，上拉约 40 kΩ。并未实现完整工具链。</p></details>`,'code',780)
  debugMCU()
 }
 function debugMCU(){
@@ -2696,7 +3581,7 @@ async function importFile(el){
 }
 function menuAction(k,str,n){
  switch(k){
- default:learnAction(k,str,n);break
+ default:if(k.startsWith('pro'))proAction(k,n);else learnAction(k,str,n);break
  case 'close':closeDialog();break
  case 'lessons':lessonMenu();break
  case 'lev':if(n!==idx)loadBoard(course,n);else closeDialog();break
@@ -2736,8 +3621,209 @@ document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=ico(x.dataset.ic
  const parts=location.hash.match(/^#lab-(\d+)-(\d+)$/),row=Number(parts?.[1])-1,col=Number(parts?.[2])-1
  if(lessons[row]?.[col])loadBoard(row,col)
  else loadBoard(1,0)
+ const part=location.hash.match(/^#part-([A-Z]+)$/);if(part&&P[part[1]])guide(part[1])
+ if(location.hash==='#advanced'){loadBoard(2,24);proShelf()}
+ if(location.hash==='#classics')classicIndex()
+ const worked=location.hash.match(/^#classic-(\d+)$/)
+ if(worked&&classics[+worked[1]-1])workedExample(+worked[1]-1)
 }
 requestAnimationFrame(animation)
+
+
+</script><style>main{height:calc(100dvh - var(--head) - var(--study-dock,0px))}</style><script>
+(()=>{
+'use strict'
+const subject='Circuit',catalog=new Map()
+const add=(id,title,category,blocks,go,links=[])=>catalog.set(id,{id,title,category,blocks,go,links})
+let now,liveText
+const circuits=[
+['LED 为什么要留出电阻压降','用 5 V 点亮正向压降约 2 V 的红灯，设计电流为 10 mA。电阻应承担 3 V，R = 3 / 0.01 = 300 Ω。选用常见 330 Ω，预计 9.09 mA，电阻耗散约 27 mW。','若电源升到 5.25 V，LED 压降低至 1.8 V，电阻实际值又低了 5%，最大电流约 3.45 / 313.5 = 11.0 mA。检查 LED、驱动脚和电阻额定值，给温度留余量。','先测电源和 LED 两端，再用电阻两端压降除以实测阻值。若电流过低，分别检查极性、接触和供电。LED 压降会随电流、材料和温度变化。'],
+['容抗从电荷守恒开始','电容存储电荷 Q = CU。电流是电荷变化率，电容不变时 i = C·du/dt。正弦电压 u = Û sin(2πft) 的斜率峰值为 2πfÛ，所以电流峰值 Î = 2πfCÛ。两者相除得到 |Xc| = 1/(2πfC)，单位 Ω。','若 C = 100 nF，频率为 100 Hz、1 kHz、10 kHz，容抗依次约 15.9 kΩ、1.59 kΩ、159 Ω。同样幅度下，每秒充放电次数增加十倍，所需电流也增至十倍。理想电容电流超前电压 90°。','直流稳定后电压斜率为零，理想电容不持续导电。上电瞬间电压正在变，仍可能出现大的充电电流。实物还含 ESR、ESL 和漏电，超过自谐振频率后可能表现为感性。'],
+['设计传感器的 RC 低通','需求为保留 10 Hz 的慢变化，衰减 10 kHz 的开关噪声。信号先串 R，再在 ADC 输入点把 C 接地。高频下电容阻抗低，输出对地交流幅度变小。若把输出改取电阻两端，得到高通。','理想电压源、输出空载，Zc = 1/(jωC)。用复数分压，H = Zc/(R + Zc) = 1/(1 + jωRC)。幅值为 1/√(1 + (2πfRC)²)。当 |Xc| = R，幅值比 0.707，约 −3.01 dB，不能按两个电阻相加算成 0.5。','R = 10 kΩ、C = 100 nF 时，时间常数 1 ms，fc ≈ 159 Hz。10 Hz 保留约 99.8%，10 kHz 只剩约 1.59%。若阶跃要在 1 ms 内稳定到 1% 以内，这组值来不及，需要约 4.6RC。还要核算 ADC 采样电容的充电时间。'],
+['LDO 何时能稳住 3.3 V','先看最差条件。若目标 3.3 V、指定负载与温度下最大压差 0.3 V，输入谷值应至少 3.6 V，再为误差留量。电池跌到 3.4 V 时，即使典型曲线漂亮也无法保证。','5 V 到 3.3 V，负载 0.2 A，忽略静态电流时耗散 0.34 W。若参考板热阻为 80 ℃/W，结温约比环境高 27 ℃。换成 12 V 输入，耗散变为 1.74 W，温升约 139 ℃，应重新评估电源架构。','测输入最低值、输出纹波和负载阶跃，按具体数据手册选输入输出电容、ESR 和布局。热阻随铜面积、气流及封装变化，估算不能代替实测。'],
+['异步 Buck 如何续流','以异步降压为例。开通时电流经输入、开关、电感到负载，电感两端约 Vin − Vo。关断后电感电流保持原方向，经地、续流二极管、电感、负载形成环路，电感电压近似 −Vo。','连续导通且忽略损耗，稳态一周期伏秒平衡，D(Vin − Vo) = (1 − D)Vo，所以 D = Vo/Vin。12 V 降至 5 V，D ≈ 0.417，开关频率 500 kHz，L = 22 µH，峰峰纹波 ΔI ≈ 0.265 A。','1 A 负载时峰值约 1.13 A。核对饱和电流、限流值、二极管反压及热损。输入旁路电容紧靠开关和地，缩小脉动回路，反馈采样远离 SW 节点。轻载断续模式需要另一套公式。'],
+['Boost 升压后，为什么电池更吃力','开关导通时电池给电感储能，二极管反偏，输出电容暂供负载。关断时电感两端极性改变，与输入一起通过二极管向输出供能。','连续导通的理想占空比 D = 1 − Vin/Vo。3.7 V 升 5 V 得 D ≈ 26%。输出 0.5 A 即 2.5 W，按 85% 效率，输入约 2.5/(3.7×0.85) = 0.795 A。电池跌至 3 V 时升到约 0.98 A。','按最低输入、最大负载和纹波估算电感峰值。若电池从 4.2 V 放到 3.0 V 却要恒定 3.3 V，普通 Boost 无法兼顾降压，应考虑升降压结构。'],
+['UART 接收器如何找回每一位','8N1 线路空闲为高，检测起始下降沿后在位中心附近采样。1 个起始位、8 数据位和 1 停止位共 10 位。数据最低位先发。','115200 波特时一位约 8.68 µs，一字节约 86.8 µs。连续运行每秒理论上限 11520 B。若任务最长 20 ms 才处理一次，期间可能涌入 231 B，256 B 缓冲余量很小。','用 0x55 的交替电平检查位宽，先核对共地、电平标准和 TX/RX 交叉。接收错帧看波特率与停止位，溢出查中断延迟、DMA 写指针与消费速度。IDLE 只能提示空闲，应用仍需要长度或分隔符。'],
+['I²C 上拉为什么不能随便用 10 kΩ','开漏输出只能主动拉低，释放时由电阻给总线电容充电。上升越慢，留给高电平采样的时间越短。电阻过小则器件拉低时需要灌入更大电流。','30% 到 70% 上升时间约 0.8473RpCb。假设 3.3 V、100 pF、Fast-mode 上升上限 300 ns，Rp ≤ 3.54 kΩ。若低电平上限 0.4 V 时能灌 3 mA，则 Rp ≥ 967 Ω。试选 2.2 kΩ，上升约 186 ns。','并联两块各带 4.7 kΩ 上拉的模块，总上拉约 2.35 kΩ。用示波器量 SDA、SCL 的 30% 与 70% 交点，再查 ACK。7 位地址 0x48，在总线上写地址字节为 0x90、读为 0x91，传参是否左移取决于具体 API。'],
+['让机械按键可靠地产生一次事件','按下瞬间触点会在几毫秒内反复接触和断开。若直接把每个边沿计为按压，单击就可能使计数增加好几次。上拉保证松开时高电平，接地开关闭合时读低。','每 1 ms 采样一次，连续 10 次相同才更新稳定状态，只在稳定状态从高转低时计一次。延迟约 9 到 10 ms，具体门限要结合开关实测和响应要求。','分别测试短按、长按、快速双击以及上电时已经按住。异步输入跨时钟域需考虑同步器。同步器降低亚稳态扩散概率，不能替代消抖。'],
+['三极管如何带动继电器','以低侧 NPN 为例，发射极接地、集电极接线圈下端，线圈上端接电源。GPIO 通过基极电阻提供电流。关断时用续流二极管给线圈电流留路径，阴极朝电源正端。','若线圈要 60 mA，按强迫 β = 10 估算基极需要 6 mA。假定引脚能保持 3.3 V，VBE(sat) ≈ 0.8 V，Rb ≈ 417 Ω。选 390 Ω 得约 6.4 mA，须核对 GPIO 输出能力和晶体管数据。','测导通时 VCE、线圈压降和关断尖峰。不能只看小信号放大倍数，饱和驱动要查对应的测试条件。若驱动电流不足可评估在实际栅压下给出导通电阻的 MOSFET。']
+]
+const deep=i=>{let u=circuits[i];return [[u[0],u[1]],['代入数字',u[2]],...([1,2].includes(i)?[['RC 低通计算器','调节独立算例，左侧实验参数保持不变。','rc']]:[]),['上板验证与边界条件',u[3],'warn']]}
+const dest=['1-0','1-14','1-17','1-9','1-7','1-13','2-7','2-13','2-2','1-2']
+const go=v=>()=>loadBoard(...v.split('-').map(Number))
+const focusFor=k=>({1:0,4:9,5:1,6:2,7:2,8:1,10:1,11:3,12:3,13:4,14:5,15:4,18:8,21:6,22:6,23:6,24:7,25:7,26:7,37:9,38:9,47:6,48:7})[k]
+circuits.forEach((u,i)=>add('d'+i,u[0],'设计笔记',deep(i),go(dest[i])))
+const chapterParts=x=>[['核心概念',x.idea],['为何这样设计',x.why],['实际例子',x.example],['随堂自测',x.question+'\n'+x.options.map((q,n)=>'ABC'[n]+'  '+q).join('\n')],['查看解析',x.options[x.answer]+'。'+x.reason,'fold']]
+const classicParts=z=>[['案例 · '+z.title,z.task],['分析',z.idea],['逐步计算',z.work],['在实验台验证',z.lab],['易错点',z.pitfall,'warn'],['举一反三',z.quiz[0]],['参考答案',z.quiz[2]+' '+z.quiz[1]+'　'+z.quiz[4],'fold']]
+const expanded=k=>[...chapterParts(chapters[k]),...(focusFor(k)==null?[]:deep(focusFor(k)))]
+chapters.forEach((x,i)=>add('p'+i,x.title,stages[x.stage],expanded(i),go(x.target),['d'+focusFor(i)]))
+classics.forEach((z,i)=>add('a'+i,z.title,'经典例题',classicParts(z),()=>loadBoard(z.i,z.j)))
+lessons.forEach((row,i)=>row.forEach((x,k)=>{
+ const key=i+'-'+k,no=chapterFor(i,k),z=classics.findIndex(h=>h.i===i&&h.j===k),u=focusFor(no)
+ add('l'+key,x.title,['数字电路','模拟电路','STM32','ESP32'][i]+' · '+pad(k+1),[
+ ...(x.pro?[['工程要求',x.pro.spec],['验收工况',x.pro.profiles.map(([name],i)=>(i+1)+' · '+name).join('\n')],['自定义输入',proFormats[x.pro.id],'fold']]:[]),['本关怎样验证',x.hint],...expanded(no),...(x.pro?[['对照参考程序',x.pro.answer,'fold']]:[]),...(z<0?[]:classicParts(classics[z]))],()=>loadBoard(i,k),['p'+no,'d'+u,'a'+z,...new Set(x.b.c.map(y=>'c'+y.t))])
+}))
+const deviceExtras={R:0,C:1,NPN:9,L:4,BUCK:4,BOOST:5,BB:5,LDO:3,RELAY:9,S:8,LED:0}
+for(const [t,y] of Object.entries(P))if(t!=='J'){
+ const u=deviceExtras[t],matches=[]
+ lessons.forEach((row,i)=>row.forEach((x,k)=>{if(x.b.c.some(c=>c.t===t))matches.push('l'+i+'-'+k)}))
+ add('c'+t,y.name,'元件手册 · '+t,[['功能',y.desc],['为什么选它',selectionReason(t)],['内部机理',y.theory],['动手试试',y.tip],...(u==null?[]:deep(u))],matches.length?catalog.get(matches[0]).go:null,['d'+u,...matches.slice(0,4)])
+}
+const chosen=()=>component(selection)
+now=()=>chosen()&&chosen().t!=='J'?'c'+chosen().t:idx<0?'p'+chapterFor():'l'+levelKey()
+liveText=()=>{
+ const q=chosen(),a=meter[1],val=a===null||sim.err?'等待测量':(meter[0]==='V'?'电压':'电流')+'　'+fmt(readMeter(),meter[0])
+ return (q?q.id+' · '+roleFor(q):lesson()?.goals?.join('，')||'选择电路中的元件可查看它在当前回路中的作用。')+'\n'+val
+}
+
+
+const host=document.createElement('div')
+host.id='studyReader'
+host.setAttribute('role','complementary')
+host.setAttribute('aria-label','随堂图书馆')
+const root=host.attachShadow({mode:'open'})
+const theme={Architecture:'#6edaca',Network:'#215fb9',Linux:'#087c69',Circuit:'#6342da'}
+host.style.setProperty('--accent',theme[subject])
+host.classList.toggle('night',subject==='Architecture')
+const glyph=(key,n=17)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+({
+book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',pin:'M7 4H17M8 4V10L5 14V15H19V14L16 10V4M12 15V21',search:'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',star:'M12 2L15 8.5L22 9.5L17 14L18 21L12 18L6 21L7 14L2 9.5L9 8.5Z',list:'M8 6H21M8 12H21M8 18H21M3 6H4M3 12H4M3 18H4',right:'M9 5L16 12L9 19',back:'M20 12H4M10 6L4 12L10 18',fold:'M4 5H20V19H4ZM14 5V19',target:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M12 2V6M12 18V22M2 12H6M18 12H22M11 12H13',type:'M2 18L8 5L14 18M5 13H11M16 8H22M19 8V17'
+})[key]+'"/></svg>'
+const get=id=>root.getElementById(id),escn=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const button=(id,tip,html,cls='ico')=>'<button type="button" class="'+cls+'" id="'+id+'" title="'+tip+'" aria-label="'+tip+'">'+html+'</button>'
+root.innerHTML='<style>:host{all:initial;position:fixed;right:0;bottom:0;z-index:8;width:var(--study-size);height:100dvh;color:#182d43;background:#fffefa;display:block;font:14px/1.72 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--ink:#1a2b42;--text:#3f5368;--mute:#65768c;--line:#e0e6ea;--paper:#fffefa;--box:#f4f6f7;--soft:color-mix(in srgb,var(--accent) 9%,var(--paper));--fade:color-mix(in srgb,var(--accent) 22%,var(--line));border-left:1px solid var(--line);box-shadow:-3px 0 14px #17263606;box-sizing:border-box;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}:host(.night){--ink:#f0f5ff;--paper:#131f2f;--text:#cbdaec;--line:#2b3c52;--mute:#9aafc9;--box:#1a2b3d;color-scheme:dark}:host(.bottom),:host(.shut){border-left:0;border-top:1px solid var(--line);width:100%;height:var(--study-dock);box-shadow:0 -3px 16px #162b4d0e}:host(.shut) #full,:host(:not(.shut)) #bar,[hidden]{display:none!important}*{box-sizing:border-box}button,input,select{font:inherit;color:inherit;border:0;outline-offset:2px;background:none;min-width:0;padding:0}button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:560;border-radius:7px}button:hover,summary:hover{color:var(--accent);background:var(--soft)}button:disabled{opacity:.45;pointer-events:none}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent)}svg{flex-shrink:0}#bar{height:100%;width:100%;justify-content:flex-start;gap:9px;padding:0 19px;color:var(--accent);border-radius:0;background:var(--paper)}#bar b{font-size:14px;white-space:nowrap}#bar span{font-size:13px;color:var(--text);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-right:auto}#full{display:flex;flex-direction:column;height:100%}header{padding:0 16px;display:flex;align-items:center;min-height:62px;gap:8px}header>svg{color:var(--accent)}h2{font-weight:700;font-size:17px;letter-spacing:.15px;margin:0 auto 0 0}.ico{width:30px;height:31px;color:var(--mute)}.chip{padding:4px 9px;color:var(--accent);font-size:12px;line-height:1.7;background:var(--soft)}#pin[aria-pressed=true]{color:var(--paper);background:var(--accent)}#toolbar{display:flex;gap:6px;align-items:center;padding:0 14px 13px;border-bottom:1px solid var(--line)}#toolbar label{display:flex;align-items:center;background:var(--box);padding:0 10px;border:1px solid var(--line);gap:7px;flex:1;min-width:0;height:36px;border-radius:8px;color:var(--mute)}input[type=search]{flex:1;font-size:13px;color:var(--ink);height:100%;width:100%}input::placeholder{color:var(--mute)}#toolbar label:focus-within{border-color:var(--accent)}input[type=search]:focus{outline:0}#toolbar button{width:36px;height:36px;border:1px solid var(--line);font-size:13px}#toolbar button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--fade)}#pages,#list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding:14px}#pages{padding:17px 18px 28px;overflow-wrap:anywhere}#list{padding:12px}.line{display:flex;gap:6px;align-items:center;justify-content:space-between}.label{color:var(--accent);font-size:12px;font-weight:680;letter-spacing:.25px}h1{font-size:21px;line-height:1.5;margin:4px 0 13px;font-weight:700;letter-spacing:-.3px}#star[aria-pressed=true]{color:#cc8800}#star[aria-pressed=true] svg{fill:#f8b534}#live{padding:12px 13px;font-size:13px;background:var(--soft);border-radius:9px;color:var(--text);line-height:1.75;white-space:pre-line;margin:0 0 16px}#live b{display:flex;align-items:center;gap:7px;color:var(--accent);margin-bottom:4px;font-size:12px}#live b:before{content:"";border-radius:50%;width:7px;height:7px;background:var(--accent)}#related{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}#related button{border:1px solid var(--fade);border-radius:6px;padding:3px 7px;font-size:12px;color:var(--accent);line-height:1.6}section{margin:18px 0 0}section h3,.heading{font-size:14px;line-height:1.6;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--ink)}section small{font:600 12px ui-monospace,monospace;color:var(--accent)}p,pre{white-space:pre-wrap;margin:0;font-size:var(--read-font,14px);line-height:1.9;color:var(--text);text-align:left}pre{padding:11px;border-radius:8px;background:#142336;color:#c8f2e8;font:12px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}details{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}details p{padding:0 11px 11px;font-size:var(--read-font,14px)}summary{color:var(--accent);font-weight:560;font-size:13px;padding:9px 11px;background:var(--soft)}details[open] summary{margin-bottom:9px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;margin-bottom:15px}th,td{padding:7px 5px;border-bottom:1px solid var(--line);line-height:1.5}th{color:var(--mute);font-size:12px;background:var(--box);font-weight:500}td:last-child{color:var(--accent);font-weight:600}.warn{background:var(--box);border-radius:9px;padding:12px 13px}.warn small{color:#cf7d1b}#list>.line{font-weight:650;color:var(--mute);font-size:13px;padding:0 3px 8px}.result{display:block;text-align:left;width:100%;border-radius:0;border-bottom:1px solid var(--line);padding:10px 8px;line-height:1.65}.result.active{background:var(--soft)}.result span{display:block;color:var(--mute);font-size:12px;font-weight:400}#list select{max-width:55%;font-size:13px;border:1px solid var(--line);padding:4px;color:var(--text);border-radius:6px;background:var(--paper)}#jump{width:100%;color:var(--paper);background:var(--accent);min-height:39px;margin-bottom:8px}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:6px 14px;gap:8px;background:var(--paper);font-size:13px;color:var(--text)}footer button{padding:5px 6px;gap:4px}footer .home{color:var(--accent)}.rc{background:var(--box);margin-top:10px;border-radius:9px;padding:11px}.rc label{display:flex;font-size:13px;align-items:center;gap:6px;white-space:nowrap}.rc input{accent-color:var(--accent);min-width:30px;flex:1}.rc span{font:13px monospace;min-width:60px;text-align:right}.rc output{white-space:pre-line;font-size:13px;display:block;margin-top:8px;color:var(--accent);font-weight:650}:host(.bottom) header{min-height:44px;padding:0 12px}:host(.bottom) #toolbar{padding:0 11px 7px}:host(.bottom) #pages{padding:10px 14px 26px}:host(.bottom) h2{font-size:15px}:host(.bottom) footer{padding:1px 10px}:host(.bottom) h1{font-size:18px;margin-bottom:8px}@media(max-height:540px){:host(.bottom) #toolbar{position:absolute;right:4px;top:7px;width:48%}:host(.bottom) header{width:50%;gap:4px}:host(.bottom) footer{display:none}:host(.bottom) #toolbar button{width:31px;height:30px}:host(.bottom) #toolbar label{height:30px}:host(.bottom) header>svg{display:none}}</style><button id="bar">'+glyph('book',20)+'<b>随堂图书馆</b><span id="peek"></span>'+glyph('up')+'</button>'+
+ '<div id="full"><header>'+glyph('book',22)+'<h2>随堂图书馆</h2>'+button('pin','固定本文',glyph('pin',14)+'固定本文','chip')+button('shrink','收起图书馆',glyph('fold'))+'</header>'+
+ '<div id="toolbar"><label>'+glyph('search',16)+'<input id="query" type="search" autocomplete="off" placeholder="搜索术语、例题、关卡" aria-label="搜索图书馆"></label>'+button('toc','浏览目录',glyph('list',19))+button('favs','我的收藏',glyph('star',18))+'</div>'+
+ '<div id="list" hidden></div><div id="pages" tabindex="0"></div>'+
+ '<footer>'+button('back','返回上一篇',glyph('back',15)+'返回','')+button('follow','跟随当前实验',glyph('target',16)+'当前实验','home')+button('size','切换正文字号',glyph('type',19))+button('up','返回页首',glyph('up'))+'</footer></div>'
+document.body.appendChild(host)
+const keyStore='study.v4.'+subject,readPrefs=()=>{try{return JSON.parse(localStorage.getItem(keyStore))||{}}catch{return {}}}
+let prefs=readPrefs(),pins=new Set(Array.isArray(prefs.saved)?prefs.saved:[])
+const save=()=>{prefs.saved=[...pins];try{localStorage.setItem(keyStore,JSON.stringify(prefs))}catch{}}
+const media=[]
+for(const sheet of document.styleSheets)for(const rule of sheet.cssRules)if(rule.media&&/width:/.test(rule.media.mediaText))media.push([rule,rule.media.mediaText])
+let small,shut,priorSize=-1
+function resizeReader(reset=false){
+ const narrow=innerWidth<1250
+ if(narrow!==small||reset===true){small=narrow;shut=prefs[small?'mobile':'desktop']??small}
+ const wd=shut||small?0:Math.min(390,Math.round(innerWidth*.243)),ht=shut?'44px':small?'min(48dvh,480px)':'0px'
+ host.classList.toggle('bottom',small);host.classList.toggle('shut',shut)
+ const props=document.body.style
+ props.setProperty('--study-size',wd+'px');props.setProperty('--study-dock',ht)
+ props.width='calc(100% - '+wd+'px)'
+ if(subject!=='Circuit')props.paddingBottom=ht
+ if(wd!==priorSize){
+  for(const [rule,orig] of media)rule.media.mediaText=orig.replace(/(width:\s*)(\d+)px/g,(_,a,n)=>a+(+n+wd)+'px')
+  priorSize=wd
+ }
+ if(subject==='Circuit')requestAnimationFrame(()=>transform())
+ get('shrink').innerHTML=glyph(small?'down':'fold',18)
+}
+function toggle(){shut=!shut;prefs[small?'mobile':'desktop']=shut;save();resizeReader();refresh()}
+addEventListener('resize',resizeReader)
+const sizeText=()=>host.style.setProperty('--read-font',(prefs.big?16:14)+'px')
+sizeText()
+resizeReader()
+let active='',locked=false,mode='',filter='',lastLive='',backStack=[],latest='',lastH=''
+const press=(k,v)=>get(k).setAttribute('aria-pressed',String(v))
+function pinned(){
+ press('pin',locked)
+ get('pin').innerHTML=glyph('pin',14)+(locked?'恢复跟随':'固定本文')
+ get('pin').title=locked?'取消固定，回到当前实验':'固定本文，切换实验时继续阅读'
+ get('pin').setAttribute('aria-label',get('pin').title)
+}
+function adjustRC(){
+ const q=get('calc')
+ if(!q)return
+ const [freq,cap,res]=Array.from(q.querySelectorAll('input'),(el,i)=>{const x=+(10**Number(el.value)).toPrecision(3);el.nextElementSibling.textContent=x+[' Hz',' nF',' Ω'][i];return x})
+ const X=1/(2*Math.PI*freq*cap*1e-9),fc=X*freq/res,H=1/Math.hypot(1,freq/fc)
+ q.querySelector('output').textContent='容抗 '+(+X.toPrecision(4))+' Ω　截止 '+(+fc.toPrecision(4))+' Hz\n输入幅值 1 V，输出 '+(+H.toPrecision(4))+' V\n增益 '+(20*Math.log10(H)).toFixed(2)+' dB　相位 '+(-Math.atan(freq/fc)*180/Math.PI).toFixed(1)+'°'
+}
+function rcMarkup(){return '<div class="rc" id="calc">'+['频率','电容','电阻'].map((t,i)=>'<label>'+t+'<input type="range" min="'+[0,0,1][i]+'" max="'+[5,5,6][i]+'" step="0.05" value="'+[3,2,4][i]+'" aria-label="'+t+'（对数刻度）"><span></span></label>').join('')+'<output></output></div>'}
+function bodyMarkup(x){
+ let no=0
+ return x.blocks.map(([h,t,k])=>{
+  if(t==null||t==='')return ''
+  if(k==='fold')return '<details><summary>'+escn(h)+'</summary><p>'+escn(t)+'</p></details>'
+  return '<section class="'+(k==='warn'?'warn':'')+'"><h3><small>'+String(++no).padStart(2,'0')+'</small>'+escn(h)+'</h3>'+
+  (k==='table'?'<table><thead><tr><th>项目</th><th>初始</th><th>参考</th></tr></thead><tbody>'+t.map(row=>'<tr>'+row.map(y=>'<td>'+escn(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':k==='code'?'<pre>'+escn(t)+'</pre>':'<p>'+escn(t)+'</p>'+(k==='rc'?rcMarkup():''))+'</section>'
+ }).join('')
+}
+function showLive(){
+ let v=active===now()?liveText():''
+ if(v!==lastLive){get('live').hidden=!v;get('liveBody').textContent=v;lastLive=v}
+}
+function showRecord(id,lock=false,push=false){
+ const x=catalog.get(id)
+ if(!x)return
+ if(push&&active&&active!==id)backStack.push([active,get('pages').scrollTop])
+ if(backStack.length>40)backStack.shift()
+ active=id;locked=lock;pinned()
+ get('back').disabled=!backStack.length
+ const others=x.links.map(k=>catalog.get(k)).filter(Boolean)
+ get('peek').textContent=(locked?'已固定 · ':'')+x.title
+ get('pages').innerHTML='<div class="line"><div class="label">'+escn(x.category)+'</div>'+button('star','收藏本文',glyph('star',19))+'</div><h1>'+escn(x.title)+'</h1>'+
+ '<div id="live" hidden><b>实验现场</b><span id="liveBody"></span></div>'+
+ (x.go?button('jump','进入对应实验','进入对应实验 '+glyph('right',15),''):'')+
+ (others.length?'<div id="related">'+others.map(y=>'<button data-id="'+y.id+'">'+escn(y.title)+'</button>').join('')+'</div>':'')+
+ bodyMarkup(x)+'<div style="margin-top:22px;text-align:center;color:var(--mute);font-size:12px">—　随堂图书馆　—</div>'
+ if(get('jump'))get('jump').hidden=active===now()||!locked
+ press('star',pins.has(active))
+ get('star').title=pins.has(active)?'取消收藏':'收藏本文'
+ get('pages').scrollTop=0;lastLive=null;showLive();adjustRC()
+}
+const norm=v=>String(v).toLowerCase().replace(/²/g,'2').replace(/iic/g,'i2c').replace(/μ/g,'µ').replace(/[-_\s]/g,'')
+const all=[...catalog.values()]
+const groupName=x=>x.id[0]==='l'?'实验讲解':x.id[0]==='p'?'基础原理':x.id[0]==='a'?'经典案例':x.category.split(' · ')[0]
+all.forEach(x=>{x.words=norm([x.title,x.category,...x.blocks.map(k=>k[0]+' '+k[1])].join(' '))})
+function listRecords(v,keep=false){
+ mode=v;get('pages').hidden=!!v;get('list').hidden=!v;get('up').disabled=false
+ press('favs',v==='star');press('toc',v==='all')
+ if(!v){get('query').value='';get('back').disabled=!backStack.length;filter='';return}
+ const kw=norm(get('query').value)
+ const set=v==='star'?all.filter(x=>pins.has(x.id)):all
+ const found=set.filter(x=>(!filter||groupName(x)===filter)&&x.words.includes(kw))
+ const rank=x=>(kw&&norm(x.title).includes(kw)?-4:0)+({'p':0,'d':1,'a':2,'c':3,'s':4,'l':5}[x.id[0]]??6)
+ found.sort((a,b)=>rank(a)-rank(b))
+ const opts=['',...new Set(all.map(groupName))]
+ const list=get('list')
+ list.innerHTML='<div class="line"><span>'+(v==='star'?'收藏':'目录')+' · '+found.length+' 条</span><select id="kind" aria-label="内容分类">'+opts.map(t=>'<option value="'+escn(t)+'" '+(t===filter?'selected':'')+'>'+escn(t||'全部分类')+'</option>').join('')+'</select>'+button('exit','返回正文','收起','chip')+'</div>'+
+ (found.length?found.map(x=>'<button data-id="'+x.id+'" class="result '+(x.id===active?'active':'')+'">'+escn(x.title)+'<span>'+escn(x.category)+'</span></button>').join(''):'<p>'+(v==='star'&&!pins.size?'点文章标题旁的星标即可收藏。':'没有找到匹配内容，试试缩短关键词或切换分类。')+'</p>')
+ if(!keep)list.scrollTop=0
+ get('back').disabled=false
+}
+function follow(){listRecords('');showRecord(now(),false,true)}
+function refresh(){
+ const id=now()
+ if(!active||(!locked&&id!==active))showRecord(id)
+ if(latest!==id){latest=id;if(locked&&get('live')){showLive();if(get('jump'))get('jump').hidden=active===id}}
+ if(!shut&&!mode)showLive()
+}
+root.addEventListener('click',ev=>{
+ ev.stopPropagation()
+ const el=ev.target.closest('button')
+ if(!el)return
+ const key=el.id
+ if(el.dataset.id){listRecords('');showRecord(el.dataset.id,true,true);return}
+ switch(key){
+ case 'bar':case 'shrink':toggle();break
+ case 'toc':case 'favs':{const cat=key==='toc'?'all':'star';get('query').value='';filter='';listRecords(mode===cat?'':cat);break}
+ case 'exit':listRecords('');get('back').disabled=!backStack.length;break
+ case 'follow':follow();break
+ case 'pin':if(locked)follow();else{locked=true;pinned();get('peek').textContent='已固定 · '+catalog.get(active).title;listRecords('')}break
+ case 'size':prefs.big=!prefs.big;save();sizeText();break
+ case 'star':if(pins.has(active))pins.delete(active);else pins.add(active);save();press('star',pins.has(active));el.title=pins.has(active)?'取消收藏':'收藏本文';break
+ case 'up':get(mode?'list':'pages').scrollTop=0;break
+ case 'back':if(mode){listRecords('');get('back').disabled=!backStack.length;break}if(backStack.length){const [k,y]=backStack.pop();showRecord(k,true);get('pages').scrollTop=y}break
+ case 'jump':catalog.get(active).go();showRecord(active,true);get('jump')?.setAttribute('hidden','');break
+ }
+})
+root.addEventListener('input',ev=>{ev.stopPropagation();if(ev.target.id==='query'){filter='';listRecords('all')}else if(ev.target.type==='range')adjustRC()})
+root.addEventListener('change',ev=>{ev.stopPropagation();if(ev.target.id==='kind'){filter=ev.target.value;listRecords(mode)}})
+root.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Escape'){ev.preventDefault();if(mode)listRecords('');else if(!shut)toggle()}if(ev.key==='Enter'&&ev.target.id==='query')get('list').querySelector('[data-id]')?.click()})
+root.addEventListener('pointerdown',ev=>ev.stopPropagation())
+refresh()
+setInterval(refresh,220)
+})()
 
 
 </script></body></html>

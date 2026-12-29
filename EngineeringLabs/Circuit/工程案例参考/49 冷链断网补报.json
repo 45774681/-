@@ -1,0 +1,101 @@
+{
+ "course": 3,
+ "idx": 10,
+ "name": "冷链断网补报",
+ "b": {
+  "c": [
+   {
+    "t": "ESP",
+    "x": 396,
+    "y": 296,
+    "p": [
+     -60,
+     1
+    ],
+    "id": "MCU1",
+    "rot": 0,
+    "code": "void setup() {\n  netBegin(WIFI);\n  pinMode(IO5, OUTPUT);\n  int peak = -99;\n  int pending = 0;\n  delay(2);\n}\n\nvoid loop() {\n  int raw = analogRead(IO1);\n  int mv = (raw * 3300 + 2047) / 4095;\n  int temp = (mv - 500) / 10;\n  digitalWrite(IO5, temp >= 8);\n  if (netReady()) {\n    if (pending) {\n      publish(2, peak);\n      pending = 0;\n    }\n    publish(1, temp);\n  } else {\n    if (!pending || temp > peak) { peak = temp; }\n    pending = 1;\n  }\n  delay(20);\n}"
+   },
+   {
+    "t": "R",
+    "x": 633,
+    "y": 206,
+    "p": [
+     330
+    ],
+    "id": "R1",
+    "rot": 0
+   },
+   {
+    "t": "LED",
+    "x": 643,
+    "y": 315,
+    "p": [
+     1
+    ],
+    "id": "LED1",
+    "rot": 0
+   },
+   {
+    "t": "G",
+    "x": 730,
+    "y": 480,
+    "p": [],
+    "id": "G1",
+    "rot": 0
+   },
+   {
+    "t": "TEMP",
+    "x": 126,
+    "y": 206,
+    "p": [
+     26
+    ],
+    "id": "X1",
+    "rot": 0
+   },
+   {
+    "t": "G",
+    "x": 126,
+    "y": 433,
+    "p": [],
+    "id": "G2",
+    "rot": 0
+   }
+  ],
+  "w": [
+   {
+    "a": "MCU1.4",
+    "b": "R1.0"
+   },
+   {
+    "a": "R1.1",
+    "b": "LED1.0",
+    "via": "y270"
+   },
+   {
+    "a": "LED1.1",
+    "b": "G1.0",
+    "via": "hv"
+   },
+   {
+    "a": "MCU1.8",
+    "b": "X1.0",
+    "via": "y68"
+   },
+   {
+    "a": "X1.1",
+    "b": "G2.0"
+   },
+   {
+    "a": "X1.2",
+    "b": "MCU1.0"
+   }
+  ],
+  "probe": [
+   "V",
+   "MCU1.0"
+  ]
+ },
+ "format": 1
+}

@@ -108,8 +108,48 @@ pre{padding:15px;line-height:1.7;white-space:pre-wrap;background:#0d1723;border-
 @media(max-width:410px){.headTools button[data-a=book] svg,.headTools #score svg,.reg small{display:none}.logo strong{font-size:15px}.card{padding:12px}.flow{margin-inline:-12px}.grid4{gap:5px}.cell{font-size:11px}.metricTitle{font-size:11px}.metric b{font-size:13px}}
 
 @media(max-width:770px){#buttons{flex-wrap:wrap;overflow:visible}#buttons select{width:65px}#buttons button{flex:1}#buttons button:empty{flex:0}}
+
+.headTools .studyEntry{color:var(--mint);background:#183735;border:1px solid #235349;padding-inline:13px}
+.headTools .studyEntry:hover{background:#1a4840;color:#adffe4}
+.studyBanner,.studyRow,.studyBadge,.studyTheory h3{display:flex;align-items:center;gap:8px}
+.studyBanner,.studyRow{justify-content:space-between}
+.studyBanner{border-radius:13px;border:1px solid #2c574e;padding:17px 18px;background:radial-gradient(circle at 93% 60%,#1f514f,transparent 24%),linear-gradient(105deg,#193a38,#132c32 75%);margin-bottom:16px}
+.studyBanner strong{font:600 26px var(--mono);color:var(--mint);white-space:nowrap}.studyBanner strong small{font-size:14px;color:#b9dbd2}.studyBanner p{color:#aecfc7;margin:2px 0 0}
+.studyTabs button{padding:5px 11px;min-height:32px;font-size:13px}
+.studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.studyCard{font-weight:400;white-space:normal;display:block;text-align:left;padding:14px 16px;background:#192638;border:1px solid #2f3f54;transition:background .16s,border-color .16s}
+.studyCard:hover{border-color:#509f8e;background:#1a333a}
+.studyCard b{display:block;font-size:16px;color:#eef5ff;line-height:1.5;margin:10px 0 5px}
+.studyCard small{display:block;line-height:1.7;color:#a7b9d0}
+.studyCard .studyRow{color:#8799b1;height:20px}
+.studyBadge{color:var(--mint);font-size:12px;font-weight:570;letter-spacing:.03em}
+.modalBody .studyFoot{margin-top:15px;color:var(--soft);font-size:12px}
+.studyQuestion{margin-top:9px;background:#172e34;border-radius:11px;padding:12px 16px;border:1px solid #284746}
+.studyQuestion p{color:#e1f5ee;font-size:15px;margin:0}.studyQuestion .actions{margin-top:11px}
+.studySteps{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.demoRow{padding:13px 15px;background:#101a28;border-radius:10px;border:1px solid #2d3a4d}
+.demoRow p{font-size:13px;line-height:1.8;color:#d1dced}
+.observe{padding:9px 12px;color:#c5e7ee;border-radius:7px;background:#1b3244;font-size:13px;line-height:1.8}
+.observe span{display:inline-block;color:var(--sky);font-weight:620;letter-spacing:.04em;margin-right:8px}
+.studyTheory{padding:3px 0 5px}.studyTheory h3{color:var(--mint)}
+.studyWrong{padding:11px 14px;background:#3c3127;border-radius:8px;margin-top:7px}
+.studyWrong b{color:var(--gold)}.studyWrong p{color:#ead8bc;margin-bottom:0}
+.studyTask .studyRow button{padding-inline:0;color:#c7e8e2}
+.demoTabs{display:grid;gap:4px;grid-template-columns:repeat(4,1fr);margin:10px 0 13px}
+.demoTabs button{background:#10292a;border-color:#305049;color:#a8c7c7;padding:3px 5px;min-height:27px;border-radius:6px;font-size:12px}
+.demoTabs button:hover{border-color:var(--mint)}.demoTabs .on{background:#286257;color:var(--mint);border-color:#359781}
+.studyTask h3{margin-bottom:5px}.studyTask .observe{margin-top:10px;color:#b7d7e5;font-size:12px;padding:9px 11px}
+#observation{font-size:12px;color:#d0eaef;background:#0e2329;border-radius:7px;padding:8px 10px;line-height:1.7;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:770px){
+ .studyGrid{grid-template-columns:1fr}.headTools .studyEntry{padding:5px 8px}.studyBanner{padding:13px}.studyBanner h2{font-size:15px}.studyBanner p{font-size:12px}.studyBanner strong{font-size:21px}.modalBody .actions button{font-size:12px;white-space:normal;padding-inline:9px}.studyTabs button{font-size:12px;min-height:30px;padding:4px 8px}.studyCard{padding:12px}.studyCard b{font-size:15px}
+ #scene{white-space:normal;text-align:left;line-height:1.45;font-size:16px}#scene .num{white-space:nowrap}.demoRow{padding:11px}.modalHead h2{font-size:16px}.studyRow>.studyBadge{font-size:11px}
+}
+@media(max-width:540px){.headTools .studyEntry svg,.headTools #score svg,.headTools button[data-a=book] svg{display:none}.headTools button{padding:5px}.headTools #score{padding:4px 6px}.headTools .studyEntry{padding:5px 6px}}
+@media(max-width:388px){.headTools button[data-a=help]{display:none}.logo{gap:4px}.logo svg{width:27px;height:27px}.headTools button{font-size:11px}}
+@media(max-width:336px){.logo svg{display:none}.stage b{font-size:9px}.stage>div{font-size:10px}.headTools .studyEntry{padding:4px}}
+
 </style></head><body>
-<header><div class="logo"><i data-i="Cpu"></i><strong>组原工坊</strong><span>计算机组成原理</span></div><div class="headTools"><button data-a="book"><i data-i="BookOpen"></i>图书馆</button><button data-a="path" id="score"></button><button data-a="files" title="实验存档" aria-label="实验存档"><i data-i="FolderOpen"></i></button><button data-a="help" title="帮助" aria-label="帮助"><i data-i="CircleHelp"></i></button></div></header>
+<header><div class="logo"><i data-i="Cpu"></i><strong>组原工坊</strong><span>计算机组成原理</span></div><div class="headTools"><button class="studyEntry" data-a="cases"><i data-i="Blocks"></i>经典案例</button><button data-a="book"><i data-i="BookOpen"></i>图书馆</button><button data-a="path" id="score"></button><button data-a="files" title="实验存档" aria-label="实验存档"><i data-i="FolderOpen"></i></button><button data-a="help" title="帮助" aria-label="帮助"><i data-i="CircleHelp"></i></button></div></header>
 <div class="content">
 <nav id="nav" aria-label="实验模块"></nav>
 <section id="bar"><button id="scene" data-a="path"></button><div id="buttons"></div></section>
@@ -402,7 +442,7 @@ function path(a){
 }
 function tabs(a,t){return '<div class="tabs">'+sections.map((v,i)=>btn(t+':'+i,v,'',i===a?'on':'')).join('')+'</div>'}
 function library(a){
- dialog('组原图书馆 · 19 节','<p>先理解数据如何流动，再动手修改参数和程序。</p>'+tabs(a,'book')+'<div class="chapters">'+book[a].map((c,i)=>btn('article:'+a+':'+i,'<span>'+pad(i+1)+'</span>'+c[0],'BookOpen')).join('')+'</div><div class="actions">'+btn('isa','指令速查','Braces')+btn('path:'+a,'本章实验','ListChecks','primary')+'</div>')
+ dialog('组原图书馆 · 19 节','<p>先理解数据如何流动，再动手修改参数和程序。</p>'+tabs(a,'book')+'<div class="chapters">'+book[a].map((c,i)=>btn('article:'+a+':'+i,'<span>'+pad(i+1)+'</span>'+c[0],'BookOpen')).join('')+'</div><div class="actions">'+btn('cases:'+a,'本章案例','Blocks','softBtn')+btn('isa','指令速查','Braces')+btn('path:'+a,'本章实验','ListChecks','primary')+'</div>')
 }
 function article(a,b){
  let [title,p,example,tip,target]=book[a][b]
@@ -445,7 +485,7 @@ let g=2,j=0,s,m,error='',free=false,next=[0,0,0,0,0,0],speed=420,timer=null,temp
 const key=()=>g+'-'+j,last=()=>lessons[g][j],savedKey='architectureLab:v1'
 function read(){try{return JSON.parse(localStorage.getItem(savedKey))||{}}catch{return {}}}
 const won=new Set(read().won||[]),recipes=read().recipes||{}
-function persist(){try{localStorage.setItem(savedKey,JSON.stringify({won:[...won],recipes}));return true}catch{return false}}
+function persist(){try{localStorage.setItem(savedKey,JSON.stringify({won:[...won],recipes,practice:[...accomplished]}));return true}catch{return false}}
 function toast(t){$('toast').textContent=t;clearTimeout(toastFlag);toastFlag=setTimeout(()=>$('toast').textContent='',2500)}
 function dialog(title,html){
  pauseClock()
@@ -455,6 +495,7 @@ function dialog(title,html){
 }
 function closeModal(){$('modal').close()}
 function goals(){
+ if(demo){demoGoals();return}
  let l=last()
  $('task').className='card'+(free?' free':'')
  $('task').innerHTML=cardTop(free?'自由探索':'本关任务',free?'Sparkles':'Target','<small>'+(free?'不限条件':won.has(key())?'已通过':'奖励 +50 XP')+'</small>')+
@@ -467,12 +508,14 @@ function goals(){
 function head(){
  $('score').innerHTML=ic('Trophy')+won.size*50+' XP'
  $('nav').innerHTML=sections.map((n,i)=>btn('tab:'+i,n+'<small>'+lessons[i].filter((_,h)=>won.has(i+'-'+h)).length+'/'+lessons[i].length+'</small>',glyphs[i],i===g?'on':'')).join('')
- $('scene').innerHTML='<span class="num">'+(free?'自由模式':pad(j+1)+' / '+pad(lessons[g].length))+'</span>'+(free?sections[g]:last().title)+ic('ChevronDown')
+ $('scene').dataset.a=demo?'cases':'path'
+ $('scene').innerHTML=demo?'<span class="num">案例 '+pad(demo.id+1)+'</span>'+currentStory().title+ic('ChevronDown'):'<span class="num">'+(free?'自由模式':pad(j+1)+' / '+pad(lessons[g].length))+'</span>'+(free?sections[g]:last().title)+ic('ChevronDown')
  $('status').textContent=won.size+' / '+total+' 已通过'
  buttons()
 }
 function buttons(){
  let walk=[2,3,4].includes(g),ctrl=btn('reset','','RotateCcw','','恢复本关初始值')+btn('free',free?'挑战':'自由实验','SlidersHorizontal')
+ if(demo)ctrl=btn('demoReset','','RotateCcw','','重置本步骤')+btn('exitStory','退出案例','ArrowLeft')
  if(walk)ctrl+=btn('back','','Undo2','','退一步')+btn('step',g===3?'访问':'单步','StepForward')+btn('end','运行到底','Zap')+`<select id="pace" aria-label="演示速度">${[840,420,105].map((x,i)=>'<option value="'+x+'" '+(x===speed?'selected':'')+'>'+['0.5×','1×','4×'][i]+'</option>').join('')}</select>`+btn('run',timer?'暂停':'运行',timer?'Pause':'Play','primary')
  else ctrl+=btn('random','随机参数','RefreshCw','softBtn')
  $('buttons').innerHTML=ctrl
@@ -492,7 +535,7 @@ function form(){
  grid([f('lines','总行数',[4,8]),f('ways','每组路数',[1,2,4])])+f('block','块大小 / 字节',[1,2,4,8])+f('penalty','缺失额外开销 / 拍',[5,10,20,50,100])+'<p>组内采用 LRU 替换。改动后清空缓存。任务中请保留给定地址序列。</p>'
  if(g===5)html[g]=f('mode','传输方式',[0,1,2],modes)+grid([f('rate','输入 kB/s',[10,50,100,200,500]),f('mhz','主频 MHz',[1,4,8,16,32])])+f('buffer','接收缓冲容量 / B',[16,32,64,128,256])+f('poll','轮询周期 / ms',[.1,.25,.5,1,2,5])+f('chunk','中断与 DMA 批量 / B',[4,8,16,32,64,128,256])
  $('controls').innerHTML=card(['输入字节','设置操作数','汇编编辑器','缓存配置','指令编辑器','外设配置'][g],g===2||g===4?'Braces':'Settings',html[g],g===2?'<small class="mono">EDU-8</small>':'')+
-  card('实验笔记','BookOpen','<p>'+book[g][0][1]+'</p><hr>'+btn('book','阅读本章原理','BookOpen','softBtn full'))
+  (demo?card('为什么','Lightbulb','<p>'+currentStory().reason+'</p><hr>'+btn('story:'+demo.id,'手算与常见误解','BookOpen','softBtn full')+btn('lesson:'+g+':'+j,'进入关联关卡','Target','plain full')):card('实验笔记','BookOpen','<p>'+book[g][0][1]+'</p><hr>'+btn('book','阅读本章原理','BookOpen','softBtn full')+btn('cases:'+g,'本章经典案例','Blocks','plain full')))
  if($('code'))$('code').onscroll=gutter
 }
 function gutter(){
@@ -506,6 +549,7 @@ function update(){
  try{m=models[g](s)}catch(e){error=e.message}
  if($('errors'))$('errors').textContent=error||m?.err||''
  gutter()
+ liveObservation()
  if(!m){
   $('bench').innerHTML=card('等待输入','PencilLine','<p>'+esc(error)+'</p>');$('monitor').innerHTML='';return
  }
@@ -515,6 +559,7 @@ function update(){
  if(g===4&&$('stages')){let el=$('stages');el.scrollLeft=Math.max(0,m.cycles*39+150-el.clientWidth)}
 }
 function load(a,b,reset=false,external){
+ if(demo)exitStory(false)
  pauseClock();closeModal()
  if(s&&!free&&!reset)temp[key()]=clean(s)
  g=a;j=b;next[g]=j;free=false;hint=false;verdict=null
@@ -622,6 +667,194 @@ function ioView(){
 }
 
 
+// Reproducible case studies. A checkpoint is a fresh simulator state, never a screenshot.
+const stories=[]
+function story(g,j,title,question,setup,steps,calculation,reason,pitfall,practice,tip,seed,judge,solution){
+ stories.push({g,j,title,question,setup,steps,calculation,reason,pitfall,practice,tip,seed,judge,solution})
+}
+const point=(name,op,note,params,expect)=>({name,op,note,params,expect})
+const ram=(...nums)=>nums.concat(Array(16-nums.length).fill(0))
+const addr=(m)=>[m.t,m.be]
+const flag=(m)=>[m.y,m.C,m.V,m.N,m.Z]
+const fp=(m)=>[m.float,m.exp,m.frac]
+const cacheMark=(m)=>[m.hit,m.miss,m.last?.evict??null]
+const pipeMark=(m)=>[m.total,m.stalls,m.bubbles-m.stalls]
+const service=(m)=>[m.need,+num(m.busy*100),+num(m.delay),m.usable]
+const stringEq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+const equalCode=(m,lines)=>stringEq(m.rows.map(x=>x.txt.replace(/[\s,]/g,'')),lines.split('\n').map(x=>x.toUpperCase().replace(/[\s,]/g,'')))
+
+story(0,3,'温度帧的高低字节','传感器报告 4660，为什么换一台主机却读成 13330？本实验只讨论两个连续字节如何拼接。',{a:52,b:18},[
+ point('定位低地址','把低地址 A 设为 52（0x34），高地址 B 设为 18（0x12）。','观察字节序面板。同一组字节按小端组合为 4660，按大端组合为 13330。',{},m=>stringEq(addr(m),[4660,13330])),
+ point('交换存储位置','把 A 改为 18、B 改为 52。没有反转字节内的位。','两种结果互换。比较上一步，变化的是每个字节乘以的权重。',{a:18,b:52},m=>stringEq(addr(m),[13330,4660])),
+ point('用边界值定位错误','把 A 设为 0、B 设为 1。猜测哪个数会被放大 256 倍。','小端为 256，大端为 1。这组不对称测试数据容易暴露端序错误。',{a:0,b:1},m=>stringEq(addr(m),[256,1]))
+],'0x1234 = 18 × 256 + 52 = 4660。若用错端序，就会把 52 乘以 256，再加 18，得到 13330。','一字节有 8 位。左移一个字节等价于乘 2⁸。先查协议规定哪一字节在前，再按权值还原，不能只看主机的默认端序。','0xAAAA 的两个字节相同，调换后看不出错误。还要区分原始码和物理量，本题没有温度比例换算。','在 A、B 中按小端写入十进制 1000。观察大端读回值是否相同。','1000 ÷ 256 得商 3、余 232。把余数放在低地址。',{a:3,b:232},(v,t)=>t.t===1000,{a:232,b:3})
+story(0,5,'浮点数为什么会跳格','用只有三位尾数的迷你浮点数测量距离。数值翻倍后，仪器还能分辨同样小的变化吗？',{b:0},[
+ point('读出 0.75','把 A 设为 52，查看浮点卡片的 0｜0110｜100。','阶码 6 对应指数 −1。有效数 1.5，乘 1/2 后得到 0.75。',{a:52},m=>stringEq(fp(m),[.75,6,4])),
+ point('只提高指数','将 A 改为 60，把阶码加 1，保留尾数。','相同有效数变为 1.5。最末尾一位现在代表 0.125。',{a:60},m=>stringEq(fp(m),[1.5,7,4])),
+ point('试最小增量','把 A 由 60 改为 61，或只点最右一位。','输出 1.625。因此 1.6 落在 1.5 和 1.625 之间。按最近值保存会选 1.625。',{a:61},m=>stringEq(fp(m),[1.625,7,5]))
+],'规格化正数为 (1 + F/8) × 2^(E−7)。相邻尾数差 1，所以相邻值相差 2^(E−7)/8。E 由 6 增到 7，间隔由 0.0625 变为 0.125。','尾数位数固定，指数决定整段数值的尺度。靠近大数时，最后一位的绝对权值也会变大。','教学格式采用 1 个符号位、4 个阶码位和 3 个尾数位。阶码 0 与 15 作特殊用途，不能照搬规格化公式。','只改 A，用这套浮点格式精确表示 1.75。','指数仍为 0，阶码保持 7。0.75 × 8 给出尾数整数。',{a:60},(v,t)=>t.float===1.75,{a:62})
+story(1,1,'进位和溢出各管什么','同一个加法器如何同时处理温度偏差和无符号计数？逐次比较 C、V、N、Z。',{op:'ADD'},[
+ point('只有符号溢出','选 ADD，A = 127，B = 1。先猜结果的最高位。','输出 0x80。无符号值 128 合法，补码解释为 −128。C = 0，V = 1。',{a:127,b:1},m=>stringEq(flag(m),[128,0,1,1,0])),
+ point('只有无符号进位','将 A 改成 255，保留 B = 1。','输出 0x00，C = 1，V = 0，Z = 1。补码的 −1 加 1 正好为零。',{a:255,b:1},m=>stringEq(flag(m),[0,1,0,0,1])),
+ point('两个标志都为 1','把两个输入都设为 128。','无符号和是 256，补码数学和是 −256。低 8 位为 0，C 和 V 同时置位。',{a:128,b:128},m=>stringEq(flag(m),[0,1,1,0,1]))
+],'127 + 1 = 0b10000000，装得下 8 位无符号数，但超过补码上限 127。255 + 1 = 0b1_00000000，多出的第 9 位进入 C。','加法器只生成同一串位。C 检查无符号加法的最高位进位。V 在同号输入相加却产生异号结果时置位。选择哪个标志取决于数据类型。','N 只记录结果最高位。若 V = 1，不能用 N 直接判断原始数学和的正负。Z 表示截短后为零。','保持 ADD 和 A = 200，调 B 让 Z、C 同时为 1，V 为 0。','无符号和需要刚好等于 256。把 A 当补码看，它表示 −56。',{a:200,b:1},(v,t)=>v.op==='ADD'&&v.a===200&&t.Z&&t.C&&!t.V,{b:56})
+story(1,6,'负数右移与除二','传感器读数为 −7，固件把除以 2 改成右移一位，为什么输出可能变成 124 或 −4？',{a:249,b:0},[
+ point('逻辑右移','将 A 设为 249（−7 的 8 位补码），选择 SHR。','11111001 → 01111100，得到 +124。右端移出的 1 记入 C。',{op:'SHR'},m=>m.y===124&&m.C),
+ point('算术右移','保持同一输入，改用 SAR。','左侧补符号位，结果为 11111100，即 −4。丢掉二分之一时向负无穷方向取整。',{op:'SAR'},m=>m.y===252&&m.C),
+ point('向零截断','对负奇数先加 1。将 A 改为 250（−6），再用 SAR。','输出 253，即 −3，C = 0。与 −7 ÷ 2 按向零截断相同。',{a:250,op:'SAR'},m=>m.y===253&&!m.C)
+],'249 = 256 − 7。逻辑右移为 ⌊249/2⌋ = 124。算术右移为 ⌊−7/2⌋ = −4。对负奇数先加 1，可补偿向下取整和向零截断的差。','移位时左侧空出的位决定符号能否保留。对负奇数，数学商位于相邻两个整数之间，必须约定取整方向。','正数不应该套用负奇数的补偿。实际编译器生成什么指令还要结合目标架构、语言与优化选项判断。','输入 −9 的 8 位补码，直接用一次移位得到 −5，并让 C = 1。','A 填 256 − 9。用会扩展符号位的操作。',{a:9,op:'SHR'},(v,t)=>v.a===247&&v.op==='SAR'&&sign(t.y)===-5&&t.C,{a:247,op:'SAR'})
+const ledCode=p0.replace('[2]','[15]')
+story(2,0,'7 + 5 何时真正写进内存','ALU 已经出现 12，为什么寄存器还是 7？逐拍观察数据在寄存器、运算器和 RAM 之间传送。',{code:p0,mem:ram(7,5)},[
+ point('ALU 得到结果','从 M[0] = 7、M[1] = 5 开始。定位第 13 拍的 ADD 执行阶段，查看 ALU。','ALU 显示 0x0C。此时 R0 仍是 7，R1 为 5，地址 2 还是 0。',{step:13},t=>t.value===12&&t.r[0]===7&&!t.m[2]),
+ point('检查写回','从上一步按两次单步，或直接定位第 15 拍。','ADD 在 WB 写回 R0 = 12。M[2] 仍未改变，说明写寄存器与写 RAM 的时机不同。',{step:15},t=>t.r[0]===12&&!t.m[2]),
+ point('检查存储','到第 19 拍，查看 ST 的访存阶段。再按「运行到底」。','第 19 拍 M[2] 变成 12。第 25 拍 HALT 提交，整段程序共执行 5 条指令。',{step:19},t=>t.m[2]===12&&t.stage===3)
+],'两次 LD 共 10 拍。第 3 条 ADD 的 EX 在 10 + 3 = 13 拍，WB 在第 15 拍。第 4 条 ST 的 MEM 在 15 + 4 = 19 拍。','ALU 先产生计算结果，控制器随后发出写使能。只有 ST 才把寄存器值交给由地址选中的存储单元。','PC 在取指后就递增，单步观察时请以 IR 确认当前指令。这里是固定五拍的教学执行器，与流水线模块的并行计时不同。','保持输入 250 和 12。改写 ST 的目的地址，让灯阵显示相加的低 8 位。运行到停机。','灯阵映射到地址 15。250 + 12 − 256 = 6，即 00000110。',{mem:ram(250,12),step:0},(v,t)=>v.mem[0]===250&&v.mem[1]===12&&t.m[15]===6&&achieves(v,(u,a,b)=>has(u,'ADD')&&u.writes.includes(15)&&u.m[15]===mask(a+b)),{code:ledCode})
+story(2,7,'高斯求和的循环不变量','不用乘法，把 M[0] 中的 N 累加到 1。用断点追踪每轮计数，找出漏加与多加一次的原因。',{code:loop,mem:ram(5)},[
+ point('第一轮累加','装入 N = 5，定位第 20 拍的 ADD 写回。R0 保存剩余计数，R1 恒为 1，R2 保存累加和。','R2 已变为 5，R0 仍是 5。接下来执行 SUB，计数才减到 4。',{step:20},t=>t.r[0]===5&&t.r[2]===5),
+ point('第二轮跳转','定位第 45 拍。检查刚结束的 JNZ 和 PC，再单步取出下一条指令。','R2 = 5 + 4 = 9，R0 = 3。因为计数非零，PC 回到标签 loop 的地址 3。',{step:45},t=>t.pc===3&&t.r[2]===9&&t.r[0]===3),
+ point('写结果并停机','运行至第 100 拍。检查地址 2 和已提交指令数。','R0 = 0，R2 = M[2] = 15。共提交 20 条指令，最后一次 JNZ 顺序执行到 ST。',{step:100},t=>t.done&&t.m[2]===15&&t.ops===20)
+],'每轮结束，R2 + R0 × (R0 + 1)/2 始终等于 15。第二轮后 9 + 3 × 4/2 = 15。指令数为初始化 3 条 + 每轮 3 条 × 5 + 收尾 2 条。','循环不变量把当前已求的部分和剩余部分联系起来。若把 SUB 放在 ADD 前面，就会漏掉 N。若跳错标签，累加器还可能被反复清零。','本程序要求 N ≥ 1。若直接输入 0，第一次减一会回绕到 255。支持空输入时应在进入循环前先检查零。','已把 N 改为 8，并故意把累加操作数改错。修复一行，使 M[2] = 36，再运行到底。系统会另测 N = 1、5、15。','每轮应加上当前计数 R0。把 ADD R2,R1 改为 ADD R2,R0。',{mem:ram(8),code:loop.replace('ADD R2,R0','ADD R2,R1'),step:0},(v,t)=>v.mem[0]===8&&t.m[2]===36&&achieves(v,(u,a)=>has(u,'JNZ')&&u.m[2]===a*(a+1)/2,[[1,0],[5,0],[15,0]]),{code:loop})
+
+const alternate='0 4 0 4 0 4 0 4',clash='1 9 1 9 1 9 1 9',victims='0 4 0 8 4 0',lruTask='2 6 2 10 2 6'
+const normalTrace=v=>v.trace.trim().split(/[\s,]+/).map(Number).join(' ')
+story(3,2,'明明有空位，为何一直缺失','两个计数器相隔 4 字节，共访问 8 次。Cache 有 4 行，数据总共才 2 字节。检查总容量够用却反复缺失的原因。',{lines:4,ways:1,block:1,penalty:20,trace:alternate},[
+ point('定位冲突','直接映射，4 行，每块 1 B。交替读 0、4，点第二项。','0 和 4 都落在第 0 组，标记分别为 0 和 1。第二次装填把块 0 逐出。',{step:2},t=>stringEq(cacheMark(t),[0,2,0])),
+ point('看完整访问序列','保持直接映射。运行到底，查看每一步是否命中。','命中 0 次，缺失 8 次。第 1、2 次是首次访问，此后 6 次为冲突缺失。平均耗时 21 拍。',{step:8},t=>t.miss===8&&t.amat===21),
+ point('改变映射方式','将每组路数改成 2，保持总行数 4、块大小 1 B。重新运行到底。','两块仍同组，却可分居两路。只有头两次缺失，命中率 75%，平均耗时 6 拍。',{ways:2,step:8},t=>t.hit===6&&t.miss===2&&t.amat===6)
+],'直接映射时，组号 = 块号 mod 4。0 和 4 余数都是 0。改为 2 路后组数降到 2，组内有两个位置。AMAT = 1 + (2/8) × 20 = 6 拍。','容量只说明最多能容纳多少块。组号限制一块数据可以放在哪里，关联度决定同一组能同时存放多少块。','增大块大小也会改变组映射和总容量。为隔离关联度的作用，本实验固定 4 行和 1 B 块。','将地址改成 1、9 交替。固定 8 行、1 B 块、额外开销 20 拍。用最少的路数达到 6 次命中。','地址差为 8，直接映射的组号仍相同。让同一组能放两个块。',{trace:clash,lines:8,ways:1,step:0},(v,t)=>normalTrace(v)===clash&&v.lines===8&&v.block===1&&v.penalty===20&&v.ways===2&&t.hit===6,{ways:2})
+story(3,5,'LRU 会牺牲哪一块','在 4 行、2 路、1 B 块的缓存中，访问 0、4、0、8、4、0。命中一次也会改变下一次逐出的对象吗？',{lines:4,ways:2,block:1,trace:victims},[
+ point('重新使用旧块','回放到第 3 次访问。0、4 已经装入，第三次读 0 命中。','块 0 比块 4 更早装入，但刚刚被重用。当前最久未用的是块 4。',{step:3},t=>stringEq(cacheMark(t),[1,2,null])),
+ point('第三块到达','再访问一次，查看地址 8 的替换信息。','8 映射到组 0，逐出块 4，保留块 0。若用先进先出，此时才会逐出最早装入的块 0。',{step:4},t=>stringEq(cacheMark(t),[1,3,4])),
+ point('检查连锁替换','运行最后两次访问 4 和 0。检查第 0 组最终的两块。','4 重新装入并逐出 0，紧接着 0 又逐出 8。整个序列仅第 3 次命中。',{step:6},t=>stringEq(cacheMark(t),[1,5,8]))
+],'共 4/2 = 2 组，组号取块号最低 1 位。三个偶数块都去组 0。按从旧到新列出该组内容，前三次依次是 [0]、[0,4]、[4,0]，再变为 [0,8]、[8,4]、[4,0]。','LRU 使用上次访问时间，命中会刷新时间戳。这个原则使刚被重用的块更可能保留，但不能保证以后一定会访问它。','图中路号是存放位置，左右顺序不会按新旧自动调换。判断替换对象时看访问次序。','保留 4 行、2 路、1 B 块。地址 2、6、2、10 后请补上 2 和 6 各一次，调整顺序，使第 5 次命中、第 6 次逐出 10。','第 4 次后组内为 2、10。此时先重用 2，再读取 6。',{trace:'2 6 2 10 6 2',step:0},(v,t)=>normalTrace(v)===lruTask&&v.lines===4&&v.ways===2&&v.block===1&&t.hist[4].yes&&t.hist[5].evict===10,{trace:lruTask})
+const ldPair='LD R1, [0]\nADD R2, R1\nMOV R3, 2',ldScheduled='LD R1, [0]\nMOV R3, 2\nADD R2, R1'
+const ldTask='LD R0, [3]\nXOR R2, R0\nMOV R1, 7',ldFixed='LD R0, [3]\nMOV R1, 7\nXOR R2, R0'
+story(4,3,'转发也躲不过 load-use','加载指令后立刻用结果相加。比较关闭转发、打开转发、再挪动独立指令三个方案。',{code:ldPair,shared:0},[
+ point('等待寄存器写回','分离端口，关闭数据转发。LD、ADD、MOV 顺序运行到底。','LD 在第 5 拍写回，ADD 同拍可以读寄存器，第 6 拍才执行。RAW 等待两拍，总计 9 拍。',{forward:0,step:9},t=>stringEq(pipeMark(t),[9,2,0])),
+ point('打开转发','改变转发开关，保持指令原顺序，再运行一次。看第 4 拍。','LD 的数据在第 4 拍末尾才出现，赶不上第 4 拍开头。ADD 的 EX 到第 5 拍才开始，仍需等一拍，共 8 拍。',{forward:1,step:8},t=>stringEq(pipeMark(t),[8,1,0])),
+ point('安排独立工作','把 MOV R3, 2 移到 LD 和 ADD 之间。开启转发并重新运行。','空出来的执行位置交给 MOV。ADD 仍在第 5 拍执行，但三条指令已无停顿，共 7 拍。',{forward:1,code:ldScheduled,step:7},t=>stringEq(pipeMark(t),[7,0,0]))
+],'顺序五级流水线中，3 条指令理想用时为 3 + 4 = 7 拍。按 2、1、0 拍等待分别得到 9、8、7 拍。若时钟周期相同，从第一方案到第三方案加速比为 9/7 ≈ 1.29。','转发缩短了运算结果到使用者的路径，无法让尚未返回的内存数据提前出现。调度的作用是让无关工作占用等待时间。','重排需要保持依赖关系。若被挪动的指令也要读 R1，或会改写后续仍需使用的源寄存器，直接插入就可能改变结果。','保持转发与分离端口，重排 LD、XOR、MOV 三条指令。确保 XOR 仍使用刚装入的 R0，让总耗时为 7 拍。','MOV R1,7 与这次访存、异或均独立。把它挪到两者中间。',{forward:1,code:ldTask,step:0},(v,t)=>v.forward&&!v.shared&&t.total===7&&equalCode(t,ldFixed),{code:ldFixed})
+const reads='LD R0, [0]\nLD R1, [1]\nLD R2, [2]\nMOV R3, 7'
+const readsFast='MOV R3, 7\nLD R0, [0]\nLD R1, [1]\nLD R2, [2]'
+story(4,4,'取指与访存的端口冲突','连续三次读内存再装入一个常量。四条指令的数据都互不依赖，为什么取指仍可能被堵住？',{code:reads,forward:1,shared:1},[
+ point('定位第一处堵塞','共用一个存储端口，单步到第 4 拍。第一条 LD 进入 MEM。','第 4 条 MOV 的 IF 还未发生。此刻端口由数据读操作占用。浅色格是预测的后续阶段。',{step:4},t=>t.cycles===4&&t.rows[3]?.f===7),
+ point('数出空白列','保持共享端口，运行到底，查看前三条指令各自的 MEM。','第 4、5、6 拍都在读数据。第 4 条指令等到第 7 拍才能取指，最后写回在第 11 拍。',{step:11},t=>stringEq(pipeMark(t),[11,0,3])),
+ point('分开取指和数据','将端口改为分离，运行至结束。','第 4 拍同时发生第一条的 MEM 与第四条的 IF，耗时缩短到 8 拍。没有改变寄存器依赖。',{step:8,shared:0},t=>stringEq(pipeMark(t),[8,0,0]))
+],'4 条指令的理想总周期为 4 + 4 = 8。共享单端口方案额外等 3 拍，CPI 为 11/4 = 2.75。分离后为 8/4 = 2。','这是对同一个硬件资源的竞争。增加数据转发路径无法同时提供两个存储访问端口。模型采用数据访存优先。','分离端口只表达能同时读指令和数据的效果。实际处理器可以有独立的一级 I-Cache、D-Cache，并在更低层共享内存。','保持共享端口，将 MOV 移到最前面，保留三条 LD 的相对顺序，验证四条指令是否也能只用 8 拍。','若第一条指令不读写数据，第四条在第 4 拍就能取指。后续已无指令等待进入。',{step:0},(v,t)=>v.shared&&t.total===8&&equalCode(t,readsFast),{code:readsFast})
+story(5,0,'CPU 不忙，为何串口仍丢样','把已解帧的字节流送入 64 B 缓冲，假定持续到达速率为 100 kB/s。判断轮询频率、CPU 余量和缓冲容量的关系。',{rate:100,mhz:8,mode:0,buffer:64},[
+ point('复现溢出','选择 1 ms 轮询，观察处理器负载和缓冲需求两条刻度。','CPU 仅需 11%，每次轮询间却到达 100 B，超出 64 B 容量。',{poll:1},t=>stringEq(service(t),[100,11,1.02,false])),
+ point('缩短周期','保持数据速率和容量，将周期改为 0.5 ms。','每批最多约 50 B，CPU 需求升至 12%，估计响应为 0.52 ms，缓冲充足。',{poll:.5},t=>stringEq(service(t),[50,12,.52,true])),
+ point('比较过度轮询','进一步改为 0.1 ms。观察控制开销。','缓冲只需 10 B。每秒轮询 10000 次，CPU 需求升至 20%。',{poll:.1},t=>stringEq(service(t),[10,20,.12,true]))
+],'临界轮询周期约 64/100000 s = 0.64 ms。取 0.5 ms 时每秒检查 2000 次，CPU 需求 = (2000 × 80 + 100000 × 8) / 8000000 = 12%。','平均处理能力足够并不代表峰值积压受控。轮询间隔决定这段时间要暂存的字节数，间隔太长时 CPU 还没有开始搬运，早到的数据就可能丢失。','kB/s 按每秒 1000 字节计算，不能把串口波特率直接当成净字节率。此处使用固定速率和双缓冲估算，实物要给抖动留余量。','提高到 200 kB/s，保持轮询、8 MHz、64 B。选择缓冲不溢出且 CPU 需求不超过 25% 的周期。','必要条件为 周期 ≤ 64/200000 s。再比较 0.25 与 0.1 ms 的轮询开销。',{rate:200,poll:.5},(v,t)=>v.rate===200&&v.mode===0&&v.mhz===8&&v.buffer===64&&t.usable&&t.busy<=.25,{poll:.25})
+story(5,3,'中断还是 DMA','同样的 100 kB/s 数据流，究竟何时值得用 DMA？比较每批固定成本与每字节复制成本。',{rate:100,mhz:8,buffer:64},[
+ point('小包中断','8 MHz，64 B 缓冲，中断模式，批量 4 B。','每秒触发 25000 次。每批要 160 + 4 × 8 = 192 周期，CPU 占用 60%。',{mode:1,chunk:4},t=>stringEq(service(t),[4,60,.06,true])),
+ point('原样换 DMA','保持 4 B 批量，改为 DMA。','每批的配置与收尾要 480 周期，CPU 需求 150%，超过可用计算资源，系统判为过载。',{mode:2,chunk:4},t=>stringEq(service(t),[4,150,.1,false])),
+ point('合并为大批','将 DMA 批量提高到 64 B。对照服务次数与响应时间。','每秒约 1562.5 批，CPU 占用降至 9.375%，估计响应 0.70 ms。低占用以更长等待为代价。',{mode:2,chunk:64},t=>stringEq(service(t),[64,9.375,.7,true]))
+],'由 160 + 8B = 480 可得批量 B = 40 字节时两方案的 CPU 成本相同。大于 40 B 时，本模型中 DMA 的 CPU 用量更低。64 B 时 100000/64 × 480 ÷ 8000000 = 9.375%。','DMA 可以免去 CPU 的逐字节复制，但配置描述符、同步和完成处理仍要花费时间。选择批量时需要同时检查处理能力、缓冲和时延。','150% 表示所需周期超过预算。过载时显示的是理想服务时间，无法承诺真实响应。40 B 的交叉点只适用于这里设定的开销。','固定 100 kB/s、8 MHz、64 B 缓冲与 DMA。寻找同时满足 CPU 占用 ≤ 20%、响应 ≤ 0.4 ms 的批量。','64 B 会超时，16 B 太耗 CPU。比较两者中间的 32 B。',{mode:2,chunk:4},(v,t)=>v.mode===2&&v.rate===100&&v.mhz===8&&v.buffer===64&&t.usable&&t.busy<=.2&&t.delay<=.4,{chunk:32})
+
+
+const accomplished=new Set((read().practice||[]).filter(i=>Number.isInteger(i)&&stories[i]))
+let demo=null,returnState=null,caseWork={}
+const currentStory=()=>demo&&stories[demo.id]
+function storyShelf(filter=-1){
+ const group=filter<0?stories:stories.filter(x=>x.g===filter)
+ const tabs=btn('cases','全部','',filter<0?'on':'')+sections.map((v,i)=>btn('cases:'+i,v,'',filter===i?'on':'')).join('')
+ let cards=group.map(c=>{
+  let id=stories.indexOf(c)
+  return btn('story:'+id,`<span class="studyRow"><span class="studyBadge">${ic(glyphs[c.g])} ${pad(id+1)} · ${sections[c.g]}</span>${accomplished.has(id)?tag('已掌握'):ic('ChevronRight',16)}</span><b>${c.title}</b><small>${c.question}</small>`,'','studyCard')
+ }).join('')
+ dialog('经典案例',`<div class="studyBanner"><div><h2>从一个现象，追到原因</h2><p>12 个案例 · 36 个观察点 · 12 道迁移练习</p></div><strong>${accomplished.size}<small> / 12</small></strong></div>
+ <div class="tabs studyTabs">${tabs}</div><div class="studyGrid">${cards}</div><p class="small studyFoot">点击案例查看推导或载入可编辑演示。迁移练习独立记录，不计入 42 关的 XP。</p>`)
+}
+function storyDetail(id){
+ let c=stories[id],l=lessons[c.g][c.j]
+ let steps=c.steps.map((p,i)=>`<div class="demoRow"><div class="studyRow"><b><span class="mint">${pad(i+1)}　</span>${p.name}</b>${btn('demo:'+id+':'+i,'定位','StepForward','tiny softBtn')}</div><p>${p.op}</p><div class="observe"><span>观察</span>${p.note}</div></div>`).join('')
+ let direct=demo?.id===id?btn('close','继续操作','ArrowLeft','primary'):btn('demo:'+id+':0','开始演示','Play','primary')
+ dialog(c.title,`<div class="studyRow"><button class="plain" data-a="cases">${ic('ArrowLeft')} 全部案例</button><span class="studyBadge">${ic(glyphs[c.g])} ${sections[c.g]} · ${pad(id+1)} / 12</span></div>
+ <div class="studyQuestion"><p>${c.question}</p><div class="actions">${btn('demo:'+id+':3','迁移练习','PencilLine','softBtn')}${direct}</div></div>
+ <h3>三步复现</h3><small>定位会装入这一步的参数和程序，可继续编辑。退出案例时恢复之前的实验。</small><div class="studySteps">${steps}</div>
+ <div class="studyTheory"><h3>${ic('Calculator')} 手算核对</h3><p>${c.calculation}</p><h3>${ic('Lightbulb')} 为什么会这样</h3><p>${c.reason}</p></div>
+ <div class="studyWrong"><b>容易忽略的地方</b><p>${c.pitfall}</p></div>
+ <h3>迁移练习</h3><p>${c.practice}</p><div class="actions">${btn('lesson:'+c.g+':'+c.j,'原关卡 · '+l.title,'Target')+btn('demo:'+id+':3','动手验证','PencilLine','primary')}</div>`)
+}
+function savePractice(){
+ if(demo?.stage===3)caseWork[demo.id]=clean(s)
+}
+function beginStory(id,stage=0,reset=false){
+ let c=stories[id]
+ if(!c||stage<0||stage>3)return
+ pauseClock();closeModal()
+ if(!demo)returnState={g,j,s:clean(s),free,hint,verdict}
+ else savePractice()
+ demo={id,stage}
+ g=c.g;j=c.j;free=false;hint=false;verdict=null
+ if(stage===3&&reset)delete caseWork[id]
+ s=clean(stage===3&&caseWork[id]?caseWork[id]:{...defaults[g],...c.setup,...(stage===3?c.seed:c.steps[stage].params)})
+ head();form();goals();update();window.scrollTo(0,0)
+}
+function exitStory(paint=true){
+ if(!demo)return
+ pauseClock();closeModal();savePractice()
+ ;({g,j,s,free,hint,verdict}=returnState)
+ demo=null;returnState=null
+ if(paint){head();form();goals();update();window.scrollTo(0,0)}
+}
+function demoGoals(){
+ const {id,stage}=demo,c=currentStory(),p=c.steps[stage],practice=stage===3,done=verdict===true
+ const sub=practice?'迁移练习':p.name
+ const timeline=[...c.steps.map((p,i)=>'0'+(i+1)),'练习'].map((n,i)=>btn('demo:'+id+':'+i,n,'',stage===i?'on':'',c.steps[i]?.name||'迁移练习')).join('')
+ let content=practice?'<p>'+c.practice+'</p>':`<p>${p.op}</p><div class="observe"><span>观察</span>${p.note}</div>`
+ let options=practice?btn('hint',hint?'收起':'提示','Lightbulb','softBtn')+(done?btn('story:'+((id+1)%stories.length),id===stories.length-1?'回到开头':'下一案例','ArrowRight','primary grow'):btn('demoCheck','验证练习','CircleCheck','primary grow')):btn('demo:'+id+':'+(stage+1),stage===2?'动手练习':'下一步','ArrowRight','primary grow')
+ $('task').className='card studyTask'
+ $('task').innerHTML=`<div class="studyRow"><span class="studyBadge">案例 ${pad(id+1)} · ${accomplished.has(id)?'已掌握':'独立练习'}</span>${btn('story:'+id,'完整推导','BookOpen','tiny plain')}</div>
+ <div class="demoTabs">${timeline}</div><h3>${sub}</h3>${content}
+ <div id="observation"></div>${hint&&practice?'<div class="feedback">'+c.tip+'</div>':''}
+ ${verdict!==null?'<div class="feedback '+(done?'ok':'')+'">'+(done?'迁移验证通过！已记录在「经典案例」中。':esc(verdict))+'</div>':''}
+ <div class="row">${options}</div>`
+}
+function liveObservation(){
+ if(!demo||!$('observation'))return
+ let t=currentStory(),p=t.steps[demo.stage]
+ if(!m||m.err){$('observation').textContent=error||m?.err||'';return}
+ let value
+ switch(g){
+ case 0:value=demo.id===0?'小端 '+m.t+' · 大端 '+m.be:'E '+m.exp+' · F '+m.frac+' · 值 '+m.float;break
+ case 1:value='Y '+m.y+' · C '+m.C+' · V '+m.V+' · N '+m.N+' · Z '+m.Z;break
+ case 2:value='第 '+m.cycles+' 拍 · R0 '+m.r[0]+' · R2 '+m.r[2]+' · M['+(demo.id===4&&demo.stage===3?15:2)+'] '+m.m[demo.id===4&&demo.stage===3?15:2];break
+ case 3:value='命中 '+m.hit+' · 缺失 '+m.miss+' · AMAT '+(m.n?num(m.amat):'—');break
+ case 4:value='总计 '+m.total+' 拍 · RAW '+m.stalls+' · 取指冲突 '+(m.bubbles-m.stalls);break
+ case 5:value='CPU '+num(m.busy*100)+'% · '+num(m.delay)+' ms · '+m.need+' B';break
+ }
+ let matching=p&&p.expect(m)
+ $('observation').innerHTML='<span class="'+(matching?'mint':'muted')+'">'+(p?(matching?'✓ 观察值一致':'观察值有变化'):'当前读数')+'</span><br>'+esc(value)
+}
+function checkPractice(){
+ pauseClock()
+ const c=currentStory()
+ if(!m||m.err)verdict=error||m.err
+ else if('step'in s&&!m.done)verdict='请运行到底，再核对实验结果。'
+ else if(!c.judge(s,m)){
+  verdict=[
+   '检查 A、B 的先后顺序。小端读回值要等于 1000。',
+   '比较浮点卡片上的阶码和尾数，目标值是 1.75。',
+   '检查固定的 A、运算选择和 C、V、Z 三个标志。',
+   '请用 −9 的 8 位编码，并检查移入的符号位。',
+   '灯阵取自地址 15，检查输入、存储地址和多组输入下的加法。',
+   '请检查输入 N、循环计数与累加源寄存器，按 1、5、8、15 分别试算。',
+   '保持序列、容量与缺失代价，检查路数是否最少。',
+   '检查地址序列，尤其第 4 次后哪一块刚被逐出。',
+   '仅移动独立的 MOV，检查数据转发与分离端口。',
+   '保留共享端口和三条 LD 的相对顺序，重新安排 MOV。',
+   '检查容量、速率与负载。缓冲和 CPU 预算都要满足。',
+   '检查服务模式及固定参数，响应与 CPU 预算需要同时满足。'
+  ][demo.id]
+ }else{
+  verdict=true;accomplished.add(demo.id);persist()
+ }
+ goals();update()
+}
+
+
 function pauseClock(){if(timer){clearInterval(timer);timer=null;buttons()}}
 function touch(reset=true){pauseClock();if(reset&&'step'in s)s.step=0;verdict=null;goals();update()}
 function finished(){return !m||m.done||m.err}
@@ -639,6 +872,7 @@ function run(){
  timer=setInterval(()=>advance(),speed);buttons();advance()
 }
 function verify(){
+ if(demo){if(demo.stage===3)checkPractice();return}
  pauseClock()
  if(!m||m.err)verdict=error||m.err
  else if('step'in s&&!m.done)verdict='请先运行到底，再验证结果。'
@@ -651,7 +885,7 @@ function memory(i=0){
  $('mem'+i).select()
 }
 function files(){
- dialog('实验存档','<p>保存当前实验的代码、参数和步数。导出 JSON 可跨设备迁移，闯关进度按浏览器存储。</p><div class="actions">'+btn('save','保存到本机','Save','primary')+btn('export','导出 JSON','Download')+btn('import','导入','Upload')+'</div><hr><div class="pathList">'+Object.keys(recipes).map(k=>btn('restore:'+k,lessons[+k.split('-')[0]][+k.split('-')[1]].title,'FileText')).join('')+'</div>')
+ dialog('实验存档','<p>'+(demo?'保存的是当前参数与程序，按关联关卡重新载入。同关存档会被替换，建议先导出 JSON。':'保存当前实验的代码、参数和步数。导出 JSON 可跨设备迁移，闯关进度按浏览器存储。')+'</p><div class="actions">'+btn('save','保存到本机','Save','primary')+btn('export','导出 JSON','Download')+btn('import','导入','Upload')+'</div><hr><div class="pathList">'+Object.keys(recipes).map(k=>btn('restore:'+k,lessons[+k.split('-')[0]][+k.split('-')[1]].title,'FileText')).join('')+'</div>')
 }
 function restore(d){
  let {g:a,j:b,s:v}=d
@@ -674,6 +908,12 @@ document.addEventListener('click',e=>{
  let [cmd,p,q]=el.dataset.a.split(':'),a=p==null?g:+p,b=+q
  switch(cmd){
  case 'close':closeModal();break
+ case 'cases':storyShelf(p==null?-1:a);break
+ case 'story':storyDetail(a);break
+ case 'demo':beginStory(a,b);break
+ case 'demoReset':beginStory(demo.id,demo.stage,true);break
+ case 'demoCheck':checkPractice();break
+ case 'exitStory':exitStory();break
  case 'tab':load(a,next[a]);break
  case 'lesson':load(a,b);break
  case 'reset':load(g,j,true);break
@@ -699,7 +939,7 @@ document.addEventListener('click',e=>{
  s.mem=s.mem.map((x,i)=>+$('mem'+i).value);closeModal();touch();break
  case 'examples':dialog('载入样例','<p>载入时替换当前代码，保留数据初值。可先保存自编程序。</p><hr><div class="pathList">'+(g===2?examples.map((x,i)=>btn('example:'+i,x[0],'Braces')).join(''):['连续依赖','加载后使用'].map((v,i)=>btn('example:'+i,v,'Braces')).join(''))+'</div>');break
  case 'example':s.code=g===2?examples[a][1]:[chain,loadCode][a];closeModal();form();touch();break
- case 'help':dialog('开始实验','<h3>选择关卡</h3><p>点模块名称切换学科，点当前关卡标题或顶部 XP 查看 42 个实验。每关第一次通过获得 50 XP。自由实验可随意改动，退出后恢复原挑战。</p><h3>逐步追踪</h3><p>CPU 和流水线可编辑指令。单步前进一拍，后退按现有代码重放。运行到底可立即得到结果。缓存可点击地址回放。编辑代码或参数后重新开始。</p><h3>检查原理</h3><p>点 CPU 和 I/O 图中模块看用途。流水线图和数据通路用教学时序，图上流动光点只表示传送方向。请在正常浏览器中打开并用 JSON 备份个人程序。</p><div class="actions">'+btn('book','图书馆','BookOpen')+btn('path','选择关卡','ListChecks','primary')+'</div>');break
+ case 'help':dialog('开始实验','<h3>经典案例</h3><p>点顶部「经典案例」查看 12 组实验。每例含 3 个可直接定位的操作步骤和 1 道迁移练习。点击「完整推导」对照手算和误区。退出案例可恢复进入前的程序和数据。</p><h3>选择关卡</h3><p>点模块名称切换学科，点当前关卡标题或顶部 XP 查看 42 个实验。每关第一次通过获得 50 XP。自由实验可随意改动，退出后恢复原挑战。</p><h3>逐步追踪</h3><p>CPU 和流水线可编辑指令。单步前进一拍，后退按现有代码重放。运行到底可立即得到结果。缓存可点击地址回放。编辑代码或参数后重新开始。</p><h3>检查原理</h3><p>点 CPU 和 I/O 图中模块看用途。流水线图和数据通路用教学时序，图上流动光点只表示传送方向。请在正常浏览器中打开并用 JSON 备份个人程序。</p><div class="actions">'+btn('book','图书馆','BookOpen')+btn('path','选择关卡','ListChecks','primary')+'</div>');break
  case 'files':files();break
  case 'save':recipes[key()]=clean({g,j,s});closeModal();toast(persist()?'已按关卡保存':'浏览器限制存储，请导出 JSON');break
  case 'restore':restore(recipes[p]);break
@@ -718,9 +958,195 @@ document.addEventListener('change',e=>{
 })
 $('upload').onchange=async e=>{try{let file=e.target.files[0];if(!file||file.size>50000)throw Error();restore(JSON.parse(await file.text()))}catch{closeModal();toast('存档格式错误')}e.target.value=''}
 document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=ic(el.dataset.i))
-{
+function route(){
+ const trial=location.hash.match(/^#case-(\d+)(?:-(\d+))?$/)
+ if(trial&&stories[+trial[1]-1]&&+(trial[2]||1)>=1&&+(trial[2]||1)<=4){
+  if(!s)load(2,0)
+  beginStory(+trial[1]-1,+(trial[2]||1)-1)
+  return
+ }
  const target=location.hash.match(/^#lab-(\d+)-(\d+)$/),row=Number(target?.[1])-1,col=Number(target?.[2])-1
  if(lessons[row]?.[col])load(row,col)
  else load(2,0)
 }
+route()
+window.addEventListener('hashchange',route)
+</script><script>
+(()=>{
+'use strict'
+const subject='Architecture',catalog=new Map()
+const add=(id,title,category,blocks,go,links=[])=>catalog.set(id,{id,title,category,blocks,go,links})
+let now,liveText
+const deep=[
+['最高位究竟表示什么','十六进制 F6 转成二进制是 11110110。同样的 8 根线按无符号权重读出 246，按补码读出 −128 + 64 + 32 + 16 + 4 + 2 = −10。若再约定 4 位小数，则为 −10 / 16 = −0.625。','存储相同的位串，只改变有符号约定、小数点或字节序。比较哪一种解释能还原物理量，先约定格式再写解码器。'],
+['如何同时判断两种溢出','8 位的 255 + 1 = 256，写回 0，产生进位。若按补码看，这是 −1 + 1 = 0，有符号结果完全可表示。再试 127 + 1，得到 0x80，无进位却有符号溢出。','先写出数学真值，再截低 8 位，最后按指定符号解释。加法中同号输入、异号输出是有符号溢出的特征。移位则需先分清高位补零还是复制符号位。'],
+['程序怎样穿过数据通路','取指时用 PC 定位指令。译码识别操作数，执行阶段完成运算或访存。LD 把内存送往寄存器，ADD 改寄存器，ST 才把新值送回内存。','每步写下 PC、将读的寄存器、将改动的位置和下一条指令。检查循环时先代入最小有效输入，找出循环进入条件、每轮保持的关系和最终停止原因。'],
+['组索引和标记怎么拆','块号 = ⌊地址 / 块长⌋，组数 = 行数 / 路数，组号 = 块号 mod 组数，标记 = ⌊块号 / 组数⌋。块内偏移由地址除以块长的余数给出。','4 行直接映射，每块 2 B。地址 13 属于块 6，偏移 1，组 2，标记 1。地址 5 也映射到组 2，标记为 0。交替访问会反复驱逐。改变路数时还要重算组数。'],
+['为什么流水线不能每拍都提交','理想 k 级流水线完成 n 条指令需 k + n − 1 拍，实际再加停顿与冲刷。对 5 级流水线中的 4 条指令，若停顿 1 拍，总计 9 拍，平均 2.25 拍一条。','画出生产者结果可用的时刻与消费者需要结果的时刻。旁路只能提前传递已经出现的数据。调换指令顺序前要确认寄存器依赖、内存依赖与异常语义。'],
+['怎样算出缓冲区能撑多久','字节流速率 R、可用缓冲 B 决定最长理想服务间隔 B / R。100 kB/s 的流填满 64 B 只需要 0.64 ms。若轮询间隔 1 ms，平均 CPU 使用率很低仍可能溢出。','分开核对最坏响应时延与平均处理能力。批量加大可减少每秒的固定开销，却会增加第一字节等待。实际设计还要留出中断延迟、突发和总线竞争的余量。']
+]
+const indexMap=[[0,0,0,1,2,3,3],[0,0,1,2,2,2,2],[0,1,1,1,1,1,2,2,2],[0,0,1,1,1,1,2],[0,1,1,1,2,1],[0,0,1,2,2,1]]
+const fieldNames={step:'起始步数',a:'A',b:'B',q:'小数位',op:'运算',code:'程序',mem:'内存',lines:'行数',ways:'路数',block:'块长',penalty:'额外开销',trace:'访问串',forward:'转发',shared:'共用端口',rate:'速率',mhz:'频率',mode:'方式',poll:'轮询间隔',chunk:'批量',buffer:'缓冲区'}
+const explainSet=x=>Object.entries(x).map(([k,v])=>(fieldNames[k]||k)+(k==='code'?'\n':'　')+(k==='mode'?['轮询','中断','DMA'][v]:['shared','forward'].includes(k)?(v?'开':'关'):String(v))).join('\n')
+const concept=(i,k)=>{const t=book[i][k],h=deep[i];return [['原理 · '+t[0],t[1]],['举个例子',t[2]],[h[0],h[1]],['如何交叉验证',h[2]],['继续思考',t[3]]]}
+const caseData=z=>[['案例 · '+z.title,z.question],['给定条件',explainSet(z.setup),'code'],...z.steps.map((u,k)=>['第 '+(k+1)+' 步 · '+u.name,u.op+'\n'+u.note]),['展开计算',z.calculation],['背后机制',z.reason],['易错点',z.pitfall,'warn'],['自己试试',z.practice],['提示',z.tip,'fold']]
+book.forEach((units,i)=>units.forEach((u,k)=>add('p'+i+'-'+k,u[0],sections[i],concept(i,k),()=>load(i,u[4]))))
+stories.forEach((z,i)=>add('a'+i,z.title,'经典案例',caseData(z),()=>beginStory(i)))
+lessons.forEach((row,i)=>row.forEach((x,k)=>{
+ const no=indexMap[i][k],z=stories.findIndex(h=>h.g===i&&h.j===k),rel=z>=0?z:stories.findIndex(h=>h.g===i)
+ add('l'+i+'-'+k,x.title,sections[i]+' · '+pad(k+1),[['从哪里入手',x.hint],...concept(i,no),['对照用参考设置',explainSet(x.answer),'fold'],...(z<0?[]:caseData(stories[z]))],()=>load(i,k),['p'+i+'-'+no,'a'+rel])
+}))
+now=()=>demo?'a'+demo.id:'l'+g+'-'+j
+liveText=()=>!m?error||'检查当前输入':[()=>bin(s.a)+'₂　无符号 '+s.a+'　补码 '+sign(s.a),()=>s.op+' → '+m.y+'　C = '+m.C+'　V = '+m.V,()=>'PC = '+m.pc+'　寄存器值 '+m.r.join(' · ')+'\n'+(m.done?'程序已停止':'已运行 '+m.cycles+' 拍'),()=>'访问 '+m.n+' 次　命中 '+m.hit+' 次　缺失 '+m.miss+' 次',()=>'当前第 '+m.cycles+' 拍　预计共 '+m.total+' 拍\n停顿 '+m.stalls+' 拍　平均 CPI '+num(m.cpi),()=>'CPU 占用 '+num(m.busy*100)+'%　需要缓冲 '+m.need+' B'][g]()
+
+
+const host=document.createElement('div')
+host.id='studyReader'
+host.setAttribute('role','complementary')
+host.setAttribute('aria-label','随堂图书馆')
+const root=host.attachShadow({mode:'open'})
+const theme={Architecture:'#6edaca',Network:'#215fb9',Linux:'#087c69',Circuit:'#6342da'}
+host.style.setProperty('--accent',theme[subject])
+host.classList.toggle('night',subject==='Architecture')
+const glyph=(key,n=17)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+({
+book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',pin:'M7 4H17M8 4V10L5 14V15H19V14L16 10V4M12 15V21',search:'M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5M16 16L21 21',star:'M12 2L15 8.5L22 9.5L17 14L18 21L12 18L6 21L7 14L2 9.5L9 8.5Z',list:'M8 6H21M8 12H21M8 18H21M3 6H4M3 12H4M3 18H4',right:'M9 5L16 12L9 19',back:'M20 12H4M10 6L4 12L10 18',fold:'M4 5H20V19H4ZM14 5V19',target:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M12 2V6M12 18V22M2 12H6M18 12H22M11 12H13',type:'M2 18L8 5L14 18M5 13H11M16 8H22M19 8V17'
+})[key]+'"/></svg>'
+const get=id=>root.getElementById(id),escn=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const button=(id,tip,html,cls='ico')=>'<button type="button" class="'+cls+'" id="'+id+'" title="'+tip+'" aria-label="'+tip+'">'+html+'</button>'
+root.innerHTML='<style>:host{all:initial;position:fixed;right:0;bottom:0;z-index:8;width:var(--study-size);height:100dvh;color:#182d43;background:#fffefa;display:block;font:14px/1.72 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--ink:#1a2b42;--text:#3f5368;--mute:#65768c;--line:#e0e6ea;--paper:#fffefa;--box:#f4f6f7;--soft:color-mix(in srgb,var(--accent) 9%,var(--paper));--fade:color-mix(in srgb,var(--accent) 22%,var(--line));border-left:1px solid var(--line);box-shadow:-3px 0 14px #17263606;box-sizing:border-box;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}:host(.night){--ink:#f0f5ff;--paper:#131f2f;--text:#cbdaec;--line:#2b3c52;--mute:#9aafc9;--box:#1a2b3d;color-scheme:dark}:host(.bottom),:host(.shut){border-left:0;border-top:1px solid var(--line);width:100%;height:var(--study-dock);box-shadow:0 -3px 16px #162b4d0e}:host(.shut) #full,:host(:not(.shut)) #bar,[hidden]{display:none!important}*{box-sizing:border-box}button,input,select{font:inherit;color:inherit;border:0;outline-offset:2px;background:none;min-width:0;padding:0}button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:560;border-radius:7px}button:hover,summary:hover{color:var(--accent);background:var(--soft)}button:disabled{opacity:.45;pointer-events:none}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent)}svg{flex-shrink:0}#bar{height:100%;width:100%;justify-content:flex-start;gap:9px;padding:0 19px;color:var(--accent);border-radius:0;background:var(--paper)}#bar b{font-size:14px;white-space:nowrap}#bar span{font-size:13px;color:var(--text);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-right:auto}#full{display:flex;flex-direction:column;height:100%}header{padding:0 16px;display:flex;align-items:center;min-height:62px;gap:8px}header>svg{color:var(--accent)}h2{font-weight:700;font-size:17px;letter-spacing:.15px;margin:0 auto 0 0}.ico{width:30px;height:31px;color:var(--mute)}.chip{padding:4px 9px;color:var(--accent);font-size:12px;line-height:1.7;background:var(--soft)}#pin[aria-pressed=true]{color:var(--paper);background:var(--accent)}#toolbar{display:flex;gap:6px;align-items:center;padding:0 14px 13px;border-bottom:1px solid var(--line)}#toolbar label{display:flex;align-items:center;background:var(--box);padding:0 10px;border:1px solid var(--line);gap:7px;flex:1;min-width:0;height:36px;border-radius:8px;color:var(--mute)}input[type=search]{flex:1;font-size:13px;color:var(--ink);height:100%;width:100%}input::placeholder{color:var(--mute)}#toolbar label:focus-within{border-color:var(--accent)}input[type=search]:focus{outline:0}#toolbar button{width:36px;height:36px;border:1px solid var(--line);font-size:13px}#toolbar button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--fade)}#pages,#list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding:14px}#pages{padding:17px 18px 28px;overflow-wrap:anywhere}#list{padding:12px}.line{display:flex;gap:6px;align-items:center;justify-content:space-between}.label{color:var(--accent);font-size:12px;font-weight:680;letter-spacing:.25px}h1{font-size:21px;line-height:1.5;margin:4px 0 13px;font-weight:700;letter-spacing:-.3px}#star[aria-pressed=true]{color:#cc8800}#star[aria-pressed=true] svg{fill:#f8b534}#live{padding:12px 13px;font-size:13px;background:var(--soft);border-radius:9px;color:var(--text);line-height:1.75;white-space:pre-line;margin:0 0 16px}#live b{display:flex;align-items:center;gap:7px;color:var(--accent);margin-bottom:4px;font-size:12px}#live b:before{content:"";border-radius:50%;width:7px;height:7px;background:var(--accent)}#related{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}#related button{border:1px solid var(--fade);border-radius:6px;padding:3px 7px;font-size:12px;color:var(--accent);line-height:1.6}section{margin:18px 0 0}section h3,.heading{font-size:14px;line-height:1.6;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--ink)}section small{font:600 12px ui-monospace,monospace;color:var(--accent)}p,pre{white-space:pre-wrap;margin:0;font-size:var(--read-font,14px);line-height:1.9;color:var(--text);text-align:left}pre{padding:11px;border-radius:8px;background:#142336;color:#c8f2e8;font:12px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}details{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}details p{padding:0 11px 11px;font-size:var(--read-font,14px)}summary{color:var(--accent);font-weight:560;font-size:13px;padding:9px 11px;background:var(--soft)}details[open] summary{margin-bottom:9px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;margin-bottom:15px}th,td{padding:7px 5px;border-bottom:1px solid var(--line);line-height:1.5}th{color:var(--mute);font-size:12px;background:var(--box);font-weight:500}td:last-child{color:var(--accent);font-weight:600}.warn{background:var(--box);border-radius:9px;padding:12px 13px}.warn small{color:#cf7d1b}#list>.line{font-weight:650;color:var(--mute);font-size:13px;padding:0 3px 8px}.result{display:block;text-align:left;width:100%;border-radius:0;border-bottom:1px solid var(--line);padding:10px 8px;line-height:1.65}.result.active{background:var(--soft)}.result span{display:block;color:var(--mute);font-size:12px;font-weight:400}#list select{max-width:55%;font-size:13px;border:1px solid var(--line);padding:4px;color:var(--text);border-radius:6px;background:var(--paper)}#jump{width:100%;color:var(--paper);background:var(--accent);min-height:39px;margin-bottom:8px}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:6px 14px;gap:8px;background:var(--paper);font-size:13px;color:var(--text)}footer button{padding:5px 6px;gap:4px}footer .home{color:var(--accent)}.rc{background:var(--box);margin-top:10px;border-radius:9px;padding:11px}.rc label{display:flex;font-size:13px;align-items:center;gap:6px;white-space:nowrap}.rc input{accent-color:var(--accent);min-width:30px;flex:1}.rc span{font:13px monospace;min-width:60px;text-align:right}.rc output{white-space:pre-line;font-size:13px;display:block;margin-top:8px;color:var(--accent);font-weight:650}:host(.bottom) header{min-height:44px;padding:0 12px}:host(.bottom) #toolbar{padding:0 11px 7px}:host(.bottom) #pages{padding:10px 14px 26px}:host(.bottom) h2{font-size:15px}:host(.bottom) footer{padding:1px 10px}:host(.bottom) h1{font-size:18px;margin-bottom:8px}@media(max-height:540px){:host(.bottom) #toolbar{position:absolute;right:4px;top:7px;width:48%}:host(.bottom) header{width:50%;gap:4px}:host(.bottom) footer{display:none}:host(.bottom) #toolbar button{width:31px;height:30px}:host(.bottom) #toolbar label{height:30px}:host(.bottom) header>svg{display:none}}</style><button id="bar">'+glyph('book',20)+'<b>随堂图书馆</b><span id="peek"></span>'+glyph('up')+'</button>'+
+ '<div id="full"><header>'+glyph('book',22)+'<h2>随堂图书馆</h2>'+button('pin','固定本文',glyph('pin',14)+'固定本文','chip')+button('shrink','收起图书馆',glyph('fold'))+'</header>'+
+ '<div id="toolbar"><label>'+glyph('search',16)+'<input id="query" type="search" autocomplete="off" placeholder="搜索术语、例题、关卡" aria-label="搜索图书馆"></label>'+button('toc','浏览目录',glyph('list',19))+button('favs','我的收藏',glyph('star',18))+'</div>'+
+ '<div id="list" hidden></div><div id="pages" tabindex="0"></div>'+
+ '<footer>'+button('back','返回上一篇',glyph('back',15)+'返回','')+button('follow','跟随当前实验',glyph('target',16)+'当前实验','home')+button('size','切换正文字号',glyph('type',19))+button('up','返回页首',glyph('up'))+'</footer></div>'
+document.body.appendChild(host)
+const keyStore='study.v4.'+subject,readPrefs=()=>{try{return JSON.parse(localStorage.getItem(keyStore))||{}}catch{return {}}}
+let prefs=readPrefs(),pins=new Set(Array.isArray(prefs.saved)?prefs.saved:[])
+const save=()=>{prefs.saved=[...pins];try{localStorage.setItem(keyStore,JSON.stringify(prefs))}catch{}}
+const media=[]
+for(const sheet of document.styleSheets)for(const rule of sheet.cssRules)if(rule.media&&/width:/.test(rule.media.mediaText))media.push([rule,rule.media.mediaText])
+let small,shut,priorSize=-1
+function resizeReader(reset=false){
+ const narrow=innerWidth<1250
+ if(narrow!==small||reset===true){small=narrow;shut=prefs[small?'mobile':'desktop']??small}
+ const wd=shut||small?0:Math.min(390,Math.round(innerWidth*.243)),ht=shut?'44px':small?'min(48dvh,480px)':'0px'
+ host.classList.toggle('bottom',small);host.classList.toggle('shut',shut)
+ const props=document.body.style
+ props.setProperty('--study-size',wd+'px');props.setProperty('--study-dock',ht)
+ props.width='calc(100% - '+wd+'px)'
+ if(subject!=='Circuit')props.paddingBottom=ht
+ if(wd!==priorSize){
+  for(const [rule,orig] of media)rule.media.mediaText=orig.replace(/(width:\s*)(\d+)px/g,(_,a,n)=>a+(+n+wd)+'px')
+  priorSize=wd
+ }
+ if(subject==='Circuit')requestAnimationFrame(()=>transform())
+ get('shrink').innerHTML=glyph(small?'down':'fold',18)
+}
+function toggle(){shut=!shut;prefs[small?'mobile':'desktop']=shut;save();resizeReader();refresh()}
+addEventListener('resize',resizeReader)
+const sizeText=()=>host.style.setProperty('--read-font',(prefs.big?16:14)+'px')
+sizeText()
+resizeReader()
+let active='',locked=false,mode='',filter='',lastLive='',backStack=[],latest='',lastH=''
+const press=(k,v)=>get(k).setAttribute('aria-pressed',String(v))
+function pinned(){
+ press('pin',locked)
+ get('pin').innerHTML=glyph('pin',14)+(locked?'恢复跟随':'固定本文')
+ get('pin').title=locked?'取消固定，回到当前实验':'固定本文，切换实验时继续阅读'
+ get('pin').setAttribute('aria-label',get('pin').title)
+}
+function adjustRC(){
+ const q=get('calc')
+ if(!q)return
+ const [freq,cap,res]=Array.from(q.querySelectorAll('input'),(el,i)=>{const x=+(10**Number(el.value)).toPrecision(3);el.nextElementSibling.textContent=x+[' Hz',' nF',' Ω'][i];return x})
+ const X=1/(2*Math.PI*freq*cap*1e-9),fc=X*freq/res,H=1/Math.hypot(1,freq/fc)
+ q.querySelector('output').textContent='容抗 '+(+X.toPrecision(4))+' Ω　截止 '+(+fc.toPrecision(4))+' Hz\n输入幅值 1 V，输出 '+(+H.toPrecision(4))+' V\n增益 '+(20*Math.log10(H)).toFixed(2)+' dB　相位 '+(-Math.atan(freq/fc)*180/Math.PI).toFixed(1)+'°'
+}
+function rcMarkup(){return '<div class="rc" id="calc">'+['频率','电容','电阻'].map((t,i)=>'<label>'+t+'<input type="range" min="'+[0,0,1][i]+'" max="'+[5,5,6][i]+'" step="0.05" value="'+[3,2,4][i]+'" aria-label="'+t+'（对数刻度）"><span></span></label>').join('')+'<output></output></div>'}
+function bodyMarkup(x){
+ let no=0
+ return x.blocks.map(([h,t,k])=>{
+  if(t==null||t==='')return ''
+  if(k==='fold')return '<details><summary>'+escn(h)+'</summary><p>'+escn(t)+'</p></details>'
+  return '<section class="'+(k==='warn'?'warn':'')+'"><h3><small>'+String(++no).padStart(2,'0')+'</small>'+escn(h)+'</h3>'+
+  (k==='table'?'<table><thead><tr><th>项目</th><th>初始</th><th>参考</th></tr></thead><tbody>'+t.map(row=>'<tr>'+row.map(y=>'<td>'+escn(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table>':k==='code'?'<pre>'+escn(t)+'</pre>':'<p>'+escn(t)+'</p>'+(k==='rc'?rcMarkup():''))+'</section>'
+ }).join('')
+}
+function showLive(){
+ let v=active===now()?liveText():''
+ if(v!==lastLive){get('live').hidden=!v;get('liveBody').textContent=v;lastLive=v}
+}
+function showRecord(id,lock=false,push=false){
+ const x=catalog.get(id)
+ if(!x)return
+ if(push&&active&&active!==id)backStack.push([active,get('pages').scrollTop])
+ if(backStack.length>40)backStack.shift()
+ active=id;locked=lock;pinned()
+ get('back').disabled=!backStack.length
+ const others=x.links.map(k=>catalog.get(k)).filter(Boolean)
+ get('peek').textContent=(locked?'已固定 · ':'')+x.title
+ get('pages').innerHTML='<div class="line"><div class="label">'+escn(x.category)+'</div>'+button('star','收藏本文',glyph('star',19))+'</div><h1>'+escn(x.title)+'</h1>'+
+ '<div id="live" hidden><b>实验现场</b><span id="liveBody"></span></div>'+
+ (x.go?button('jump','进入对应实验','进入对应实验 '+glyph('right',15),''):'')+
+ (others.length?'<div id="related">'+others.map(y=>'<button data-id="'+y.id+'">'+escn(y.title)+'</button>').join('')+'</div>':'')+
+ bodyMarkup(x)+'<div style="margin-top:22px;text-align:center;color:var(--mute);font-size:12px">—　随堂图书馆　—</div>'
+ if(get('jump'))get('jump').hidden=active===now()||!locked
+ press('star',pins.has(active))
+ get('star').title=pins.has(active)?'取消收藏':'收藏本文'
+ get('pages').scrollTop=0;lastLive=null;showLive();adjustRC()
+}
+const norm=v=>String(v).toLowerCase().replace(/²/g,'2').replace(/iic/g,'i2c').replace(/μ/g,'µ').replace(/[-_\s]/g,'')
+const all=[...catalog.values()]
+const groupName=x=>x.id[0]==='l'?'实验讲解':x.id[0]==='p'?'基础原理':x.id[0]==='a'?'经典案例':x.category.split(' · ')[0]
+all.forEach(x=>{x.words=norm([x.title,x.category,...x.blocks.map(k=>k[0]+' '+k[1])].join(' '))})
+function listRecords(v,keep=false){
+ mode=v;get('pages').hidden=!!v;get('list').hidden=!v;get('up').disabled=false
+ press('favs',v==='star');press('toc',v==='all')
+ if(!v){get('query').value='';get('back').disabled=!backStack.length;filter='';return}
+ const kw=norm(get('query').value)
+ const set=v==='star'?all.filter(x=>pins.has(x.id)):all
+ const found=set.filter(x=>(!filter||groupName(x)===filter)&&x.words.includes(kw))
+ const rank=x=>(kw&&norm(x.title).includes(kw)?-4:0)+({'p':0,'d':1,'a':2,'c':3,'s':4,'l':5}[x.id[0]]??6)
+ found.sort((a,b)=>rank(a)-rank(b))
+ const opts=['',...new Set(all.map(groupName))]
+ const list=get('list')
+ list.innerHTML='<div class="line"><span>'+(v==='star'?'收藏':'目录')+' · '+found.length+' 条</span><select id="kind" aria-label="内容分类">'+opts.map(t=>'<option value="'+escn(t)+'" '+(t===filter?'selected':'')+'>'+escn(t||'全部分类')+'</option>').join('')+'</select>'+button('exit','返回正文','收起','chip')+'</div>'+
+ (found.length?found.map(x=>'<button data-id="'+x.id+'" class="result '+(x.id===active?'active':'')+'">'+escn(x.title)+'<span>'+escn(x.category)+'</span></button>').join(''):'<p>'+(v==='star'&&!pins.size?'点文章标题旁的星标即可收藏。':'没有找到匹配内容，试试缩短关键词或切换分类。')+'</p>')
+ if(!keep)list.scrollTop=0
+ get('back').disabled=false
+}
+function follow(){listRecords('');showRecord(now(),false,true)}
+function refresh(){
+ const id=now()
+ if(!active||(!locked&&id!==active))showRecord(id)
+ if(latest!==id){latest=id;if(locked&&get('live')){showLive();if(get('jump'))get('jump').hidden=active===id}}
+ if(!shut&&!mode)showLive()
+}
+root.addEventListener('click',ev=>{
+ ev.stopPropagation()
+ const el=ev.target.closest('button')
+ if(!el)return
+ const key=el.id
+ if(el.dataset.id){listRecords('');showRecord(el.dataset.id,true,true);return}
+ switch(key){
+ case 'bar':case 'shrink':toggle();break
+ case 'toc':case 'favs':{const cat=key==='toc'?'all':'star';get('query').value='';filter='';listRecords(mode===cat?'':cat);break}
+ case 'exit':listRecords('');get('back').disabled=!backStack.length;break
+ case 'follow':follow();break
+ case 'pin':if(locked)follow();else{locked=true;pinned();get('peek').textContent='已固定 · '+catalog.get(active).title;listRecords('')}break
+ case 'size':prefs.big=!prefs.big;save();sizeText();break
+ case 'star':if(pins.has(active))pins.delete(active);else pins.add(active);save();press('star',pins.has(active));el.title=pins.has(active)?'取消收藏':'收藏本文';break
+ case 'up':get(mode?'list':'pages').scrollTop=0;break
+ case 'back':if(mode){listRecords('');get('back').disabled=!backStack.length;break}if(backStack.length){const [k,y]=backStack.pop();showRecord(k,true);get('pages').scrollTop=y}break
+ case 'jump':catalog.get(active).go();showRecord(active,true);get('jump')?.setAttribute('hidden','');break
+ }
+})
+root.addEventListener('input',ev=>{ev.stopPropagation();if(ev.target.id==='query'){filter='';listRecords('all')}else if(ev.target.type==='range')adjustRC()})
+root.addEventListener('change',ev=>{ev.stopPropagation();if(ev.target.id==='kind'){filter=ev.target.value;listRecords(mode)}})
+root.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Escape'){ev.preventDefault();if(mode)listRecords('');else if(!shut)toggle()}if(ev.key==='Enter'&&ev.target.id==='query')get('list').querySelector('[data-id]')?.click()})
+root.addEventListener('pointerdown',ev=>ev.stopPropagation())
+refresh()
+setInterval(refresh,220)
+})()
+
+
 </script></body></html>
