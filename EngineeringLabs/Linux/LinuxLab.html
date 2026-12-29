@@ -623,7 +623,7 @@ function dialog(title,body,kind=''){
 }
 const closeDialog=()=>{if($('dialog').open)$('dialog').close()}
 function header(){
- $('nav').innerHTML=[['labs','实验台','FlaskConical'],['shell','命令沙盒','SquareTerminal'],['library','图书馆','BookOpen']].map(([k,n,i])=>btn(k,n,i,k===page?'active':'')).join('')
+ $('nav').innerHTML=[['labs','实验台','FlaskConical'],['shell','命令沙盒','SquareTerminal'],['gateway','网关联调','Waypoints'],['library','图书馆','BookOpen']].map(([k,n,i])=>btn(k,n,i,k===page?'active':'')).join('')
  $('tools').innerHTML=btn('score',wins.size*50+' XP','Trophy','points')+btn('help','','CircleHelp','icon','使用指南')
 }
 function showScore(){
@@ -727,6 +727,7 @@ function quiz(n){
 function dispatch(value){
  const [key,t]=value.split(':'),n=Number(t)
  switch(key){
+  case 'gateway':Gateway.open(0);break
   case 'labs':labPage(index);break
   case 'fit':{const large=$('board').classList.toggle('enlarge');document.querySelector('.fitBtn').innerHTML=ico(large?'Minimize':'Maximize',15)+(large?'适应':'放大');break}
   case 'library':libraryPage();break
@@ -783,6 +784,665 @@ function route(){
  if(location.hash.startsWith('#case-')&&articles[n])article(n)
 }
 addEventListener('hashchange',route);route()
+
+</script><style>#gateView{position:fixed;inset:0 var(--study-size,0px) var(--study-dock,0px) 0;z-index:7;background:#f3f6fa;color:#1c2b40;overflow:auto;overscroll-behavior:contain;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;--gwteal:#087965;--gwline:#dfe6ef;--gwmute:#607388;--gwm:ui-monospace,Consolas,monospace}
+#gateView[hidden],#gateView [hidden]{display:none!important}
+#gateView :is(div,form){min-width:0}
+#gateView :is(h1,h2,p,pre){margin:0}
+#gateView h1{font-size:24px;line-height:1.4;letter-spacing:0}
+#gateView h2{font-size:16px;color:#1d3249}
+#gateView :is(code,pre){font:13px/1.65 var(--gwm)}
+#gateView p{color:#445870;font-size:13px;line-height:1.7}
+#gateView small{font-size:12px;color:var(--gwmute)}
+#gateView :is(button,select,input){font-family:inherit;font-weight:550;font-size:13px}
+#gateView :is(button,select){padding:7px 11px;border:1px solid var(--gwline);border-radius:8px;min-height:35px;color:#34495f;background:#fff;display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer;max-width:100%;white-space:nowrap}
+#gateView :is(button,select,input):focus-visible{outline:2px solid #148a88;outline-offset:2px}
+#gateView button.ghost{border-color:transparent;background:transparent;color:#53697e}
+#gateView button:hover,#gateView button.on{color:var(--gwteal);background:#e7f7f1;border-color:#c4e9df}
+#gateView button.green{background:var(--gwteal);color:white;border-color:var(--gwteal)}
+#gateView button.green:hover{background:#095f52}
+#gateView button:disabled{opacity:.38;pointer-events:none}
+#gateView .gwBar,#gateView .gwFlex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gateView .gwBar{justify-content:space-between}
+#gateView .gwTop{background:white;position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--gwline)}
+#gateView .gwTop .gwBar,#gateView .gwBody{max-width:1420px;margin:auto;padding:11px clamp(15px,2vw,32px)}
+#gateView .gwTop span{font-weight:650;color:#425773}
+#gateView .gwTop b{color:var(--gwteal);font-size:13px}
+#gateView .gwBody{padding-block:20px 54px;display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+#gateView .gwName small{display:block;font:700 11px var(--gwm);letter-spacing:1px;color:#0c7969;margin-bottom:5px}
+#gateView .gwSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#gateView .gwSteps button{padding:9px 5px}
+#gateView .gwSteps b{font:600 12px var(--gwm);color:#70859b}
+#gateView .gwSteps button.sel{background:#0b7868;border-color:#0b7868;color:#fff}
+#gateView .gwSteps button.sel b{color:#a0f0dc}
+#gateView .gwLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(303px,30%);gap:16px;align-items:start}
+#gateView .gwMain,#gateView .gwSide,#gateView .gwPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#gateView .gwPanel,#gateView .gwBoard{padding:17px;border-radius:15px;border:1px solid var(--gwline);background:white;box-shadow:0 3px 10px #24354a04}
+#gateView .gwBoard{background:radial-gradient(ellipse at top right,#153d4a,transparent 75%),#112339;color:white;border-color:#17344a}
+#gateView .gwBoard .gwBar{font-size:13px;color:#edfbff}
+#gateView .gwBoard .gwBar span{font:12px var(--gwm);color:#8ce7ce}
+#gateView .gwDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6cecc4;box-shadow:0 0 0 4px #6cecc415;margin-right:7px}
+#gateView .gwFlow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:19px;margin:17px 0 12px}
+#gateView .gwFlow button{background:#1c364d;border:1px solid #3a526b;padding:11px 4px;display:flex;flex-direction:column;gap:6px;position:relative;color:#e8f4ff}
+#gateView .gwFlow button.sel,#gateView .gwFlow button:hover{background:#164747;border-color:#62dcbd;color:#a2ffdf}
+#gateView .gwFlow button.down{border-color:#feaf62}
+#gateView .gwFlow button:not(:last-child):after{content:"";height:2px;background:linear-gradient(90deg,#347f7f 0%,#93ffe3 55%,#347f7f 100%);position:absolute;top:50%;width:19px;right:-20px}
+#gateView .gwFlow span{display:flex;align-items:center;gap:5px;font-size:13px}
+#gateView .gwFlow button b{font:600 24px/1.28 var(--gwm)}
+#gateView .gwFlow em{font:12px system-ui}
+#gateView .gwFlow small{color:#a9c4d9;font-size:11px}
+#gateView .gwExplain{font-size:12px;line-height:1.75;color:#bad4e7}
+#gateView .gwPanel{gap:12px}
+#gateView .gwStrip{overflow:auto;position:relative;scrollbar-width:thin}
+#gateView .gwTimes{display:grid;gap:3px}
+#gateView .gwTimes button{padding:4px 0;border-color:transparent;display:flex;flex-direction:column;background:#f5f8fc;gap:2px;border-radius:5px}
+#gateView .gwTimes button.offline{background:#fff6eb}
+#gateView .gwTimes button:hover,#gateView .gwTimes button.sel{border-color:#259987;box-shadow:0 0 0 1px #259987 inset}
+#gateView .gwTimes small{font-size:10px;font-weight:500}
+#gateView .gwTimes .flag{color:#9f571d}
+#gateView .gwTimes .stems{height:46px;width:65%;display:flex;align-items:end;gap:2px;justify-content:center;margin:4px 0}
+#gateView .stems i{width:41%;max-width:9px;border-radius:3px 3px 0 0}
+#gateView .stems i:first-child,#gateView .gwLegend span:first-child:before{background:#0f9984}
+#gateView .stems i:nth-child(2),#gateView .gwLegend span:nth-child(2):before{background:#e9a74e}
+#gateView .gwLegend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;color:#627589;font-size:12px}
+#gateView .gwLegend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px}
+#gateView .gwLegend small{margin-left:auto}
+#gateView .gwEvent{border-radius:9px;background:#eef4fa;padding:10px 13px;color:#415a72;font-size:13px;min-height:63px}
+#gateView .gwEvent b{display:block;margin-bottom:3px;color:#1e405d}
+#gateView .gwFields{display:grid;gap:8px}
+#gateView .gwFields label{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;color:#4c6178}
+#gateView .gwFields select{min-width:120px;max-width:69%;background:#f7fafc;padding:6px 5px}
+#gateView .gwNote,#gateView p.gwRisk,#gateView p.gwOK{padding:10px 12px;font-size:13px;line-height:1.65;background:#edf4ff;border-radius:8px;color:#334e78}
+#gateView .gwNote.pass,#gateView p.gwOK{background:#e5f8ee;color:#166750}
+#gateView .gwNote.issue,#gateView p.gwRisk{background:#fff3e3;color:#93501b}
+#gateView .gwByte{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#gateView .gwByte div{text-align:center;background:#f3f7fc;border-radius:8px;padding:6px}
+#gateView .gwByte b{display:block;font:600 17px/1.6 var(--gwm)}
+#gateView .gwRead{display:grid;grid-template-columns:auto 1fr;gap:6px 15px;background:#f6f8fb;font-size:12px;padding:10px;border-radius:8px}
+#gateView .gwList{max-height:220px;overflow:auto}
+#gateView .gwList>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px 10px;font-size:13px;border-bottom:1px solid var(--gwline)}
+#gateView .gwList strong{color:#087965}#gateView .gwList strong.alert{color:#b54a2d}
+#gateView .gwConsole{background:#101f32;color:#b6eadd;padding:13px;border-radius:10px}
+#gateView .gwConsole .gwFlex{justify-content:space-between}
+#gateView .gwConsole small{color:#a0b4cd}
+#gateView .gwConsole pre{height:158px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e8f3;margin:10px 0}
+#gateView .gwConsole form{display:flex;align-items:center;gap:7px;padding-top:9px;border-top:1px solid #2d445e;flex-wrap:wrap}
+#gateView .gwConsole code{color:#5ce0bd}
+#gateView .gwConsole input{font:13px var(--gwm);flex:1;min-width:100px;color:white;padding:6px;background:transparent;border:0}
+#gateView .gwConsole button{background:#b3efdb;border:none;color:#0d594b}
+#gateView .gwHints{display:flex;gap:5px;flex-wrap:wrap}
+#gateView .gwHints button{background:#f3f7fb;white-space:normal;padding:4px 7px;min-height:26px}
+#gateView .gwHints code{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:954px){
+ #gateView .gwLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+ #gateView .gwSide,#gateView .gwMain{display:contents}
+ #gateView .gwBoard{order:0}#gateView .gwTask{order:1}#gateView .gwTime{order:2}#gateView .gwDetail{order:3}#gateView .gwHelp{order:4}
+ #gateView .gwFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 21px}
+}
+@media(max-width:670px){
+ #gateView .gwFields{grid-template-columns:minmax(0,1fr)}
+ #gateView .gwSteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #gateView .gwSteps button{padding:5px 3px;font-size:12px}
+ #gateView .gwTop span{display:none}
+ #gateView .gwBody{padding:12px 9px 40px;gap:11px}
+ #gateView .gwBody button,#gateView .gwBody select{padding:6px 8px;font-size:12px}
+ #gateView .gwFlex{gap:5px}
+ #gateView .gwName h1{font-size:21px}
+ #gateView .gwFlow{gap:6px}
+ #gateView .gwFlow button{padding:8px 1px}
+ #gateView .gwFlow button:not(:last-child):after{width:6px;right:-7px}
+ #gateView .gwFlow span{font-size:12px}
+ #gateView .gwFlow button b{font-size:18px}
+ #gateView .gwFlow button em{font-size:10px}
+ #gateView .gwFlow small,#gateView .gwFlow svg{display:none}
+ #gateView .gwBoard,#gateView .gwPanel{padding:12px}
+ #gateView .gwByte{gap:3px}
+ #gateView .gwByte div{padding:5px 0}
+ #gateView .gwByte small{font-size:10px}
+ #gateView .gwLegend small{display:none}
+ #gateView .gwConsole form code{width:100%}
+}
+@media(max-width:480px){#nav button[data-do]{font-size:12px;gap:3px;padding-inline:4px}#nav button[data-do] svg{display:none}}
+@media(max-width:380px){#gateView .gwBody button svg{display:none}#gateView .gwBody :is(button,select){padding-inline:6px}#gateView .gwFlow button b{font-size:15px}#gateView .gwFlow button em{display:none}}
+
+#gateView .gwWire{display:grid;grid-template-columns:29px repeat(6,minmax(0,1fr));align-items:center;border-top:1px solid #305363;gap:4px;padding-top:10px;color:#8ce4d6;font:600 12px var(--gwm)}
+#gateView .gwWire button{padding:4px 3px;display:flex;flex-direction:column;border:1px solid #365065;border-radius:5px;background:#0e2236;color:#79dfca;gap:2px}
+#gateView .gwWire button svg{width:100%;height:22px;display:block}
+#gateView .gwWire b{font:600 12px var(--gwm)}
+#gateView .gwWire button.sel,#gateView .gwWire button:hover{background:#224452;color:#ffdb8e;border-color:#8eb9b4}
+#gateView .gwWireText{font:12px/1.65 var(--gwm);margin:7px 0;color:#e8c990}
+@media(max-width:670px){#gateView .gwWire{grid-template-columns:20px repeat(6,minmax(0,1fr))}#gateView .gwWire button{padding:3px 1px}#gateView .gwWire button svg{height:16px}#gateView .gwWireText{font-size:11px}}
+
+</style><script>
+const stopLinuxLab=()=>stop()
+// Same deterministic replay and in-memory command implementation in both labs.
+const Gateway=(()=>{
+'use strict'
+const isLinux=true,root=document.createElement('div')
+root.id='gateView';root.hidden=true;document.body.appendChild(root)
+const el=id=>root.querySelector('#gw'+id),esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+const pad=x=>String(x).padStart(2,'0'),hex=n=>n.toString(16).toUpperCase().padStart(2,'0'),dump=a=>a.map(hex).join(' ')
+const sum=a=>a.slice(0,5).reduce((n,v)=>(n+v)&255,0)
+const titles=['串口接收','拆帧校验','掉电恢复','断网补报','重复投递','交付验收']
+const paths=['串口','解析','落盘','积压','交付']
+const settings={
+ rate:['接收速率',[[9600,'9600 Bd'],[57600,'57600 Bd'],[115200,'115200 Bd']]],
+ parity:['数据格式',[[0,'8N1 · 无校验'],[1,'8E1 · 偶校验'],[2,'8O1 · 奇校验']]],
+ raw:['终端模式',[[0,'规范模式 · 等换行'],[1,'原始模式 · 二进制']]],
+ stream:['读取方式',[[0,'每次 read 当一帧'],[1,'保留尾部并拼接']]],
+ check:['遇到异常帧',[[0,'只看帧头'],[1,'校验并逐字节重同步']]],
+ sync:['日志同步',[[0,'只在正常退出时同步'],[4,'每写 4 条调用 fsync'],[1,'每条都调用 fsync']]],
+ capacity:['待发队列容量',[[2,'2 条'],[4,'4 条'],[8,'8 条'],[12,'12 条']]],
+ retry:['确认超时',[[0,'直接放弃'],[1,'重发原消息']]],
+ dedup:['接收端写入',[[0,'收到就追加'],[1,'按会话和序号去重']]]
+}
+const groups=[['rate','parity','raw'],['stream','check'],['sync'],['capacity'],['retry','dedup'],Object.keys(settings)]
+const baseline={rate:115200,parity:0,raw:1,stream:1,check:1,sync:1,capacity:8,retry:1,dedup:1}
+const initial={rate:9600,parity:0,raw:0,stream:0,check:0,sync:4,capacity:2,retry:0,dedup:0}
+const guides=[
+ ['接收全部 12 帧，保留每一个原始字节。','发送端每 10 ms 发 6 个字节。核对帧格式，并关闭按行处理。','用 stty 查看当前配置。二进制中不一定有换行符，规范模式会一直等待行结束。'],
+ ['从短读和坏帧中恢复完整的 12 条记录。','第 3 帧前多了两字节噪声，第 4 帧前插入一次坏帧。','一次 read 可能只拿到 2 字节。保留半帧，验证帧头、字段和校验和。失败时先滑过 1 字节。'],
+ ['第 5 帧后突然断电，恢复后仍保留 12 条日志。','重启会丢掉还没有写到模拟磁盘的记录。','write 返回成功时数据可能还在页缓存。比较每 4 条同步和每条同步，观察掉电前后的差异。'],
+ ['第 3 到第 9 帧之间断网，恢复后补齐 12 条。','本关队列满时丢弃新消息，恢复联网的这一拍先入队，再最多发 2 条。','连续 7 条无法发出，恢复时还有一条新消息进入。检查队列峰值和丢弃计数。'],
+ ['消息已经入库，确认却丢了。确保发送端收到确认且远端恰好有 12 条。','模拟第 4 次落库后的应用确认丢失。重发同一消息，复用原来的标识。','仅重发会写出重复行。使用会话与序号组成的键，并让接收端对重复消息也返回确认。'],
+ ['让日志与远端逐条一致，再用命令把所有报警行写入 alerts.log。','本关叠加前五项故障，并保留你的设置。修改配置会重新生成虚拟日志。','先查 journal.log，随后用 grep ALARM gateway.log > alerts.log 提取记录。用 wc -l alerts.log 复核数量。']
+]
+const intro=[
+ '原始二进制遇到错误串口格式会损坏。实训以拒收标记表示速率或校验不合。',
+ 'A5 是起点。半帧留在接收缓存里，等待下一次 read 后才判断长度与校验。',
+ '页缓存断电即失。fsync 成功后的记录进入本实验的持久区。',
+ '离线消息留在有界队列，重启时从本地已同步、尚未确认的记录恢复。',
+ '远端已保存与本地已收到 ACK 是两个状态。重发时必须使用相同的业务标识。'
+]
+const sample={"type": "cold-uart", "version": 1, "name": "冷启动与失联", "rate": 115200, "parity": 0, "frames": [[165, 0, 20, 0, 0, 185], [165, 1, 255, 0, 1, 166], [165, 2, 255, 0, 1, 167], [165, 3, 47, 1, 1, 217], [165, 4, 48, 0, 1, 218], [165, 5, 255, 1, 1, 171], [165, 6, 47, 0, 1, 219], [165, 7, 46, 0, 0, 218], [165, 8, 255, 0, 1, 173], [165, 9, 255, 0, 1, 174], [165, 10, 44, 1, 1, 221], [165, 11, 43, 0, 0, 219]]}
+const choices={...initial},storeKey='eng-gateway-v44'
+let solved=new Set()
+try{
+ const v=JSON.parse(localStorage.getItem(storeKey)||'{}')
+ for(const [k,[,list]] of Object.entries(settings))if(list.some(([n])=>v.settings?.[k]===n))choices[k]=v.settings[k]
+ if(Array.isArray(v.wins))solved=new Set(v.wins.filter(n=>Number.isInteger(n)&&n>=0&&n<6))
+}catch{}
+function remember(){try{localStorage.setItem(storeKey,JSON.stringify({settings:choices,wins:[...solved]}))}catch{}}
+function packageOK(p){
+ return p&&p.type==='cold-uart'&&p.version===1&&typeof p.name==='string'&&p.name.length<=48&&[9600,57600,115200].includes(p.rate)&&[0,1,2].includes(p.parity)&&Array.isArray(p.frames)&&p.frames.length===12&&p.frames.every(a=>Array.isArray(a)&&a.length===6&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=255))
+}
+function valid(a){return a.length===6&&a[0]===165&&a[3]<=1&&a[4]<=1&&(a[2]<=140||a[2]===255)&&a[5]===sum(a)}
+function record(a){
+ return {id:'A-'+hex(a[1]),seq:a[1],data:a.slice(),text:'A-'+hex(a[1])+' '+(a[4]?'ALARM':'OK')+' temp='+(a[2]===255?'NA':a[2]-40)+' door='+a[3]+' sum='+hex(a[5])}
+}
+const equal=(list,pack)=>list.length===pack.frames.length&&list.every((x,i)=>x.data.join()===pack.frames[i].join())
+function simulate(pack,mode,opts){
+ const d={...baseline}
+ for(const key of groups[mode])d[key]=opts[key]
+ if(mode!==0&&mode!==5){d.rate=pack.rate;d.parity=pack.parity}
+ const inject=n=>mode===n||mode===5
+ const snaps=[],parsed=[],disk=[],queue=[],remote=[],journal=[],cache=[],buffer=[],seen=new Set(),acks=new Set()
+ let junk=0,corrupt=0,overflow=0,volatileLoss=0,writes=0,duplicates=0,retries=0,high=0,suppress=0,attempt=0,ackLost=false,abandoned=0,ttyBytes=0,unsynced=0
+ const serial=d.rate===pack.rate&&d.parity===pack.parity,invalidInput=pack.frames.findIndex((a,i)=>!valid(a)||a[1]!==i)
+ function flush(){if(!cache.length)return;disk.push(...cache.splice(0));writes++}
+ function consume(bytes,events){
+  if(!d.stream){
+   if(bytes.length!==6){junk+=bytes.length;events.push('read 返回 '+bytes.length+' 字节，整块丢弃');return}
+  }
+  buffer.push(...bytes)
+  while(buffer.length){
+   if(buffer[0]!==165){buffer.shift();junk++;continue}
+   if(buffer.length<6)break
+   let a=buffer.slice(0,6)
+   if(d.check&&!valid(a)){
+    corrupt++;events.push('校验失败，跳过 A5 并继续搜索');buffer.shift();continue
+   }
+   buffer.splice(0,6)
+   const r=record(a);parsed.push(r);cache.push(r)
+   if(d.sync&&cache.length>=d.sync){flush();events.push('fsync 完成 · '+disk.length+' 条持久记录')}
+   if(queue.length>=d.capacity){overflow++;events.push('队列满，丢弃 '+r.id)}
+   else queue.push(r)
+   high=Math.max(high,queue.length)
+  }
+ }
+ function snapshot(fi,phase,events,online,frame,parts=[]){
+  const ms=fi*10+4
+  for(const e of events)journal.push(String(ms).padStart(3,'0')+'ms '+e)
+  snaps.push({ms,phase,online,frame,parts,events:events.slice(),parsed:parsed.slice(),disk:disk.slice(),cache:cache.slice(),queue:queue.slice(),remote:remote.slice(),journal:journal.slice(),acks:acks.size,ttyBytes,junk,corrupt,overflow,volatileLoss,writes,duplicates,retries,high,suppress,abandoned,unsynced})
+ }
+ function transmit(events){
+  for(let n=0;n<2&&queue.length;n++){
+   const r=queue[0];attempt++
+   if(seen.has(r.id)){
+    if(d.dedup){suppress++;events.push('识别重复 '+r.id+'，只回确认')}
+    else {duplicates++;remote.push(r);events.push('重复写入 '+r.id)}
+   }else{seen.add(r.id);remote.push(r)}
+   if(inject(4)&&!ackLost&&attempt===4){
+    ackLost=true;events.push('远端已写入 '+r.id+'，ACK 丢失')
+    if(d.retry){retries++;events.push('保留标识，下拍重试')}
+    else {queue.shift();abandoned++;events.push('已放弃等待确认')}
+    break
+   }
+   acks.add(r.id);queue.shift();events.push('ACK '+r.id)
+  }
+ }
+ for(let i=0;i<pack.frames.length;i++){
+  const a=pack.frames[i],online=!(inject(3)&&i>=2&&i<=8),events=[],parts=[]
+  if(!online&&i===2)events.push('网络中断')
+  if(inject(3)&&i===9)events.push('链路恢复，开始补报')
+  if(!serial)events.push('串口格式不匹配，拒收')
+  else if(!d.raw)events.push('规范模式，未交付原始二进制块')
+  else{
+   let data=a.slice()
+   if(inject(1)){
+    if(i===2){data=[0,127,...data];events.push('插入噪声 00 7F')}
+    if(i===3){let bad=a.slice();bad[5]^=1;data=[...bad,...data];events.push('坏帧后紧跟正确帧')}
+    const cuts=[[2,4],[1,3,2],[5,3],[7,5]][i%4]
+    for(const len of cuts)if(data.length)parts.push(data.splice(0,len))
+   }
+   if(data.length)parts.push(data)
+   for(const bytes of parts){ttyBytes+=bytes.length;consume(bytes,events)}
+   events.unshift('read '+parts.map(b=>b.length).join('+')+' B')
+  }
+  if(online)transmit(events)
+  else events.push('离线等待，积压 '+queue.length+' 条')
+  snapshot(i,'接收 '+pad(i+1),events,online,a,parts)
+  if(inject(2)&&i===4){
+   unsynced=cache.length;volatileLoss+=unsynced;cache.length=0;queue.length=0;buffer.length=0
+   for(const r of disk)if(!acks.has(r.id)&&queue.length<d.capacity)queue.push(r)
+   snapshot(i,'掉电重启',['掉电丢失 '+unsynced+' 条缓存','重扫已同步日志，恢复待发 '+queue.length+' 条'],online,null)
+  }
+ }
+ for(let i=12;queue.length&&i<40;i++){
+  let e=[];transmit(e);snapshot(i,'补报',e,true,null)
+ }
+ flush();snapshot(snaps.length-Number(inject(2)),'结束',['正常退出前同步剩余日志','已确认 '+acks.size+' 条，远端保存 '+remote.length+' 条'],true,null)
+ const end=snaps.at(-1)
+ let fault=''
+ if(!serial)fault='收发端参数不同。检查速率和校验位。'
+ else if(!d.raw)fault='规范模式不适合本协议，请改为原始模式。'
+ else if(invalidInput>=0)fault='输入的第 '+(invalidInput+1)+' 帧不符合协议。核对发送端的序号、字段与校验和，或切回参考数据。'
+ else if(!equal(parsed,pack))fault=d.stream?'解析器接纳了坏帧。检查校验和与失步恢复策略。':'短读时丢掉了尾部字节。观察各次 read 的长度。'
+ else if(!equal(disk,pack))fault='重启后缺少 '+volatileLoss+' 条本地记录。检查同步频率。'
+ else if(overflow)fault='积压期间丢了 '+overflow+' 条消息，扩大队列再测。'
+ else if(abandoned||acks.size!==12)fault='并非每条消息都收到了 ACK。对超时消息使用原标识重试。'
+ else if(!equal(remote,pack))fault='远端记录与原始帧不一致。检查重试时的去重键。'
+ return {snaps,end,fault,d,invalidInput}
+}
+function makeFS(){
+ const oct=n=>n.toString(8).padStart(3,'0'),perms=['---','--x','-w-','-wx','r--','r-x','rw-','rwx']
+const homeDir='/home/lab'
+const shellHelp='虚拟命令（仅支持下列子集）\n位置  pwd · cd [目录] · ls [-li] [路径] · whoami\n文件  cat · stat · touch · mkdir · cp · ln [-s] · rm · echo\n权限  umask [三位八进制] · chmod 三位八进制 文件\n文本  grep 字面文本 [文件] · sort · uniq [-c] · wc -l · head · tail\n连接  | 管道，> 覆盖，>> 追加，支持简单引号。每行执行一条管线。\n工具  help · clear · history · 上下键选择记录\n默认以属主身份练习，目录仅模拟路径查找，不模拟完整身份、ACL、进程或后台任务。'
+function virtualFS(){
+ const files=new Map(),history=[]
+ let cwd=homeDir,id=730,mask=18
+ const fail=t=>{throw Error(t)},parent=p=>p.slice(0,p.lastIndexOf('/'))||'/'
+ function norm(s,dir=cwd){
+  if(!s)fail('缺少路径')
+  if(s==='~')return homeDir
+  let a=[]
+  for(let v of (s.startsWith('/')?s:dir+'/'+s).split('/')){if(!v||v==='.')continue;if(v==='..')a.pop();else a.push(v)}
+  return '/'+a.join('/')
+ }
+ function get(p,follow=true,n=0){
+  let x=files.get(p)
+  if(!x)fail('找不到 '+p)
+  if(n>10)fail('链接层数超限')
+  return x.target&&follow?get(norm(x.target,parent(p)),true,n+1):x
+ }
+ function create(p,body='',dir=false,target=''){
+  if(files.size>=96)fail('已到 96 项教学上限')
+  if(files.has(p))fail('路径已存在 '+p)
+  if(p!=='/'&&!get(parent(p)).dir)fail('上级不是目录')
+  let n={id:id++,dir,body,target,mode:target?511:((dir?511:438)&~mask)}
+  files.set(p,n);return n
+ }
+ for(let d of ['/','/home',homeDir])create(d,'',true)
+ create(norm('events.log'),'INFO boot\nERROR disk\nINFO start\nWARN idle\nERROR queue\n')
+ create(norm('services'),'web\nsensors\nweb\ndb\nsensors\n')
+ create(norm('report'),'sensor 26\n')
+ const refs=x=>[...files.values()].filter(a=>a===x).length
+ const entry=s=>files.get(norm(s,homeDir)),same=(a,b)=>!!entry(a)&&entry(a)===entry(b)
+ const read=s=>{let n=get(norm(s));if(n.dir)fail('不能读取目录');if(!(n.mode&256))fail('属主无读取权限');return n.body}
+ const save=(p,txt,append=false)=>{let n=files.has(p)?get(p):create(p);if(n.dir||!(n.mode&128))fail('无法写入');if(txt.length+n.body.length>32768)fail('虚拟文件长度超限');n.body=(append?n.body:'')+txt}
+ function execute(args,input){
+  let [cmd,...a]=args
+  const f=a[0],path=()=>norm(f),data=(i=0)=>a.length>i?a.slice(i).map(read).join(''):input
+  const rows=s=>s?s.replace(/\n$/,'').split('\n'):[],join=v=>v.length?v.join('\n')+'\n':''
+  if(cmd==='pwd')return cwd+'\n'
+  if(cmd==='help')return shellHelp+'\n'
+  if(cmd==='history')return join(history)
+  if(cmd==='whoami')return 'lab\n'
+  if(cmd==='echo')return a.join(' ')+'\n'
+  if(cmd==='cd'){let p=norm(f||homeDir);if(!get(p).dir)fail('需要目录');cwd=p;return ''}
+  if(cmd==='ls'){
+   const flags=a.filter(t=>t[0]==='-').join(''),p=norm(a.find(t=>t[0]!=='-')||'.')
+   const list=get(p,false).dir?[...files.keys()].filter(k=>parent(k)===p&&k!==p).sort():[p]
+   return join(list.map(k=>{let x=get(k,false);return (flags.includes('i')?x.id+'  ':'')+(flags.includes('l')?(x.dir?'d':x.target?'l':'-')+[...oct(x.mode)].map(i=>perms[i]).join('')+'  '+refs(x)+'  lab  ':'')+k.split('/').pop()+(x.target&&flags.includes('l')?' → '+x.target:'')}))
+  }
+  if(cmd==='cat')return data()
+  if(cmd==='stat'){let x=get(path(),false);return 'inode '+x.id+'   links '+refs(x)+'   mode '+oct(x.mode)+'   '+(x.dir?'目录':x.target?'软链接 → '+x.target:'普通文件')+'\n'}
+  if(cmd==='grep'){if(f===undefined)fail('需要匹配文本');return join(rows(data(1)).filter(x=>x.includes(f)))}
+  if(cmd==='wc'){let t=data(f==='-l'?1:0);return (f==='-l'?'':(t.match(/\S+/g)||[]).length+' words  ')+(t.match(/\n/g)||[]).length+'\n'}
+  if(cmd==='sort')return join(rows(data()).sort())
+  if(cmd==='head'||cmd==='tail')return join(cmd==='head'?rows(data()).slice(0,10):rows(data()).slice(-10))
+  if(cmd==='uniq'){let list=[];for(let x of rows(data(f==='-c'?1:0))){if(list.at(-1)?.x===x)list.at(-1).n++;else list.push({x,n:1})}return join(list.map(x=>(f==='-c'?x.n+' ':'')+x.x))}
+  if(cmd==='touch'){if(!files.has(path()))create(path());return ''}
+  if(cmd==='mkdir'){create(path(),'',true);return ''}
+  if(cmd==='cp'){let txt=read(f),p=norm(a[1]);if(files.has(p)&&get(p)===get(path()))fail('目标与源文件相同');save(p,txt);return ''}
+  if(cmd==='ln'){
+   const sym=f==='-s',source=a[+sym],p=norm(a[1+sym])
+   if(!source||files.has(p)||!get(parent(p)).dir||files.size>=96)fail('请检查源和目标位置')
+   if(sym)create(p,'',false,source)
+   else{let x=get(norm(source),false);if(x.dir)fail('不允许目录硬链接');files.set(p,x)}
+   return ''
+  }
+  if(cmd==='rm'){if(get(path(),false).dir)fail('练习只支持移除文件名');files.delete(path());return ''}
+  if(cmd==='umask'||cmd==='chmod'){
+   if(!f&&cmd==='umask')return '0'+oct(mask)+'\n'
+   if(!/^0?[0-7]{3}$/.test(f))fail('使用三位八进制权限')
+   if(cmd==='umask')mask=parseInt(f,8);else get(norm(a[1])).mode=parseInt(f,8)
+   return ''
+  }
+  fail('此教学命令未实现。输入 help 查看范围。')
+ }
+ function run(line){
+  if(!line.trim())return ''
+  if(line.length>400)fail('命令过长')
+  history.push(line);if(history.length>40)history.shift()
+  let ts=line.match(/"[^"]*"|'[^']*'|>>|>|\||[^\s"'|>]+/g)||[]
+  if((line.match(/"/g)||[]).length%2||(line.match(/'/g)||[]).length%2)fail('请检查引号配对')
+  const clean=t=>/^["']/.test(t)?t.slice(1,-1):t
+  let out='',target,op,ops=[],args=[]
+  let k=ts.findIndex(t=>t==='>'||t==='>>')
+  if(k>=0){if(k!==ts.length-2)fail('重定向只可放在末尾');target=norm(clean(ts[k+1]));op=ts[k];ts=ts.slice(0,k)}
+  for(let t of [...ts,'|']){
+   if(t!=='|'){args.push(clean(t));continue}
+   if(!args.length)fail('管道两侧都需要命令')
+   ops.push(args[0]);out=execute(args,out);args=[]
+   if(out.length>65536)fail('输出过长，请减少输入文件')
+  }
+  if(target){save(target,out,op==='>>');out=''}
+  return {out,ops,mask,entry,same}
+ }
+ return {run,files,get cwd(){return cwd},get mask(){return oct(mask)},refs}
+}
+
+ return virtualFS()
+}
+let pickedByte=-1,stage=0,focus=0,cursor=0,mode='demo',provided=null,imported=null,run=null,timer=null,tip=false,info='',win=false,output=[],commands=[],historyIndex=0,fs,term=false,previous=null
+const packet=()=>mode==='demo'?sample:mode==='board'?provided:imported
+const snap=()=>run.snaps[cursor],stop=()=>{clearInterval(timer);timer=null}
+const lines=rows=>rows.map(x=>x.text+'\n').join('')
+function writeSnapshot(){
+ for(const [name,body] of [['gateway.log',lines(snap().disk)],['remote.log',lines(snap().remote)],['journal.log',snap().journal.map(s=>s+'\n').join('')]]){
+  const key='/home/lab/'+name
+  fs.files.set(key,{id:810+['gateway.log','remote.log','journal.log'].indexOf(name),dir:false,mode:420,body,target:''})
+ }
+}
+function resetFS(){
+ fs=makeFS()
+ for(const name of ['events.log','services','report'])fs.files.delete('/home/lab/'+name)
+ output=['日志快照位于 /home/lab　·　输入 help 查看命令'];commands=[];historyIndex=0
+ writeSnapshot()
+}
+function recalc(){
+ stop();run=simulate(packet(),stage,choices);cursor=run.snaps.length-1
+ info='';win=false;resetFS()
+}
+function selectStage(n){
+ pickedByte=-1;stage=n;focus=Math.min(4,n);tip=false;term=n===5;recalc()
+}
+function open(n=0,pack=null){
+ if(pack&&packageOK(pack)){provided=pack;mode='board'}
+ if(root.hidden){
+  previous={focus:document.activeElement,body:document.body.style.overflow,blocked:[]}
+  if(isLinux){stopLinuxLab();closeDialog()}
+  else{previous.play=playing;playing=false;closeDialog()}
+  for(const node of document.querySelectorAll('body>header,body>main,#ws'))if(!node.inert){node.inert=true;previous.blocked.push(node)}
+  document.body.style.overflow='hidden';root.hidden=false
+ }
+ selectStage(n);render();root.scrollTop=0
+}
+function close(){
+ if(root.hidden)return
+ stop();root.hidden=true;root.innerHTML=''
+ document.body.style.overflow=previous.body
+ for(let q of previous.blocked)q.inert=false
+ if(!isLinux)playing=previous.play
+ previous.focus?.focus({preventScroll:true})
+}
+const current=()=>root.hidden?'':'g'+stage
+function status(){
+ const s=snap()
+ return titles[stage]+'　'+s.ms+' ms　'+s.phase+'\n已解析 '+s.parsed.length+' 条，落盘 '+s.disk.length+' 条，远端 '+s.remote.length+' 条。\n'+s.events.join('。')
+}
+function verify(){
+ stop();cursor=run.snaps.length-1;writeSnapshot()
+ const alerts=fs.files.get('/home/lab/alerts.log'),expected=lines(snap().disk.filter(r=>r.data[4]))
+ let msg=run.fault
+ if(!msg&&stage===5&&(!alerts||alerts.dir||alerts.target||alerts.body!==expected)){
+  term=true;msg='传输检查通过。请在终端将 gateway.log 的报警行筛选到 alerts.log。'
+ }
+ if(!msg){
+  solved.add(stage);remember();win=true
+  msg=stage===5?'交付通过。12 条记录逐条一致，已提取 '+snap().disk.filter(r=>r.data[4]).length+' 条报警。':'本关通过。12 条日志已落盘，接收端逐条确认。'
+ }
+ info=msg
+}
+
+const btn=(act,title,icon='',cls='',disabled=false)=>`<button type="button" data-gw="${act}" class="${cls}" ${disabled?'disabled':''}>${icon?ico(icon,16):''}${title}</button>`
+const select=(key,list,val,label)=>`<select data-gs="${key}" aria-label="${label}">${list.map(([n,s])=>`<option value="${n}" ${n===val?'selected':''}>${esc(s)}</option>`).join('')}</select>`
+const mono=x=>`<code>${esc(x)}</code>`
+const examples=['stty -F /dev/ttyUSB0 -a','tail journal.log','cat gateway.log','grep ALARM gateway.log > alerts.log','wc -l alerts.log']
+function command(input){
+ const line=input.trim()
+ if(!line)return
+ stop()
+ commands.push(line);if(commands.length>60)commands.shift();historyIndex=commands.length
+ output.push('lab:'+fs.cwd+' $ '+line)
+ const s=snap(),d=run.d
+ if(line==='clear')output=[]
+ else try{
+  let reply=''
+  if(line==='help')reply='调试　stty -F /dev/ttyUSB0 -a · journalctl -u cold-gateway · systemctl status cold-gateway\n日志　gateway.log 已持久化，remote.log 远端入库，journal.log 当前事件\n文本　cat · grep 字面文本 · head · tail · sort · uniq · wc -l · | · > · >>\n文件　ls -li · stat · pwd · cd · cp · touch · chmod · mkdir · history · clear\n上下键可查看本次历史。虚拟目录不访问真实设备。'
+  else if(line==='stty -F /dev/ttyUSB0 -a')reply='speed '+d.rate+' baud; cs8 -cstopb '+['-parenb','parenb -parodd','parenb parodd'][d.parity]+(d.raw?' -icanon -echo -ixon -icrnl':' icanon echo icrnl')
+  else if(line==='journalctl -u cold-gateway')reply=s.journal.join('\n')
+  else if(line==='systemctl status cold-gateway')reply='cold-gateway.service · '+(s.phase==='结束'?'inactive (exited)':'active (running)')+'\nRX '+s.ttyBytes+' B · synced '+s.disk.length+' · ACK '+s.acks
+  else{const r=fs.run(line);reply=r.out||''}
+  if(reply)output.push(reply.slice(0,5000).trimEnd())
+ }catch(e){output.push('提示　'+e.message)}
+ output=output.slice(-70)
+ if(info&&stage===5&&(!win||fs.files.get('/home/lab/alerts.log')?.body!==lines(run.end.disk.filter(r=>r.data[4])))){info='';win=false}
+ render();el('Command').focus({preventScroll:true})
+}
+function terminalHTML(){
+ return `<div class="gwConsole"><div class="gwFlex"><b>${ico('Terminal',16)}　Linux 虚拟终端</b><small>内存目录　/　${snap().ms} ms</small></div>
+ <pre id="gwOut" aria-live="polite">${esc(output.join('\n'))}</pre>
+ <form id="gwForm"><code>${esc(fs.cwd)} $</code><input id="gwCommand" aria-label="网关命令" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入 help 或从下方选择" maxlength="400"><button type="submit">执行 ↵</button></form></div>
+ <div class="gwHints">${examples.map((e,i)=>btn('example:'+i,mono(e))).join('')}</div>
+ <small>点命令可填入终端。切换工况、数据源或配置会重建虚拟目录，定位时间点只更新三份日志。</small>`
+}
+function timeline(s){
+ const seq=run.snaps,peak=Math.max(8,...seq.map(q=>q.queue.length))
+ const col=(q,i)=>{
+  const flag=q.phase==='掉电重启'?'掉电':q.phase==='结束'?'结束':q.phase==='补报'?'补报':q.events.some(e=>e.includes('ACK 丢失'))?'丢应答':q.events.some(e=>e.includes('坏帧'))?'坏帧':!q.online?'离线':''
+  return `<button type="button" class="${i===cursor?'sel ':''}${!q.online?'offline':''}" aria-label="第 ${i+1} 步，${q.phase}" title="${q.phase} / ${q.ms} ms" data-gw="time:${i}"><small class="${flag?'flag':''}">${flag||'·'}</small><span class="stems"><i style="height:${Math.max(3,q.queue.length*100/peak)}%"></i><i style="height:${Math.max(3,q.cache.length*100/peak)}%"></i></span><b>${q.queue.length}</b><small>${q.ms}</small></button>`
+ }
+ return `<div class="gwBar"><div class="gwFlex"><b>事件回放</b><small>${cursor+1} / ${seq.length}</small></div>
+ <div class="gwFlex">${btn('first','起点','RotateCcw','ghost')}${btn('prev','上步','ChevronLeft','ghost',!cursor)}${btn('play',timer?'暂停':'播放',timer?'Pause':'Play','green')}${btn('next','单步','StepForward','',cursor===seq.length-1)}${btn('end','末尾','','ghost')}</div></div>
+ <div class="gwStrip"><div class="gwTimes" style="grid-template-columns:repeat(${seq.length},minmax(32px,1fr))">${seq.map(col).join('')}</div></div>
+ <div class="gwLegend"><span>待发条数</span><span>未同步条数</span><small>横轴 ms　·　点列回看</small></div>
+ <div class="gwEvent"><b>${s.phase}　${s.ms} ms</b><span>${esc(s.events.join(' · '))}</span></div>`
+}
+function wire(s){
+ const p=packet(),frame=s.frame||run.snaps.slice(0,cursor+1).reverse().find(q=>q.frame).frame
+ const data=frame.map(x=>{
+  const a=Array.from({length:8},(_,n)=>(x>>n)&1)
+  return [0,...a,...(p.parity?[a.reduce((v,n)=>v^n,+(p.parity===2))]:[]),1]
+ })
+ const t=1e6/p.rate
+ const info=pickedByte<0?'点击字节查看发送位序　·　每位 '+t.toFixed(2)+' µs':('0x'+hex(frame[pickedByte])+'　起始 0　D0…7 '+data[pickedByte].slice(1,9).join(' ')+(p.parity?'　校验 '+data[pickedByte][9]:'')+'　停止 1')
+ return `<div class="gwWire"><span>TX</span>${data.map((bits,j)=>{
+  const path='M0 3'+bits.map((v,i)=>'V'+(v?3:21)+'H'+((i+1)*9)).join('')
+  return btn('byte:'+j,`<svg width="80" height="24" viewBox="0 0 ${bits.length*9} 24" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><b>${hex(frame[j])}</b>`,'',pickedByte===j?'sel':'')
+ }).join('')}</div><div class="gwWireText">${info}</div>`
+}
+function pipeline(s){
+ const list=[
+  ['Cable',s.ttyBytes,'B',packet().rate+' Bd'],
+  ['Cpu',s.parsed.length,'帧','拦截 '+s.corrupt+' 坏帧'],
+  ['Database',s.disk.length,'条','缓存 '+s.cache.length+' 条'],
+  ['Layers',s.queue.length,'条','峰值 '+s.high+' / '+run.d.capacity],
+  ['CheckCheck',s.remote.length,'条','确认 '+s.acks+' / 12']]
+ return `<div class="gwBoard"><div class="gwBar"><b><i class="gwDot"></i> ${esc(packet().name)}　·　12 帧</b><span>${s.online?'链路在线':'链路中断'}　/　${s.ms} ms</span></div>
+ <div class="gwFlow">${list.map(([k,v,u,t],i)=>`<button data-gw="node:${i}" type="button" class="${focus===i?'sel ':''}${i===3&&!s.online?'down':''}"><span>${ico(k,18)}${paths[i]}</span><b>${v} <em>${u}</em></b><small>${t}</small></button>`).join('')}</div>
+ ${focus<2?wire(s):''}<div class="gwExplain">${intro[focus]}</div></div>`
+}
+function inspect(s){
+ let r=s.frame||packet().frames.at(-1)
+ const names=['A5','序号','温度码','门状态','报警','校验和']
+ const info=[
+  s.ttyBytes+' B　·　发送 '+packet().rate+' / 接收 '+run.d.rate+' Bd',
+  '舍弃 '+s.junk+' B　·　拒绝坏帧 '+s.corrupt+' 次',
+  'fsync '+s.writes+' 次　·　掉电丢失 '+s.volatileLoss+' 条',
+  '队列溢出 '+s.overflow+' 条　·　超时重发 '+s.retries+' 次',
+  '重复写入 '+s.duplicates+' 条　·　去重 '+s.suppress+' 次　·　放弃 '+s.abandoned+' 次']
+ let body=''
+ if(focus<2){
+  const latest=s.frame?s:run.snaps.slice(0,cursor+1).reverse().find(q=>q.frame)
+  body=`<div class="gwByte">${r.map((x,i)=>`<div><small>${names[i]}</small><b>${hex(x)}</b></div>`).join('')}</div>
+  <p>${s.frame?'本帧':'最后一帧'} TX　${valid(r)?'校验通过':'协议异常，预期校验和 '+hex(sum(r))}</p>
+  <div class="gwRead">${latest.parts.map((v,i)=>'<b>read '+(i+1)+'</b>'+mono(dump(v))).join('')||'暂无可用字节'}</div>`
+ }else{
+  const logs=focus===2?s.disk:focus===3?s.queue:s.remote
+  body=`<div class="gwList">${logs.map(r=>`<div><b>${r.id}</b><span>${r.data[2]===255?'测温失联':(r.data[2]-40)+' °C'}</span><span>${r.data[3]?'门开':'门关'}</span><strong class="${r.data[4]?'alert':''}">${r.data[4]?'报警':'正常'}</strong></div>`).join('')||'<p>当前位置没有记录。</p>'}</div>`
+ }
+ return `<div class="gwBar"><b>${paths[focus]}明细</b><small>${info[focus]}</small></div>${body}`
+}
+function controls(){
+ const list=groups[stage]
+ return `<div class="gwPanel gwTask"><div class="gwBar"><h2>${pad(stage+1)}　${titles[stage]}</h2><small>${solved.has(stage)?'✓ 历史通过':'待验收'}</small></div>
+ <p>${guides[stage][0]}${guides[stage][1]}</p>
+ <div class="gwFields">${list.map(k=>`<label>${settings[k][0]} ${select(k,settings[k][1],choices[k],settings[k][0])}</label>`).join('')}</div>
+ ${stage===5?'':'<small>本关只改所列参数，其他环节使用正常配置。</small>'}
+ <div class="gwBar">${btn('check',stage===5?'交付验收':'验收本关','CheckCheck','green')}${btn('hint',tip?'收起':'提示','Lightbulb','ghost')}${btn('reset','还原','','ghost')}</div>
+ ${tip?'<div class="gwNote">'+guides[stage][2]+'</div>':''}
+ ${info?'<div class="gwNote '+(win?'pass':'issue')+'" role="status">'+esc(info)+'</div>':run.fault?'<p class="gwRisk">'+esc(run.fault)+'</p>':'<p class="gwOK">传输核对通过。'+(stage===5?'请完成报警日志筛选。':'可验收本关。')+'</p>'}
+ ${win&&stage<5?btn('stage:'+(stage+1),'下一关','ArrowRight','green'):''}
+ </div>`
+}
+function render(){
+ if(root.hidden)return
+ const s=snap(),old=document.activeElement,anchor=old?.dataset.gs||old?.dataset.gw
+ const text=el('Command')?.value||''
+ const opts=[['demo','参考帧 · 冷启动'],...(provided?[['board','当前终端 TX']]:[]),...(imported?[['import','导入的帧记录']]:[])]
+ root.innerHTML=`<div class="gwTop"><div class="gwBar">${btn('close',isLinux?'返回 Linux':'返回电路','ArrowLeft','ghost')}<span>网关联调　/　4.4</span><b>${ico('Award',16)}　已通过 ${solved.size} / 6</b></div></div>
+ <div class="gwBody">
+ <div class="gwBar"><div class="gwName"><small>STM32　→　LINUX</small><h1>冷链网关实验室</h1></div>
+ <div class="gwFlex">${select('src',opts,mode,'数据来源')}${btn('load','导入帧','FolderOpen')}${btn('save','导出帧','Download')}<input hidden id="gwFile" type="file" accept=".json,application/json"></div></div>
+ <div class="gwSteps">${titles.map((t,i)=>btn('stage:'+i,'<b>'+(solved.has(i)?'✓':pad(i+1))+'</b>'+t,'',i===stage?'sel':'')).join('')}</div>
+ <div class="gwLayout"><div class="gwMain">${pipeline(s)}<div class="gwPanel gwTime">${timeline(s)}</div>
+ <div class="gwPanel gwDetail"><div class="gwBar"><div class="gwFlex">${btn('detail','节点明细','Activity',term?'ghost':'on')}${btn('term','终端查日志','Terminal',term?'on':'ghost')}</div><div class="gwFlex">${btn('csv','轨迹 CSV','Download','ghost')}${btn('logs','调试记录','Download','ghost')}</div></div>
+ ${term?terminalHTML():inspect(s)}</div></div><div class="gwSide">${controls()}
+ <div class="gwPanel gwHelp"><h2>操作说明</h2><p>先看终点，再播放或单步追踪。点击深色区域的节点查看明细。验收按整段结果判断。</p><small>${isLinux?'在电路工坊的冷链终端点「Linux 网关」导出实际 TX 帧，在这里导入。':'选择当前终端 TX，使用上一页已写入的固件生成的字节。'}所有终端、网络与磁盘操作均为本地模拟。</small></div></div></div></div>`
+ if(el('Command')){el('Command').value=text;el('Out').scrollTop=el('Out').scrollHeight}
+ if(anchor)root.querySelector('[data-gw="'+anchor+'"],[data-gs="'+anchor+'"]')?.focus({preventScroll:true})
+ const cell=root.querySelector('.gwTimes .sel'),area=root.querySelector('.gwStrip')
+ if(cell&&area.scrollWidth>area.clientWidth)area.scrollLeft=cell.offsetLeft-area.offsetLeft-area.clientWidth/2+cell.clientWidth/2
+}
+
+function download(filename,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:filename.endsWith('csv')?'text/csv;charset=utf-8':filename.endsWith('txt')?'text/plain;charset=utf-8':'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function seek(i){
+ cursor=Math.max(0,Math.min(run.snaps.length-1,i));writeSnapshot()
+ if(cursor===run.snaps.length-1)stop()
+}
+function act(key){
+ const [k,n]=key.split(':'),i=Number(n)
+ if(k==='close')return close()
+ if(k==='load'){el('File').click();return}
+ if(k==='save')return download('冷链终端-TX帧.json',JSON.stringify(packet(),null,2))
+ if(k==='logs'){
+  const t=run.end,j=fs.files.get('/home/lab/alerts.log')
+  const ok=j&&!j.dir&&!j.target&&j.body===lines(t.disk.filter(r=>r.data[4]))
+  const answer=run.fault|| (stage===5&&!ok?'尚未正确筛选报警行':'核对通过')
+  const plain=['冷链网关联调　·　'+titles[stage],'数据源　'+packet().name,'全程结果　'+answer,
+   ...Object.keys(settings).map(k=>settings[k][0]+'　'+settings[k][1].find(([v])=>v===run.d[k])[1]),
+   '','gateway.log',lines(t.disk),'remote.log',lines(t.remote),'alerts.log',j?.body||'','journal.log',...t.journal]
+  return download('冷链网关-调试记录.txt','\ufeff'+plain.join('\n').replace(/\r?\n/g,'\r\n'))
+ }
+ if(k==='csv'){
+  const rows=run.snaps.map(s=>[s.ms,s.phase,+s.online,s.frame?dump(s.frame):'',s.ttyBytes,s.parsed.length,s.corrupt,s.cache.length,s.disk.length,s.volatileLoss,s.queue.length,s.overflow,s.retries,s.acks,s.remote.length,s.suppress].join(','))
+  return download('网关-回放轨迹.csv','\ufeffms,事件,在线,TX字节,接收字节,解析帧,拒绝坏帧,待同步,已落盘,掉电丢失,待发,队满丢弃,重试,确认,远端,去重\r\n'+rows.join('\r\n'))
+ }
+ if(k==='play'){
+  if(timer)stop()
+  else{
+   if(cursor===run.snaps.length-1)seek(0)
+   timer=setInterval(()=>{seek(cursor+1);render()},630)
+  }
+ }else stop()
+ if(k==='first')seek(0)
+ if(k==='prev')seek(cursor-1)
+ if(k==='next')seek(cursor+1)
+ if(k==='end')seek(run.snaps.length-1)
+ if(k==='time')seek(i)
+ if(k==='byte')pickedByte=pickedByte===i?-1:i
+ if(k==='node'){focus=i;term=false}
+ if(k==='term'||k==='detail')term=k==='term'
+ if(k==='stage'){selectStage(i);root.scrollTop=0}
+ if(k==='check')verify()
+ if(k==='hint')tip=!tip
+ if(k==='reset'){for(let key of groups[stage])choices[key]=initial[key];recalc();remember()}
+ if(k==='example'){el('Command').value=examples[i];el('Command').focus();return}
+ render()
+ if(k==='term'||(k==='check'&&term&&!run.fault&&!win))root.querySelector('.gwDetail').scrollIntoView({block:'nearest'})
+ if(k==='check'&&(!term||run.fault||win))root.querySelector('.gwTask').scrollIntoView({block:'nearest'})
+}
+root.addEventListener('click',ev=>{ev.stopPropagation();const t=ev.target.closest('[data-gw]');if(t)act(t.dataset.gw)})
+root.addEventListener('submit',ev=>{ev.preventDefault();ev.stopPropagation();const inp=el('Command'),str=inp.value;inp.value='';command(str)})
+root.addEventListener('input',ev=>ev.stopPropagation())
+root.addEventListener('change',async ev=>{
+ ev.stopPropagation()
+ const t=ev.target,key=t.dataset.gs
+ if(t.id==='gwFile'){
+  const f=t.files?.[0];if(!f)return
+  stop()
+  try{
+   if(f.size>32768)throw Error()
+   const v=JSON.parse(await f.text())
+   if(!t.isConnected)return
+   if(!packageOK(v))throw Error()
+   imported={type:v.type,version:1,name:v.name,rate:v.rate,parity:v.parity,frames:v.frames}
+   mode='import';recalc();info='已读取 12 帧，格式为 '+packet().rate+' Bd。'
+  }catch{win=false;info='请选择网关导出的 TX 帧 JSON 文件。原记录未更改。'}
+  render();return
+ }
+ if(!key)return
+ if(key==='src')mode=t.value
+ else{choices[key]=Number(t.value);remember()}
+ recalc();render()
+})
+root.addEventListener('focusin',ev=>{if(timer&&(ev.target.id==='gwCommand'||ev.target.matches('select'))){stop();const b=root.querySelector('[data-gw=play]');if(b)b.textContent='播放'}})
+root.addEventListener('keydown',ev=>{
+ ev.stopPropagation()
+ if(ev.target.id==='gwCommand'&&['ArrowUp','ArrowDown'].includes(ev.key)){
+  ev.preventDefault();historyIndex=Math.max(0,Math.min(commands.length,historyIndex+(ev.key==='ArrowUp'?-1:1)));ev.target.value=commands[historyIndex]||''
+ }
+})
+document.addEventListener('keydown',ev=>{
+ if(root.hidden||ev.target.id==='studyReader'||(root.contains(ev.target)&&ev.key!=='Escape'))return
+ ev.stopImmediatePropagation()
+ if(ev.key==='Escape'){ev.preventDefault();close()}
+},true)
+return {open,close,current,status}
+})()
+const launchBridge=n=>Gateway.open(n)
+function gatewayRoute(){
+ const m=location.hash.match(/^#gateway(?:-([1-6]))?$/)
+ if(m)launchBridge(+m[1]-1||0)
+ else Gateway.close()
+}
+addEventListener('hashchange',gatewayRoute)
+gatewayRoute()
+
 
 </script><script>
 (()=>{
@@ -852,6 +1512,47 @@ extendedLinux.forEach(([title,q,overview,action,risk,followup,a],i)=>{
  catalog.get('p'+i).links=['e'+i]
 })
 
+
+const gateGuides=[
+ ['串口已经有波形，read 为什么还在等',
+ '冷链终端每 10 ms 发一帧。每帧六个字节，8N1 包括一个起始位、八个数据位和一个停止位。115200 Bd 下连续发送只需约 521 µs。确认共地、接线与电平转换后，再检查网关的软件配置。',
+ 'Linux 的 TTY 驱动有行规程。ICANON 开启时通常等待行结束，二进制帧不保证包含换行符，特殊字节还可能被处理。原始模式通常关闭行编辑、回显和软件流控。实际程序还要按需求配置 VMIN 与 VTIME。',
+ '在终端执行 stty -F /dev/ttyUSB0 -a。检查 speed、cs8、-cstopb、-parenb 和 -icanon。面板里按数据源配置接收参数，观察 12 × 6 = 72 个有效字节。这里将不匹配简化为拒收，实物也可能收到乱码。',
+ '为什么设置正确的波特率仍读不到一帧？','波特率只规定每位持续时间。TTY 可以继续等换行，还可能等待指定字节数或超时。检查校验位、流控及读返回值。'],
+ ['一次 read 能读到完整一帧吗',
+ '串口交付有序字节流。发送端调用一次 write，接收端可能分成几次 read，也可能一次读到多个帧。接收函数必须保存尚未处理的尾部。',
+ '本例格式为 A5、序号、温度码、门状态、报警位、校验和。末字节应等于前五个字节求和后对 256 取余。找到 A5 后，若不足六字节就等待。长度够时验证字段与校验。若无效，仅跳过当前候选帧头，再次搜索。',
+ '选第 3 帧看 00 7F 噪声，选第 4 帧看损坏帧和紧随其后的正确帧。两次 read 共读到 12 字节，边界落在第 7 个字节处。修复后共接收 80 字节，解析 12 帧，拦截 1 个坏帧。',
+ '如果负载恰好含有 A5，要不要立即重启收帧？','不应直接丢弃前面的有效数据。先按长度与协议字段判断当前帧，只有校验失败或超时才重新找帧头。'],
+ ['write 返回后，掉电还能找回吗',
+ '普通缓冲写入通常先进入内核页缓存。返回成功说明内核已经接收数据，持久化还取决于写回、存储设备和同步规则。程序崩溃与整机掉电的影响也不同。',
+ '这里模拟向已存在的日志文件追加，fsync 成功后才把待同步记录移到持久区。第 5 条写完立即掉电。若每 4 条同步，第 5 条会丢失。若只在正常退出时同步，前 5 条都会丢失。实物可能有异步写回，此处固定采用最不利情况。',
+ '定位「掉电」前一拍，看已落盘与缓存各自的数量。切为每条同步，再对照 gateway.log 和 remote.log。同时观察同步次数。实际设计需要处理短写、EINTR、同步错误与介质寿命。',
+ '创建全新文件并改名后，只同步文件是否足够？','若要让新名字在崩溃后仍可见，还要考虑所在目录的同步。文件内容持久化和目录项持久化属于两个问题。'],
+ ['网络掉线七拍，为什么要八个槽位',
+ '接收、记录、发布可以按不同速度工作。网络不可用时，采样仍然继续。队列要有明确的容量、溢出策略和恢复策略。这里只在队列满时丢弃新消息，已存的本地日志不受影响。',
+ '输入速率 100 条每秒，第 3 到第 9 帧共 7 条无法发送。第 10 帧先入队，再处理本拍的发送，瞬间需要 8 个位置。恢复后每拍最多发 2 条，仍有新输入时净消化 1 条。采样结束后再清空剩余积压。',
+ '先选容量 4，找到第一次溢出并用命令查看 journal.log。换成 8，对照峰值与最终发送总数。验收工况的重启会用已同步且未确认的日志恢复队列，本练习假设恢复所需的确认索引可靠。',
+ '只要队列足够大，连接恢复后就一定能追平吗？','若长期平均发送能力不大于到达速率，持续输入期间就无法消化积压。还要算重试、限速和突发开销。'],
+ ['确认丢失后怎样避免重复入库',
+ '设备发出记录，接收端完成业务写入，但回程的确认丢失。发送端看到的是超时，无法直接判断对方是否已经处理。选择不重试可能丢数据，盲目重试又可能重复记账。',
+ '本练习使用会话 A 和本次会话内的六字节协议序号标识记录。重发时沿用同一标识。接收端在同一业务事务内判断唯一键并写入。即使识别出重复消息，也要重新返回成功确认。',
+ '第 4 次投递被接收后，应用层 ACK 丢失。先只开重发，观察 13 条远端记录。再启用去重，最终 12 条数据对应 12 个确认。这里的 ACK 是业务确认，不能把传输层的确认当成入库证明。',
+ '若每次重启序号都从零开始，如何避免误删合法消息？','加上设备标识与可区分的启动会话或持久化递增标识。单字节序号只有 256 种取值，长会话还需处理回绕。此处只模拟一个会话的 12 帧。'],
+ ['从串口到落盘，怎样交付一份可复查的日志',
+ '验收时同时注入短读、噪声、坏帧、掉电、断网和确认丢失。系统按时间顺序执行，每次重新配置均从第 1 帧重算。查看终点时可用完整日志核对，定位中间步骤则展示当前时刻的快照。',
+ 'gateway.log 保存已同步的原文，remote.log 保存接收端写入结果，journal.log 记录运行事件。先核对行数，再对照序号和每个字段。仅有相同的总行数不足以证明没有重复与遗漏。',
+ '在终点运行 grep ALARM gateway.log > alerts.log，再用 wc -l alerts.log 复核。ALARM 同时覆盖温度超限、门开和掉线保护。验收要求文件内容、顺序和换行一致。使用 > 覆盖旧结果，重复使用 >> 会累加行。',
+ '两端记录相符，是否能直接说明温度传感器工作正常？','不能。传输验收只证明有效帧按协议得到保存。温度码 FF 表示上游掉线，仍需回到整机联调检查传感器、上拉电阻和报警程序。']
+]
+gateGuides.forEach(([title,x,y,z,q,a],i)=>add('g'+i,title,'网关联调 · '+String(i+1).padStart(2,'0'),[['现场问题',x],['工作原理',y],['动手验证',z],['面试追问',q],['展开解答',a,'fold']],()=>launchBridge(i),['g'+((i+1)%6),...(subject==='Linux'?['p'+[4,4,7,5,5,3][i]]:['p'+[78,78,79,79,78,79][i]])]))
+const priorNow=now,priorText=liveText
+now=()=>Gateway.current()||priorNow()
+liveText=()=>Gateway.current()?Gateway.status():priorText()
+for(const x of catalog.values())if(x.go&&!x.id.startsWith('g')){
+ const prior=x.go
+ x.go=()=>{if(Gateway.current())Gateway.close();return prior()}
+}
 
 const host=document.createElement('div')
 host.id='studyReader'
