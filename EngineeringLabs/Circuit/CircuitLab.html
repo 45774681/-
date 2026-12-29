@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>电路工坊 3.3 · 交互式电路实验室</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>电路工坊 3.4 · 交互式电路实验室</title>
 <style>*{box-sizing:border-box} :root{--p:#6949f4;--deep:#5636df;--muted:#737989;--line:#e5e6ed;--ink:#202233;--lav:#f1eeff;--lib:clamp(210px,16.7vw,254px);--panel:clamp(292px,22.6vw,352px);--head:70px;--pad:22px}body{margin:0;background:white;font:14px/1.5 "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);height:100dvh;overflow:hidden;-webkit-font-smoothing:antialiased}svg{flex-shrink:0;vertical-align:middle}button,input,select,textarea{font:inherit;color:inherit}button,input,select{outline:0}button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:0;cursor:pointer;white-space:nowrap;font-weight:550;transition:background .14s,color .14s,border .14s,box-shadow .14s;border-radius:8px;user-select:none}button:hover{color:var(--p)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a593ff;outline-offset:2px}button:disabled{opacity:.32;cursor:default;pointer-events:none}input::placeholder{color:#999eab}input,select,textarea{min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:white}input[type=range]{accent-color:var(--p);padding:0;width:100%;cursor:pointer}h1,h2,h3,p{margin:0}h2{font-size:17px;display:flex;align-items:center;gap:9px;font-weight:700}h3{font-size:16px}p{line-height:1.8;color:#63687a}small,.muted{color:var(--muted);font-size:12px}b{font-weight:650}strong{font-weight:700}.ico{vertical-align:middle}.row,header,.headRight,nav,.brand,.tools,.search,.zoom,#stageTop,#stageBottom,#live,.flow,.line{display:flex;align-items:center}.row,.tools,#stageTop,#stageBottom{justify-content:space-between}.line{gap:9px}.sep{display:inline-block;width:1px;height:20px;background:var(--line);flex-shrink:0}.ghost{width:32px;height:32px;color:#686e82}.ghost:hover,.zoom button:hover{background:#f1effe;color:var(--p)}
 header{height:var(--head);border-bottom:1px solid var(--line);position:relative;z-index:3;padding:0 26px;justify-content:space-between}.brand{gap:11px;font-size:21px;font-weight:800;letter-spacing:.2px}.headRight{gap:20px}.headRight button{color:#4f5467}.headRight button:hover{color:var(--p)}#score,.xp{font:700 13px/1.2 Arial,sans-serif;color:#b36b07;background:#fff6df;border:1px solid #ffeaba;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:22px}#score svg,.xp svg{color:#f6a00a;fill:#ffcf59}nav{position:absolute;left:calc(50% + (var(--lib) - var(--panel)) / 2);transform:translateX(-50%);height:100%;gap:34px}nav button{height:100%;color:#646979;font-size:15px;position:relative;border-radius:0;gap:9px;font-weight:600;padding:0 7px}nav button.on{color:var(--p)}nav button.on:after{content:"";height:3px;border-radius:3px 3px 0 0;background:var(--p);position:absolute;inset:auto 0 -1px}
 main{height:calc(100dvh - var(--head));display:grid;grid-template-columns:var(--lib) minmax(0,1fr) var(--panel)}aside{background:white;min-height:0}#library{border-right:1px solid var(--line);display:flex;flex-direction:column}#panel{border-left:1px solid var(--line);overflow:auto}*{scrollbar-width:thin;scrollbar-color:#dedfe8 transparent}.libtop{padding:16px 17px 6px}.libtop h2 svg{color:var(--p)}.libtop .ghost{margin-right:-4px}.search{background:#f6f7fa;gap:9px;margin-top:14px;padding:0 11px;height:38px;border:1px solid #eff0f5;border-radius:9px;color:#888e9d}.search input{border:0;padding:0;background:none;outline:0;width:100%;color:var(--ink);font-size:13px}.search:focus-within{border-color:#9f8aff}#shelves{overflow:auto;flex:1;padding:0 16px 28px}.group{justify-content:space-between;height:46px;width:100%;font-size:13px;color:#515668;font-weight:650}.group svg{color:#8e93a1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:4px}.tile{padding:8px 1px 9px;flex-direction:column;font-weight:500;font-size:12px;color:#3f4454;border:1px solid #e8e9ef;background:linear-gradient(#fdfdfe,#f8f9fc);gap:4px;border-radius:10px;cursor:grab;touch-action:pan-y}.tile:hover{border-color:#ac9cff;color:var(--deep);background:#f6f4ff;box-shadow:0 2px 7px #3a23880c}.tile:active{cursor:grabbing}.thumb{height:50px;width:100%;max-width:82px;overflow:visible}.thumb .glow{opacity:.6}.thumb .device{filter:drop-shadow(0 4px 3px #16214e24)}
@@ -309,6 +309,88 @@ header .headRight .bookLink:hover,.caseBtn:hover{background:#e5e0ff}
 @media(max-width:875px){#ws .wmobile{display:flex;align-items:center;justify-content:space-between;border-radius:9px;background:#152239;padding:7px 10px;color:#87ffd1;font:16px monospace}#ws .wmobile button{min-height:28px;padding:4px 8px}}
 @media(max-width:650px){#ws .pcb{min-width:0}#ws .pcb text{font-size:17px}#ws .wtitle .wrow select{font-size:12px}}
 @media(max-width:370px){#ws .wframes button{white-space:normal}#ws .wstrips{grid-template-columns:1fr}#ws .wchallenge{align-items:start;flex-direction:column}}
+#ws .ccLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(318px,31%);gap:16px;align-items:start}
+#ws .ccSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#ws .ccSteps button{background:white;border-color:#dde2ef;min-height:44px;padding:6px;font-weight:650}
+#ws .ccSteps button b{font:600 11px/22px monospace;color:#757e91;background:#f3f4f9;border-radius:6px;width:23px}
+#ws .ccSteps button.green b{background:#dff8f0;color:#107657}
+#ws .ccSteps button.current{background:#6543df;color:white;border-color:#6543df}
+#ws .ccSteps button.current b{color:white;background:#ffffff26}
+#ws .ccSteps button:hover{border-color:#8066e9}
+#ws .ccSurface{border-radius:12px;overflow:hidden;background:#101f33}
+#ws .ccMeter{display:flex;align-items:center;gap:13px;padding:12px 16px;border-bottom:1px solid #263f58;background:#152a41;color:#8df7d2}
+#ws .ccMeter select{background:#203b56;color:#ffdc8c;border:1px solid #365576;font:700 14px monospace}
+#ws .ccMeter span{color:#a1bbd1;font-size:12px}
+#ws .ccMeter output{line-height:1.1;font-size:24px;letter-spacing:1px}
+#ws .ccMeter strong{color:#a5bdd8;font:14px monospace;margin-left:auto}
+#ws .ccMap{display:block;width:100%;font:600 13px ui-monospace,monospace;text-anchor:middle}
+#ws .ccMap [data-w]{cursor:pointer;outline:none}
+#ws .ccMap [data-w]:hover,#ws .ccMap [data-w]:focus-visible{filter:drop-shadow(0 0 5px #81d4fe) brightness(1.3)}
+@keyframes ccPath{to{stroke-dashoffset:-20}}
+#ws .ccPulse{animation:ccPath 1s linear infinite}
+@media(prefers-reduced-motion:reduce){#ws .ccPulse{animation:none}}
+#ws .ccChip{display:inline-block;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:650;white-space:nowrap}
+#ws .ccChip.good{background:#e0f8ef;color:#0c715e}
+#ws .ccChip.bad{background:#fff0de;color:#a35721}
+#ws .ccConfig{gap:12px}
+#ws .ccNumbers{background:#f5f7fb;border:1px solid #e7ebf3;border-radius:11px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+#ws .ccNumbers b{display:block;color:#243454;font:650 15px/1.5 monospace;overflow-wrap:anywhere}
+#ws .ccNumbers b.pass{color:#067956}
+#ws .ccNumbers b.fail,#ws .ccError{color:#c84e35;overflow-wrap:anywhere}
+#ws .ccSet{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:13px}
+#ws .ccSet select{min-width:106px;max-width:65%;color:#403193;background:#faf9ff}
+#ws .ccJump button{flex:auto;font-size:12px;background:#f5f7fd;border-color:#e6eaf4;padding:5px 9px;color:#4a5370}
+#ws .ccJump button:hover{color:var(--v);background:#f0ebff}
+#ws .ccEdit{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#ws .ccEdit textarea,#ws .ccEdit pre{background:#101f33;color:#aaf8df;border-radius:9px;border:0;padding:12px;font:13px/1.65 ui-monospace,monospace;tab-size:2;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#ws .ccEdit pre{font-size:12px;max-height:340px;overflow:auto}
+#ws .ccEdit summary{cursor:pointer;font-size:13px;color:#6356ba}
+#ws .ccTimeline{overflow:auto}
+#ws .ccMatrix{display:grid;grid-template-columns:50px repeat(12,minmax(0,1fr));align-items:center;gap:3px;min-width:435px}
+#ws .ccMatrix label{font-size:12px;color:#6f7689}
+#ws .ccMatrix button{background:#f7f8fc;color:#6c7489;font:12px/1.2 monospace;min-height:24px;padding:2px 0;border-color:transparent;border-radius:4px}
+#ws .ccMatrix button.one{background:#d1f2e9;color:#136954}
+#ws .ccMatrix button.error{background:#ffe7de;color:#b73d1a}
+#ws .ccMatrix button.deg{background:#e6efff;color:#395d9f}
+#ws .ccMatrix button.picked{border-color:#6b4bef;box-shadow:inset 0 0 0 .5px #6b4bef}
+#ws .ccMatrix button:hover{border-color:var(--v)}
+#ws .ccBytes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:9px 0;gap:4px}
+#ws .ccBytes div{background:#f6f7fc;border-radius:7px;padding:6px;text-align:center}
+#ws .ccBytes b{display:block;font:600 16px monospace;color:#324777}
+#ws .ccTests{display:grid;gap:7px}
+#ws .ccTests button{display:flex;width:100%;gap:5px;padding:10px}
+#ws .ccTests button>span:first-child{margin-right:auto}
+#ws .ccRead p{overflow-wrap:anywhere}
+@media(max-width:1000px){#ws .wtabs button{padding:8px 10px;font-size:13px}#ws .ccLayout{gap:10px;grid-template-columns:minmax(0,1fr) 301px}#ws .ccLayout .wcard{padding:13px}}
+@media(max-width:875px){
+ #ws .ccLayout{grid-template-columns:minmax(0,1fr)}
+ #ws .ccLayout>.wcol{display:contents}
+ #ws .ccBoard{order:0}
+ #ws .ccConfig{order:1}
+ #ws .ccPlayback{order:2}
+ #ws .ccRead{order:3}
+ #ws .ccSteps button{font-size:12px}
+ #ws .ccSteps button b{display:none}
+}
+@media(max-width:725px){#ws .wtabs button{padding:6px 5px}#ws .wtabs button svg{display:none}}
+@media(max-width:650px){
+ #ws .wtabs button{font-size:clamp(10px,3vw,12px);padding:5px 2px;gap:0}
+ #ws .ccSteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #ws .ccSteps button{min-height:32px;padding:3px}
+ #ws .ccSteps button b{display:block}
+ #ws .ccMeter{gap:7px;padding:8px}
+ #ws .ccMeter output{font-size:17px;letter-spacing:0}
+ #ws .ccMeter strong,#ws .ccMeter span{font-size:10px}
+ #ws .ccMeter select{padding:4px;font-size:12px}
+ #ws .ccMap text{font-size:16px}
+ #ws .ccLayout .wcard{padding:10px;gap:10px}
+ #ws .ccJump button{padding:4px;font-size:11px;min-height:30px}
+ #ws .ccJump button svg{display:none}
+ #ws .ccBytes div{padding:4px 0}
+}
+@media(max-width:360px){#ws .ccMeter strong{display:none}#ws .ccMeter output{font-size:15px}#ws .ccConfig .wrow button{font-size:11px;padding:5px 6px}#ws .whead>button{padding:3px}}
+
+#ws .ccFiles{border-top:1px solid var(--wsline);padding-top:10px}#ws .ccFiles summary{cursor:pointer;color:#5440bc;font-size:13px;font-weight:650}#ws .ccFiles>*+*{margin-top:10px}#ws .ccFiles small{display:block}
 </style></head><body><div id="artDefs"></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="12" fill="#6949f8"/><path d="M5 23H12L22 7L19 18H31L18 34L21 23H16" stroke="#fff" stroke-linejoin="round" stroke-width="2.3" fill="white"/><circle cx="7" cy="23" r="2.6" fill="white"/><path d="M29 18H34" stroke="white" stroke-width="2.5"/><circle cx="33" cy="18" r="2.5" fill="white"/></svg>电路工坊</div><nav id="courses"></nav><div class="headRight"><button class="bookLink" data-a="books"><i data-icon="BookOpen"></i>图书馆</button><button id="score" data-a="awards"></button><i class="sep"></i><button data-a="files" title="保存、导入或导出电路"><i data-icon="FolderOpen"></i><span>我的电路</span></button><button data-a="help" title="操作指南"><i data-icon="CircleHelp"></i></button></div></header>
 <main>
@@ -3627,7 +3709,7 @@ function proAction(k,n){
 }
 
 const Workshop=(()=>{
-const root=$('ws'),tabs=[['维修挑战','Wrench'],['STM32 透视','Cpu'],['四通道仪器','Activity']],routes=['repair','power','lines','registers','exti','dma','instruments','uart','i2c'],bookStart=chapters.length
+const root=$('ws'),tabs=[['维修挑战','Wrench'],['STM32 透视','Cpu'],['四通道仪器','Activity'],['整机联调','CircuitBoard']],routes=['repair','power','lines','registers','exti','dma','instruments','uart','i2c','coldchain','cold-filter','cold-i2c','cold-code','cold-uart','cold-test'],bookStart=chapters.length
 let section=0,prior=false,auto=0,stats=readStore('workshop42',{jobs:0,high:0,done:[]})
 stats.scope??=[]
 const save=()=>saveStore('workshop42',stats)
@@ -3649,30 +3731,31 @@ function open(route){
  }
  const n=routes.indexOf(route)
  if(n>=0){
-  section=Math.floor(n/3)
+  section=Math.min(3,Math.floor(n/3))
+  if(section===3)Cold.visit(n-9)
   if(section===0){job.topic=n;if(n)job.pin=n===1?3:7}
   if(section===1&&reg.mode!==n-3)reg=startReg(n-3)
   if(section===2)chooseSource(['demo','uart','i2c'][n-6])
  }
- root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><strong>LAB　4.2</strong></div><div id="wbody"></div>`
+ root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><strong>LAB　4.3</strong></div><div id="wbody"></div>`
  render();root.scrollTop=0
 }
 function render(){
  if(root.hidden)return
  const scroll=root.querySelector('.pcbScroll')?.scrollLeft||0,el=document.activeElement,anchor=el?.dataset.w||el?.dataset.s
  root.querySelectorAll('.wtabs button').forEach((o,i)=>{o.classList.toggle('sel',section===i);o.setAttribute('aria-pressed',section===i)})
- $('wbody').innerHTML=[repairUI,regUI,instrumentUI][section]()
+ $('wbody').innerHTML=[repairUI,regUI,instrumentUI,Cold.ui][section]()
  if(section===2)drawScope()
  if(scroll&&root.querySelector('.pcbScroll'))root.querySelector('.pcbScroll').scrollLeft=scroll
  if(anchor)root.querySelector('[data-w="'+anchor+'"],[data-s="'+anchor+'"]')?.focus({preventScroll:true})
 }
 function article(){
  if(root.hidden)return ''
- const n=section===0?job.topic:section===1?3+reg.mode:6+({uart:1,i2c:2}[scopeState.kind]||0)
+ const n=section===3?9+Cold.stage():section===0?job.topic:section===1?3+reg.mode:6+({uart:1,i2c:2}[scopeState.kind]||0)
  return 'p'+(bookStart+n)
 }
 function status(){
- return section===0?(job.on?'已上电':'已断电')+' · '+testPads[job.pin][0]+'　'+readout()+'\n'+job.note:section===1?reg.note:scopeStatus()
+ return section===3?Cold.status():section===0?(job.on?'已上电':'已断电')+' · '+testPads[job.pin][0]+'　'+readout()+'\n'+job.note:section===1?reg.note:scopeStatus()
 }
 
 // Faults are composable. Rails enable their consumers in electrical order.
@@ -3972,8 +4055,416 @@ function regAction(k,arg,v){
  if(k==='trace'){chooseSource('trace');section=2;root.scrollTop=0}
 }
 
+// The cold-chain node shares the main teaching VM and protocol analyzers.
+const Cold=(()=>{
+const stages=['稳压供电','门磁滤波','I²C 测温','报警固件','串口上报','整机验收']
+const fields={
+ l:['L1 · 功率电感','µH',[10,22,33,47]],cap:['C1 · 输出电容','µF',[10,22,47,100]],
+ r:['R1 · 串联电阻','kΩ',[1,2.2,4.7,10,22]],c:['C2 · 滤波电容','nF',[10,22,47,100,220]],
+ pull:['R2 / R3 · 上拉','kΩ',[.68,1,1.5,2.2,4.7,10]],hz:['I²C 时钟','kHz',[100,400]],addr:['从机地址','',[0x48,0x49,0x4A]],
+ baud:['USART2 波特率','Bd',[9600,57600,115200]],parity:['校验方式','',[0,1,2]],sum:['末字节','',[0,1,2]]}
+const initial='hot = raw >= 48;\nalarm = hot;',solution='if (raw >= 48) hot = 1;\nif (raw >= 0 && raw <= 46) hot = 0;\nalarm = hot || door || raw < 0;'
+const defaults={l:10,cap:10,r:1,c:22,pull:4.7,hz:400,addr:0x49,baud:9600,parity:0,sum:0,code:initial}
+const tests=[
+ ['日常开门',12,0.26,100,[4,4,4,5,5,6,7,7,6,5,4,4],[2,3,4,8],[]],
+ ['高压重载',14.4,0.4,180,[5,6,7,8,9,8,7,7,6,5,8,6],[1,5,9],[]],
+ ['冷启动与失联',9,.32,220,[-20,-18,4,7,8,7,7,6,6,5,4,3],[3,5,10],[1,2,5,8,9]]
+].map(([name,vin,jump,pf,ts,door,lost])=>({name,vin,jump,pf,events:ts.map((t,i)=>[t,+door.includes(i),+!lost.includes(i)])}))
+const saved=readStore('cold43',{})||{},cfg={...defaults}
+for(let k of Object.keys(fields))if(fields[k][2].includes(saved.cfg?.[k]))cfg[k]=saved.cfg[k]
+if(typeof saved.cfg?.code==='string')cfg.code=saved.cfg.code.slice(0,900)
+let priorProject=null,fileNotice='',filesOpen=false
+let stage=0,index=0,pos=0,probe=2,help=false,answer=false,review=false,feedback='',dry=false,lastReport='',draftCode=cfg.code,saveOK=true
+let badges=Array.isArray(saved.badges)?saved.badges.filter(i=>Number.isInteger(i)&&i>=0&&i<6):[]
+let custom=copy(tests[0]);custom.name='自由工况'
+const validEvents=x=>Array.isArray(x)&&x.length===12&&x.every(e=>Array.isArray(e)&&e.length===3&&Number.isInteger(e[0])&&e[0]>=-40&&e[0]<=100&&[0,1].includes(e[1])&&[0,1].includes(e[2]))
+if(validEvents(saved.events))custom.events=saved.events
+const all=[...tests,custom],storeCold=()=>{saveOK=saveStore('cold43',{cfg,badges,events:custom.events})}
+const pretty=(x,d=2)=>Number(x.toFixed(d)),byte=x=>hex(x).slice(2),bytes=x=>x.map(byte).join(' '),sum8=list=>list.reduce((a,b)=>(a+b)&255,0)
+const labels=['VIN','SW','5V','3V3','门磁','PA0','SDA','SCL','PA8','TX']
+const partNotes=[
+ 'J1 输入电源。不同工况由 9～14.4 V 供电。输入电流由负载功率和降压效率决定。',
+ 'U1 开关节点在 VIN 与地之间切换。400 kHz、连续导通的理想占空比约为 5/VIN。这里显示开关周期均值。',
+ 'L1 限制电感电流变化，C1 在负载突增后短暂供电。点击电源波形，对比阶跃前后的纹波和最低点。',
+ 'U2 给 MCU 与传感器供电。压差预算为 0.3 V，5 V 母线偏低时先检查输入谷值。',
+ '门磁接口经缓冲电路输出 0.4 V 或 2.8 V，上面叠加了 20 kHz 干扰。这里显示采样时刻的电压。',
+ 'R1 与 C2 构成低通，输出送 PA0。开门时使用 12 位 ADC 的半量程作为判断门限。',
+ 'SDA 是开漏双向数据线。R2 决定高电平建立速度与拉低时电流，这里读空闲电压。',
+ 'SCL 由主机提供时钟，R3 帮它回到高电平。两根总线的上拉值联动，空闲时都应为高。',
+ 'PA8 通过 330 Ω 驱动红色报警指示灯。按正向压降 2 V 估算电流，门开、过温或测温失败时点亮。',
+ 'PA2 连接 USB 转串口接收端。直流档看空闲高电平，查看帧内容请点「解码 TX」。'
+]
+const explain=[
+ ['保证 5 V 母线在负载跳变时仍能稳压。','所有工况的电感纹波 ≤ 0.40 A，母线谷值 ≥ 4.75 V，LDO 输出 ≥ 3.25 V。','先按最高输入选择 L1，再增加 C1。电感抑制周期纹波，输出电容承担控制环反应前的负载缺口。','试试 L1 = 22 µH、C1 = 47 µF。14.4 V 时纹波约 0.371 A，0.4 A 阶跃时谷值约 4.85 V。'],
+ ['滤掉门磁线上的干扰，保留快速开门信号。','20 kHz 幅值比 ≤ 2.5%，阶跃误差降至 1% 所需时间 ≤ 4 ms。','增加 RC 可以压制高频，但同时拖慢阶跃。让时间常数落在约 318～869 µs 之间。','R1 = 4.7 kΩ、C2 = 100 nF，τ 为 470 µs。对比滤波前后，并在 4 ms 采样处查看残差。'],
+ ['在长线和短线工况下读到温度传感器。','7 位地址正确，一次读取 ≤ 200 µs，满足对应上升时间限制且低电平电流 ≤ 3 mA。','地址字节 0x90 的最低位是写位。按最长总线 220 pF 计算 Rp 上限，再用 2.9 V / 3 mA 求下限。','设 0x48、400 kHz、1.5 kΩ。220 pF 下 tr 约 280 ns。传感器失联时收到地址 NACK 属于预期行为。'],
+ ['在报警和恢复边界保留状态，失联立即告警。','温度 ≥ 8 °C 置位，≤ 6 °C 复位，7 °C 或失联保持热状态。开门或失联独立强制报警。','raw 为温度加 40，失联单独返回 −1。不能让 −1 意外清除已有的热状态。','用两个 if 修改 hot，仅在有效低温时清零。alarm 由 hot、door 或 raw < 0 三者决定。'],
+ ['让接收端收到顺序正确、可验证的帧。','网关使用 115200 Bd、8N1。末字节为前五个字节之和的低 8 位，温度无效时发送 FF。','先检查串口格式，再看上报帧。确认 A5 帧头是否也参与求和，别忘了超过 255 后回绕。','选择 115200、无校验、整帧前五字节求和。以 4 °C、关门、无报警为例，首帧应为 A5 00 2C 00 00 D1。'],
+ ['完成整机交付，检查每个采样时刻。','一次通过 3 组标准工况，共 36 帧。自由工况可以复现实测输入，不参与正式验收。','点失败条目跳到首个出错位置。区分电气故障、通信失联、状态机逻辑和接收端格式。','按左至右依次修复前五项。重点复查 7 °C 的报警保持、失联与恢复后的状态，再运行全部验收。']
+]
+// Worst valley of an ideal CCM buck plus triangular ripple, ESR and finite response time.
+function physics(p,d){
+ const duty=5/p.vin,di=(p.vin-5)*duty/(.4*d.l),ripple=di*(.04+1/(8*.4*d.cap))
+ const sag=p.jump*(.04+15/d.cap),valley=5-ripple/2-sag,vdd=clamp(valley-.3,0,3.3)
+ const tau=d.r*d.c,w=2*Math.PI*.02*tau,gain=1/Math.hypot(1,w),settle=Math.log(100)*tau/1000
+ const tr=.8473*d.pull*p.pf,sink=2.9/d.pull,limit=d.hz===400?300:1000,time=39000/d.hz
+ return {duty,di,ripple,sag,valley,vdd,tau,w,gain,settle,tr,sink,limit,time,edge:tr<=limit&&sink<=3,
+  supply:di<=.4&&valley>=4.75&&vdd>=3.25,filter:gain<=.025&&settle<=4}
+}
+function doorAt(start,end,t,a){
+ const sine=Math.sin(2*Math.PI*.02*t+Math.PI/2)
+ const noise=.35*a.gain*Math.sin(2*Math.PI*.02*t+Math.PI/2-Math.atan(a.w))
+ return [end+.35*sine,end+(start-end)*Math.exp(-t/a.tau)+noise]
+}
+function controlSource(d){
+ return `void setup() {
+  pinMode(PA8, OUTPUT);
+  pinMode(PA0, INPUT_ANALOG);
+  i2cBegin(${d.hz*1000});
+  uartBegin(${d.baud}, ${d.parity});
+  int hot = 0;
+  int seq = 0;
+}
+void loop() {
+  int raw = i2cRead(${hex(d.addr)}, 0);
+  int door = analogRead(PA0) >= 2048;
+  int alarm = 0;
+${d.code.split('\n').map(x=>'  '+x).join('\n')}
+  digitalWrite(PA8, alarm);
+  int temp = raw;
+  if (raw < 0) temp = 255;
+  uartWrite(0xA5);
+  uartWrite(seq);
+  uartWrite(temp);
+  uartWrite(door);
+  uartWrite(alarm);
+  uartWrite(${['0','(seq + temp + door + alarm) % 256','(165 + seq + temp + door + alarm) % 256'][d.sum]});
+  seq = (seq + 1) % 256;
+}`
+}
+function run(p,d=cfg){
+ const a=physics(p,d),vm=compile(controlSource(d),{t:'MCU'}),rows=[]
+ let stored=.4,memory=0
+ for(let i=0;i<p.events.length;i++){
+  const [t,door,ok]=p.events[i],end=door?2.8:.4,start=stored
+  const [unfiltered,pa]=doorAt(start,end,4000,a)
+  stored=end+(start-end)*Math.exp(-10000/a.tau)
+  if(ok&&t>=8)memory=1
+  if(ok&&t<=6)memory=0
+  const target=+(memory||door||!ok),raw=ok?t+40:-1
+  const actual=ok&&d.addr===72&&a.edge&&a.time<=200&&a.vdd>=3?raw:-1
+  let tx=[],count=0
+  vm.link={transfer:(m,addr,r)=>{count++;return addr===72&&r===0?actual:-1},transmit:v=>tx.push(v&255)}
+  if(a.vdd>=3)runVM(vm,(i*10+4)/1000,[pa,0,0,0,0,0,0,0])
+  const alarm=+!!vm.out[4],rx=tx.map(v=>uartPacket(v,d.baud,d.parity,115200,0))
+  const parsed=rx.map(q=>q.got),sync=rx.length===6&&rx.every(q=>q.ok)&&d.baud===115200&&d.parity===0
+  const received=sync&&parsed[0]===165&&parsed[1]===i&&parsed[5]===sum8(parsed.slice(0,5))
+  const link=count===1&&actual===raw,logic=!vm.error&&link&&vm.adc!==null&&vm.vars.door===door&&vm.vars.hot===memory&&alarm===target
+  const pass=logic&&received&&parsed[2]===(ok?raw:255)&&parsed[3]===door&&parsed[4]===target
+  rows.push({i,t,door,ok,start,end,pa,unfiltered,alarm,tx,parsed,received,sync,raw,actual,target,memory,adc:vm.adc,hot:vm.vars.hot,link,logic,pass})
+ }
+ const checks=[a.supply,a.filter,a.edge&&a.time<=200&&d.addr===72,rows.every(r=>r.logic),rows.every(r=>r.pass)]
+ const good=checks.every(Boolean)&&!vm.error
+ return {a,rows,good,checks:[...checks,good],error:vm.error||''}
+}
+let results=[],checked=[]
+function recalc(){results=all.map(p=>run(p));checked=stages.map((_,i)=>results.slice(0,3).every(r=>r.checks[i]))}
+recalc()
+const current=()=>results[index],row=()=>current().rows[pos],profile=()=>all[index]
+function symptom(i,res=current(),r=row()){
+ const a=res.a
+ if(i===0)return a.di>.4?'电感电流变化过大。放大 L1 再测。':a.valley<4.75?'负载跳变时 5 V 跌得过低，检查 C1。':'供电满足要求。'
+ if(i===1)return a.gain>.025?'20 kHz 噪声超标。增大 RC 时间常数。':a.settle>4?'输出稳定得太慢。减小 RC 时间常数。':'衰减和稳定时间都达标。'
+ if(i===2)return a.sink>3?'拉低电流超标，上拉电阻过小。':a.tr>a.limit?'上升时间超过 '+a.limit+' ns，减小上拉电阻。':a.time>200?'读取耗时超过 200 µs，检查时钟。':cfg.addr!==72?'地址未应答，请使用 7 位地址。':'时序与地址正确。'
+ if(res.error)return '程序错误　'+res.error
+ if(!r.link)return '没有读到预期值，请先检查 I²C 配置。'
+ if(!r.logic)return '第 '+(r.i+1)+' 帧应为 hot = '+r.memory+'、alarm = '+r.target+'。请核对保持条件和门磁输入。'
+ if(!r.sync)return '接收器不同步，检查发送速率、校验位和帧长。'
+ if(!r.received)return '帧头、序号或校验不通过。末字节应为 '+hex(sum8(r.tx.slice(0,5)))+'。'
+ return r.pass?'本帧通过。':'网关字段不符，请检查温度、门磁和告警字段。'
+}
+function visit(n){stage=n;probe=[2,5,6,8,9,2][stage];help=answer=false;feedback='';stop()}
+function assess(final){
+ const k=final?5:stage,pass=checked[k]
+ if(pass){
+  for(const i of final?[0,1,2,3,4,5]:[k])if(!badges.includes(i))badges.push(i)
+  feedback=final?'验收通过。三组工况共 36 帧均已送达，报警与恢复逻辑正确。':'本项通过全部三组工况。'
+  if(final){review=true;stage=5;lastReport=report(true)}
+  storeCold()
+ }else{
+  const fail=final?checked.findIndex(x=>!x):k
+  index=results.slice(0,3).findIndex(x=>!x.checks[fail])
+  pos=Math.max(0,current().rows.findIndex(r=>fail===3?!r.logic:!r.pass))
+  if(final)visit(fail)
+  feedback=profile().name+'　'+symptom(fail)
+  if(final)lastReport=report(false)
+ }
+}
+function report(ok){
+ return ['冷链监测终端　'+(ok?'通过':'未通过'),'三组工况 · 36 个采样时刻','',
+ ...Object.keys(fields).map(k=>fields[k][0]+'　'+option(k,cfg[k])),'',
+ ...tests.flatMap((p,i)=>{let r=results[i];return [p.name+'　'+(r.good?'通过':'未通过'),
+  '5V 谷值 '+pretty(r.a.valley,3)+' V　电感纹波 '+pretty(r.a.di,3)+' A　上升时间 '+pretty(r.a.tr,1)+' ns',
+  ...r.rows.map(q=>[q.i*10+4+' ms',q.t+' °C',q.door?'开门':'关门',q.ok?'在线':'失联','应报警 '+q.target,'实际 '+q.alarm,bytes(q.tx),q.pass?'通过':'未通过'].join('　'))]}),
+  '','教学固件',controlSource(cfg),'','教学模型。电源按连续导通与负载阶跃估计，串行时序按位重建，不可直接用于量产。'].join('\r\n')
+}
+function option(k,v){return k==='addr'?hex(v):k==='parity'?['无校验','偶校验','奇校验'][v]:k==='sum'?['固定发 00','不含帧头求和','前五字节求和取低 8 位'][v]:v+' '+fields[k][1]}
+function dmm(){
+ const a=current().a,r=row()
+ return [profile().vin,5,a.valley,a.vdd,r.unfiltered,r.pa,a.vdd,a.vdd,r.alarm?a.vdd:0,a.vdd][probe]
+}
+function status(){
+ const r=row()
+ return profile().name+' · '+(r.i*10+4)+' ms　'+labels[probe]+'　'+pretty(dmm(),3)+' V\n'+(feedback||explain[stage][0])
+}
+function scopeSetup(s){
+ const a=current().a,r=row(),p=profile()
+ s.th=1.65;s.err=''
+ if(s.src==='coldPower'){
+  setChannels(['SW','5V','3V3','电感电流'])
+  s.dt=.05e-6;s.info='40 µs 窗口，10 µs 处负载跳升。开关节点与电感为连续导通近似，5 V 纹波按三角波估算。CH4 显示电感电流。'
+  s.channels.forEach((c,i)=>{c.scale=[10,.1,2,500][i];c.offset=[2.45,.7,-1.48,-3.65][i]})
+  s.channels[1].ac=true;s.channels[3].unit='mA';s.channels[3].scale=1000
+  s.rows=Array.from({length:801},(_,i)=>{
+   let t=i*.05,ph=(i%50)/50,ramp=ph<a.duty?ph/a.duty:(1-ph)/(1-a.duty)
+   // Integrate the capacitor current deficit. The envelope ramps through
+   // the new load, restores the missing charge and then settles.
+   const dt=t-10,u=dt-13.75,decay=Math.exp(-(u-5)/13.75)
+   const load=u<0?0:u<5?u/2.5:1+decay
+   const charge=u<0?dt:u<5?13.75+u-u*u/5:13.75*decay
+   const loss=dt<0?0:p.jump*((1-load)*.04+charge/cfg.cap)
+   const bus=5-loss+(ramp-.5)*a.ripple
+   return [ph<a.duty?p.vin:0,bus,clamp(bus-.3,0,3.3),1000*(.5+p.jump*load+a.di*(ramp-.5))]
+  })
+ }else if(s.src==='coldRC'){
+  setChannels(['门磁','PA0','干扰','ADC 采样'])
+  s.dt=2e-6;s.info='本帧门磁阶跃，4 ms 采样。CH3 单独显示叠加在原信号上的 20 kHz 分量，CH4 是采样时间标记。'
+  s.rows=Array.from({length:2501},(_,i)=>{const v=doorAt(r.start,r.end,i*2,a);return [...v,v[0]-r.end,i>=2000&&i<2010?3.3:0]})
+  s.channels[2].scale=.5;s.channels[2].offset=-.6
+  s.trigger=3
+ }else if(s.src==='coldTemp'){
+  s.kind='i2c';setChannels(['SCL','SDA','字节窗口','第 9 时钟'])
+  if(!a.edge||a.vdd<3){s.err='总线电气条件未通过。返回整机联调检查供电、上拉电阻和时钟。';return}
+  const ack=cfg.addr===72&&r.ok
+  s.packet={hz:cfg.hz*1000,frame:ack?[['W',144,true],['reg',0,true],['Sr',145,true],['read',r.t+40,false]]:[['W',(cfg.addr&127)*2,false]]}
+  s.info='当前帧温度传感器读操作。'+(ack?'最后一个 NACK 由主机发出，表示读取结束。':'地址阶段没有应答。')+(a.time>200?'此时钟下超时，波形展示计划事务。':'')
+  makeBus();decodeBus()
+ }else{
+  s.kind='uart';setChannels(['PA2 · TX','接收采样','字节窗口','空闲参考'])
+  if(!r.tx.length){s.err='本帧没有串口输出，请先检查固件。';return}
+  s.rx=115200;s.packet={list:r.tx,rate:cfg.baud,parity:cfg.parity,rxParity:0}
+  s.info='重建当前帧的 TX 字节，网关按 115200 8N1 解码。改解码速率只影响分析仪。'
+  makeBus();decodeBus()
+ }
+}
+function project(){
+ return {type:'cold-chain-lab',version:1,cfg:copy(cfg),events:copy(custom.events)}
+}
+function files(){
+ return `<details class="ccFiles" ${filesOpen?'open':''}><summary>${ico('FolderOpen',16)}　工程文件</summary>
+ <div class="wrow">${button('ccSave','导出工程','Download')}${button('ccLoad','导入工程','Upload')}${priorProject?button('ccUndo','撤销导入','Undo2','flat'):''}</div>
+ <input id="ccUpload" type="file" hidden accept=".json,application/json"><small>保存已写入的程序、元件设置和自由工况。导入后重新计算，历史验收记录保留。</small>
+ ${fileNotice?'<div class="wmsg" role="status">'+esc(fileNotice)+'</div>':''}</details>`
+}
+function applyProject(obj){
+ if(obj?.type!=='cold-chain-lab'||obj.version!==1||typeof obj.cfg?.code!=='string'||obj.cfg.code.length>900)throw Error('请选择本实训导出的 JSON 工程。')
+ for(const [k,[name,,values]] of Object.entries(fields))if(!values.includes(obj.cfg[k]))throw Error(name+' 的选项无效。')
+ if(!validEvents(obj.events))throw Error('自由工况需要 12 帧。每帧应包含 −40 到 100 之间的整数温度与门、在线两个状态位。')
+ priorProject=project()
+ for(const k of Object.keys(defaults))cfg[k]=obj.cfg[k]
+ draftCode=cfg.code;custom.events=copy(obj.events)
+ index=0;pos=0;visit(0);changed();filesOpen=true
+}
+root.addEventListener('change',async e=>{
+ if(e.target.id!=='ccUpload')return
+ const f=e.target.files?.[0];if(!f)return
+ stop();filesOpen=true
+ try{
+  if(f.size>49152)throw Error('文件过大。请选择小于 48 KB 的工程。')
+  const raw=await f.text()
+  if(!e.target.isConnected)return
+  let v
+  try{v=JSON.parse(raw)}catch{throw Error('文件不是有效的 JSON。')}
+  applyProject(v);fileNotice='已导入，重新计算了全部工况。'
+ }catch(error){fileNotice='导入失败。'+error.message}
+ render()
+})
+function schematic(){
+ const a=current().a,r=row(),p=profile()
+ const led=r.alarm?'#ff735d':'#425976',v='#74edbd',d='#6ccafb',orange='#ffbb73'
+ const act=(key,name,body)=>`<g data-w="${key}" tabindex="0" role="button" aria-label="${name}"><title>${name}</title>${body}</g>`
+ const track=(path,color=v,on=true)=>`<path d="${path}" fill="none" stroke="${color}" stroke-width="2.2" opacity=".55"/>${on?`<path class="ccPulse" d="${path}" fill="none" stroke="${color}" stroke-width="2.8" stroke-dasharray="4 16" stroke-linecap="round"/>`:''}`
+ const pins=(x,y,n,step=10)=>each(n,i=>`<rect x="${x+i*step}" y="${y}" width="5" height="10" fill="#8b9fb8" rx="1"/>`)
+ const text=(x,y,t,c='#dbe7ff',size=13)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}">${t}</text>`
+ const ground=(x,y)=>`<path d="M${x} ${y}v7m-11 0h22m-18 5h14m-10 5h6" stroke="#7c9ab4" stroke-width="2"/>`
+ const part=(st,x,y,w,h,name,val,top=0)=>act('ccStep:'+st,name,`<g transform="translate(${x} ${y})">${pins(12,-8,Math.floor((w-16)/10))}${pins(12,h-2,Math.floor((w-16)/10))}<rect width="${w}" height="${h}" fill="${st===stage?'#243f5c':'#192b43'}" stroke="${st===stage?'#78eac9':'#56708a'}" stroke-width="1.5" rx="6"/><circle cx="8" cy="8" r="2.2" fill="#93aabe"/>${text(w/2,h/2-2+top,name,'#f3f8ff',14)}${text(w/2,h/2+15+top,val,'#93b7d8',12)}</g>`)
+ const res=(k,x,y,name,val)=>act('ccStep:'+k,name,`<g transform="translate(${x} ${y})"><rect x="-27" y="-8" width="54" height="16" rx="3" fill="#b6cbde"/><rect x="-19" y="-9" width="38" height="18" fill="#2d4056"/>${text(0,4,name,'white',12)}${text(0,-17,val,'#9db6ce',12)}</g>`)
+ const cap=(k,x,y,name)=>act('ccStep:'+k,name,`<path d="M${x} ${y}v16m-12 0h24m-24 6h24m-12 0v7" stroke="#94b6d4" stroke-width="2" fill="none"/>${ground(x,y+29)}${text(x+36,y+29,name,'#a2b9d0',12)}`)
+ const tp=[[38,57,-19],[181,57,-19],[307,57,-19],[497,57,-19],[39,157,-19],[258,157,-19],[259,224,-16],[259,268,23],[536,145,-17],[536,236,-16]]
+ return `<svg class="ccMap" viewBox="0 0 700 304" aria-label="冷链板功能原理图，点测试点查看读数">
+ <defs><pattern id="ccGrid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".85" fill="#2c425e"/></pattern></defs>
+ <rect width="700" height="304" fill="#101f33"/><rect width="700" height="304" fill="url(#ccGrid)"/>
+ ${track('M20 57H182 M252 57H497V99H420V129')}
+ ${track('M497 57H644',v,false)}
+ ${track('M23 157H327',d)}
+ ${track('M325 268H148',d,a.edge)}
+ ${track('M148 224H325',d,r.actual>=0)}
+ ${track('M462 145H644V172',orange,!!r.alarm)}
+ ${track('M462 236H590',d,r.tx.length>0)}
+ ${part(0,77,31,78,52,'U1','Buck')+part(0,361,31,86,52,'U2','LDO')}
+ ${act('ccStep:0','L1 功率电感',`<path d="M182 57H196q7 -21 14 0q7 -21 14 0q7 -21 14 0q7 -21 14 0" stroke="#80e8c3" fill="none" stroke-width="2.5"/>${text(224,32,'L1 '+cfg.l+'µH')}`)}
+ ${cap(0,276,57,'C1')+res(1,123,157,'R1',cfg.r+' kΩ')+cap(1,222,157,'C2')}
+ ${text(644,41,'3V3',v,13)}${ground(644,172)}
+ ${res(3,591,145,'R4','330 Ω')}
+ <circle cx="644" cy="145" r="16" fill="${led}" opacity=".13"/><circle cx="644" cy="145" r="9" fill="${led}" stroke="#b9ced4"/>
+ ${text(644,120,r.alarm?'报警':'静默',r.alarm?led:'#8fa7c4')}
+ ${part(2,36,211,116,66,'U4 · TEMP',r.ok?r.t+' °C':'掉线')}
+ ${act('ccStep:2','R2 / R3 上拉',`<path d="M54 193H196V204 M159 193V202 M159 215V224 M196 215V218 M196 232V268" fill="none" stroke="#839bb3" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="155" y="201" width="8" height="15" stroke="#bdd6f6" fill="#2d4056"/><rect x="192" y="202" width="8" height="14" stroke="#bdd6f6" fill="#2d4056"/><path d="M196 216V220q10 4 0 10V235" stroke="#839bb3" fill="none"/>${text(75,187,'3V3',v,12)}${text(142,187,'R2 / R3','#9ab1cc',12)}${text(227,250,cfg.pull+' kΩ','#b9daff',12)}`)}
+ ${part(3,323,126,140,146,'STM32F103','ADC · USART2',-9)}
+ ${text(392,234,'PA8 = '+r.alarm,r.alarm?orange:v)}
+ ${part(4,585,211,93,54,'网关',r.received?'RX OK':'RX ERR')}
+ ${text(392,105,'VDD',v,11)}
+ ${tp.map(([x,y,dy],i)=>act('ccPoint:'+i,labels[i],`<g transform="translate(${x} ${y})"><circle r="16" fill="transparent"/><circle r="${probe===i?10:6}" fill="#101f33" stroke="${probe===i?'#fff0a0':'#e6ad58'}" stroke-width="2"/><circle r="${probe===i?5:3}" fill="#ffc775"/>${text(0,dy,labels[i],probe===i?'#ffe589':'#dbe7ff')}</g>`)).join('')}
+ </svg>`
+}
+const chip=(s,ok)=>`<span class="ccChip ${ok?'good':'bad'}">${esc(s)}</span>`
+const setting=k=>`<label class="ccSet"><span>${fields[k][0]}</span>${select('ccSet:'+Object.keys(fields).indexOf(k),fields[k][2].map(x=>[x,option(k,x)]),cfg[k],fields[k][0])}</label>`
+function measurements(){
+ const a=current().a,r=row()
+ let lines=[
+  [['开关占空比',pretty(a.duty*100)+'%'],['电感峰峰值',pretty(a.di,3)+' A',a.di<=.4],['5 V 谷值',pretty(a.valley,3)+' V',a.valley>=4.75],['LDO 输出',pretty(a.vdd,3)+' V',a.vdd>=3.25]],
+  [['时间常数',pretty(a.tau)+' µs'],['截止频率',pretty(1e6/(2*Math.PI*a.tau),1)+' Hz'],['20 kHz 幅值比',pretty(a.gain*100)+'%',a.gain<=.025],['1% 稳定时间',pretty(a.settle,3)+' ms',a.settle<=4]],
+  [['上升时间',pretty(a.tr,1)+' ns',a.tr<=a.limit],['低电平电流',pretty(a.sink)+' mA',a.sink<=3],['事务预算',pretty(a.time)+' µs',a.time<=200],['温度寄存器',r.actual<0?'无数据':hex(r.actual),r.link]],
+  [['raw',r.actual,r.link],['PA0 · ADC',r.adc??'—'],['hot',r.hot??'—',r.hot===r.memory],['报警输出',r.alarm?'开':'关',r.alarm===r.target]],
+  [['网关配置','115200 8N1'],['本帧传输',pretty(r.tx.length*(cfg.parity?11:10)*1000/cfg.baud,3)+' ms'],['期望校验字节',r.tx.length?hex(sum8(r.tx.slice(0,5))):'—'],['接收结果',r.received?'已收':'丢弃',r.received]]
+ ][stage]
+ return `<div class="ccNumbers">${lines.map(([name,val,good])=>`<div><small>${name}</small><b class="${good==null?'':good?'pass':'fail'}">${esc(val)}</b></div>`).join('')}</div>`
+}
+function configPanel(){
+ const pending=draftCode!==cfg.code
+ const sets=[['l','cap'],['r','c'],['pull','hz','addr'],[],['baud','parity','sum'],[]][stage]
+ const code=`<div class="ccEdit"><div class="wbar"><b>loop() · 报警逻辑</b><small id="ccDirty">${pending?'尚未写入':'已写入'}</small></div>
+ <small>raw = 温度 + 40，失联为 −1。door 为 0 或 1。hot 初始为 0，跨帧保留。alarm 每帧清零。</small>
+ <textarea spellcheck="false" id="ccCode" aria-label="报警逻辑代码" maxlength="900" rows="6">${esc(draftCode)}</textarea>
+ <div class="wrow">${button('ccWrite','写入并运行','Play','go')}${button('ccSample','载入参考','CodeXml','flat')}</div>
+ <details><summary>查看完整教学程序</summary><pre>${esc(controlSource(cfg))}</pre></details></div>`
+ const final=`<div class="ccTests">${tests.map((t,i)=>`<button data-w="ccCase:${i}"><span>${t.name}</span>${chip(results[i].good?'通过':'第 '+(results[i].checks.findIndex(v=>!v)+1)+' 步异常',results[i].good)}${ico('ChevronRight',15)}</button>`).join('')}</div>
+ <small>点击工况跳转至问题所在步骤。重新验收会覆盖上次报告。</small>
+ ${review?'<div class="wmsg pass">✓ 已通过整机验收，可导出调试报告。</div>':''}
+ ${button('ccExport','导出验收报告','Download','soft',!lastReport)}`
+ return `<div class="wcard ccConfig"><div class="wbar"><h2>${ico(['Zap','Waves','Cable','CodeXml','SquareTerminal','Award'][stage])}${pad(stage+1)}　${stages[stage]}</h2>${chip(checked[stage]?'已达标':'待调整',checked[stage])}</div>
+ <p>${explain[stage][0]}${explain[stage][1]}</p>
+ ${sets.map(setting).join('')}
+ ${stage===3?code:''}
+ ${stage<5?measurements():final}
+ ${current().error?'<p class="ccError">'+esc(current().error)+'</p>':''}
+ ${feedback?'<div role="status" class="wmsg '+(checked[stage]?'pass':'')+'">'+esc(feedback)+'</div>':''}
+ <div class="wrow">${button('ccVerify',stage===5?'全部验收':'验证本项','CheckCheck','go')}${stage<5?button('ccStep:'+(stage+1),'下一项','ArrowRight',''):''}${button('ccHint',help?'收起':'提示','Lightbulb','flat')}</div>
+ ${help?`<div class="wmsg">${explain[stage][2]}<div>${button('ccAnswer',answer?'隐藏参考':'查看参考','BookOpen','flat')}</div>${answer?explain[stage][3]:''}</div>`:''}
+ <small>${index===3?'自由工况只用于试验。':'实测值随当前工况变化。'}达标标记按三组标准工况计算。${saveOK?'':'浏览器限制存储，本次修改仅在当前页面保留。'}</small></div>`
+}
+function timeline(){
+ const list=current().rows
+ const bands=[['温度',q=>q.ok?q.t+'°':'×'],['开门',q=>q.door],['应报警',q=>q.target],['PA8',q=>q.alarm]]
+ const cell=(q,html,c='')=>`<button data-w="ccFrame:${q.i}" class="${pos===q.i?'picked ':''}${c}" aria-label="第 ${q.i+1} 帧" title="${q.i*10+4} ms">${html}</button>`
+ return `<div class="ccTimeline"><div class="ccMatrix"><label>毫秒</label>${list.map(q=>cell(q,q.i*10+4)).join('')}
+ ${bands.map(([name,get],j)=>'<label>'+name+'</label>'+list.map(q=>cell(q,get(q),!j?!q.ok?'error':'deg':j===3&&q.alarm!==q.target?'error':get(q)?'one':'zero')).join('')).join('')}
+ </div></div>`
+}
+function gateway(){
+ const r=row(),msg=current().error?'固件异常':!r.sync?'帧同步失败':!r.received?'校验或序号错误':r.parsed[2]===255?'温度无效':(r.parsed[2]-40)+' °C'
+ return `<div class="ccPacket"><div class="wbar"><b>${ico('Terminal',16)}　网关接收</b>${chip(msg,r.received)}</div>
+ <div class="ccBytes">${['帧头','序号','温度','开门','报警','校验'].map((name,n)=>`<div><small>${name}</small><b>${r.tx[n]==null?'––':byte(r.tx[n])}</b></div>`).join('')}</div><small>上行为 TX 原始字节。网关 RX　${r.sync?bytes(r.parsed):'未锁定 115200 8N1'}</small></div>`
+}
+function customBox(){
+ const r=row()
+ return `<div class="wrow ccCustom">第 ${pos+1} 帧　${select('ccTemp',Array.from({length:141},(_,i)=>[i-40,i-40+' °C']),r.t,'自由温度')}${button('ccDoor',r.door?'门开':'门关','',r.door?'sel':'')}${button('ccOnline',r.ok?'在线':'掉线','',r.ok?'sel':'danger')}</div>`
+}
+function ui(){
+ const p=profile(),r=row(),a=current().a,where=['供电波形','门磁波形','解码 I²C','解码 TX']
+ const extra=probe===2?'谷值':probe===8?(r.alarm?pretty(1000*(a.vdd-2)/330)+' mA':'0 mA'):probe===1?'均值':probe===0?'约 '+pretty(5*(.5+p.jump)/(.9*p.vin),3)+' A':probe===5?(r.adc??'—')+' / 4095':probe===9?'空闲':'对地'
+ return `<div class="wtitle ccTitle"><div><small>FIELD LAB　/　STM32F103</small><h1>冷链监测终端</h1></div>
+ <div class="wrow"><small>已验收 ${badges.length} / 6</small>${button('ccReset',dry?'确认重开':'重开工程','RotateCcw','flat')}${button('ccFinal','整机验收','Award','go')}</div></div>
+ <div class="ccSteps">${stages.map((s,i)=>button('ccStep:'+i,`<b>${checked[i]?'✓':pad(i+1)}</b>${s}`,'',(stage===i?'current ':'')+(checked[i]?'green':''))).join('')}</div>
+ <div class="ccLayout"><div class="wcol"><div class="wcard ccBoard"><div class="wbar"><div class="wrow">${select('ccProfile',all.map((v,i)=>[i,v.name]),index,'当前工况')}${button('ccRun',auto?'暂停':'回放',auto?'Pause':'Play','soft')}${button('ccTick','单步','StepForward')}</div><small>${p.vin} V　+${p.jump*1000} mA　${p.pf} pF</small></div>
+ <div class="ccSurface"><div class="ccMeter">${select('ccProbe',labels.map((s,i)=>[i,s]),probe,'移动探头')}<output>${dmm().toFixed(3)} V</output><span>${extra}</span><strong>${r.i*10+4} ms</strong></div>${schematic()}</div>
+ <p>${partNotes[probe]}</p>
+ <div class="wrow ccJump">${where.map((s,i)=>button('ccScope:'+i,s,'Activity')).join('')}</div></div>
+ <div class="wcard ccPlayback"><div class="wbar"><h2>${ico('History')}采样回放</h2><small>点击任一列定位　·　10 ms / 帧</small></div>
+ ${timeline()}${index===3?customBox():''}${gateway()}</div></div>
+ <div class="wcol">${configPanel()}
+ <div class="wcard ccRead"><div class="wbar"><b>整机状态</b>${chip(current().good?'当前工况通过':'等待调试',current().good)}</div><p>${esc(symptom(stage))}</p>
+ <small>本板使用连续导通近似和固定负载阶跃，带电金色测点可点击。图中用绿色表示供电路径，蓝色表示数据，橙色表示报警。芯片和阻容可直接进入对应设置。</small>
+ ${files()}${lastReport&&stage!==5?button('ccExport','导出最近报告','Download','soft'):''}</div></div></div>`
+}
+function draft(v){draftCode=v;const out=$('ccDirty');if(out)out.textContent=draftCode!==cfg.code?'尚未写入':'已写入'}
+function changed(){
+ review=false;lastReport='';feedback='';recalc();storeCold()
+}
+function handle(k,i,value){
+ const n=Number(value)
+ if(k!=='ccRun')stop()
+ if(k!=='ccReset')dry=false
+ if(k==='ccRun'){
+  if(auto){stop();return}
+  if(pos===11)pos=0
+  auto=setInterval(()=>{pos++;if(pos>=11)stop();render()},780)
+  return
+ }
+ if(k==='ccSave'||k==='ccLoad'||k==='ccUndo'){
+  filesOpen=true;fileNotice=''
+  if(draftCode!==cfg.code){fileNotice='请先在「报警固件」写入编辑器中的改动。';return}
+  if(k==='ccUndo'&&priorProject){
+   applyProject(priorProject);priorProject=null;fileNotice='已恢复导入前的工程。';return
+  }
+  if(k==='ccLoad'){$('ccUpload').click();return false}
+  if(k==='ccSave'){
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(project(),null,2)],{type:'application/json'}))
+   a.download='冷链终端-工程.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);return false
+  }
+ }
+ if(k==='ccReset'){
+  if(!dry){dry=true;feedback='再次点击「确认重开」恢复初始参数和程序。历史验收记录保留。';return}
+  fileNotice='';priorProject=null;Object.assign(cfg,defaults);draftCode=cfg.code;index=pos=0;dry=false;custom.events=copy(tests[0].events);visit(0);changed();root.scrollTop=0
+ }
+ if(k==='ccStep'){visit(i);root.scrollTop=0}
+ if(k==='ccCase'){
+  index=i;const issue=current().checks.findIndex(x=>!x)
+  pos=Math.max(0,current().rows.findIndex(q=>!q.pass));if(issue>=0)visit(issue)
+  feedback=issue<0?'本工况通过。':symptom(issue)
+ }
+ if(k==='ccProfile'){index=n;pos=0;feedback=''}
+ if(k==='ccTick'||k==='ccFrame'){pos=k==='ccTick'?(pos+1)%12:i;feedback=''}
+ if(k==='ccPoint'||k==='ccProbe'){probe=k==='ccPoint'?i:n}
+ if(k==='ccSet'){let key=Object.keys(fields)[i];cfg[key]=n;changed()}
+ if(k==='ccTemp'||k==='ccDoor'||k==='ccOnline'){
+  let e=custom.events[pos];if(k==='ccTemp')e[0]=n;else e[k==='ccDoor'?1:2]^=1
+  changed()
+ }
+ if(k==='ccHint')help=!help
+ if(k==='ccAnswer')answer=!answer
+ if(k==='ccSample'){draftCode=solution;feedback='参考程序已载入编辑器，点击「写入并运行」测试。'}
+ if(k==='ccWrite'){cfg.code=draftCode;changed();feedback=current().error?'请修正程序。':'已写入。'+symptom(3)}
+ if(k==='ccVerify'||k==='ccFinal'){
+  if(draftCode!==cfg.code){visit(3);feedback='编辑器有尚未写入的程序，请写入后重新验证。'}
+  else assess(k==='ccFinal'||stage===5)
+  root.scrollTop=0
+ }
+ if(k==='ccScope'){
+  chooseSource(['coldPower','coldRC','coldTemp','coldTX'][i])
+  section=2;root.scrollTop=0
+ }
+ if(k==='ccExport'&&lastReport){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lastReport],{type:'text/plain;charset=utf-8'}))
+  a.download='冷链终端-验收报告.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+  return false
+ }
+}
+return {ui,visit,handle,status,scopeSetup,draft,stage:()=>stage}
+})()
+
 const colors=['#ffe478','#53e1ed','#ff91bb','#9ef18b']
-const sources=[['demo','信号源 · PWM 与 RC'],['circuit','当前电路 · 引脚采样'],['board','维修板 · 测点'],['trace','寄存器 · 事件记录'],['uart','UART · 字节实验'],['i2c','I²C · 读温度'],['spi','SPI · 全双工'],['packet','当前电路 · 通信回放']]
+const sources=[['demo','信号源 · PWM 与 RC'],['circuit','当前电路 · 引脚采样'],['board','维修板 · 测点'],['trace','寄存器 · 事件记录'],['uart','UART · 字节实验'],['i2c','I²C · 读温度'],['spi','SPI · 全双工'],['packet','当前电路 · 通信回放'],['coldPower','整机 · 供电瞬态'],['coldRC','整机 · 门磁采样'],['coldTemp','整机 · 温度事务'],['coldTX','整机 · 上报帧']]
 const scopeState={src:'demo',kind:'demo',dt:1e-6,rows:[],channels:[],zoom:1,pan:0,trigger:0,slope:1,level:1.65,a:.24,b:.68,which:0,focus:0,rate:115200,rx:115200,data:'55 A3 21',nack:false,th:1.65,frames:[],info:'',err:'',seq:0,board:null}
 const tFmt=t=>Math.abs(t)>=1?+t.toFixed(5)+' s':Math.abs(t)>=.001?+(t*1e3).toFixed(4)+' ms':+(t*1e6).toFixed(3)+' µs'
 const freqFmt=f=>f>=1e6?+(f/1e6).toFixed(3)+' MHz':f>=1000?+(f/1000).toFixed(3)+' kHz':+f.toFixed(3)+' Hz'
@@ -3993,6 +4484,7 @@ function chooseSource(src){
  stop()
  const s=scopeState
  Object.assign(s,{src,kind:src,seq:0,trigger:0,level:1.65,slope:1,zoom:1,pan:0,a:.2,b:.62,which:0,focus:0,err:'',info:'',frames:[],rows:[],options:[],board:null,packet:null})
+ if(src.startsWith('cold')){Cold.scopeSetup(s);return}
  if(src==='circuit'){
   let pins=pinList(),vp=pins.filter(([k])=>k[0]==='V')
   if(!vp.length){s.err='当前电路是空的，请返回画布添加元件。';setChannels(['—','—','—','—']);return}
@@ -4026,6 +4518,7 @@ function capture(){
  const s=scopeState
  if(s.err&&!s.rows.length&&!s.options.length&&s.channels[0].name==='—')return
  s.err='';s.rows=[];s.frames=[]
+ if(s.src.startsWith('cold')){makeBus();decodeBus();return}
  if(s.src==='circuit'){
   let engine=s.board||(s.board=newSim(copy(b)));s.dt=engine.dt
   const count=clamp(Math.floor(1000000/(engine.list.length**2||1)),96,1000)
@@ -4065,8 +4558,8 @@ function makeBus(){
  if(s.kind==='uart'){
   const rate=q?.rate||s.rate;s.dt=1/(rate*32)
   rep(48,1,0,0,1)
-  for(let v of q?[q.byte]:data){
-   const frame=q?q.frame:uartFrame(v,0)
+  for(let v of q?(q.list||[q.byte]):data){
+   const frame=q?.list?uartFrame(v,q.parity):q?q.frame:uartFrame(v,0)
    for(let i=0;i<frame.length*32;i++){
     const pos=(i+.5)*s.rx/rate/32
     row(frame[i>>5],Math.abs((pos%1)-.5)<.06?1:0,1,1)
@@ -4224,7 +4717,7 @@ function instrumentUI(){
  return `<div class="wtitle"><div><small>OSCILLOSCOPE　/　LOGIC</small><h1>${l?'逻辑分析仪':'四通道示波器'}</h1></div>
  <div class="wrow">${select('src',sources,s.src,'信号来源')}${live?button('run',auto?'停止':'连续',auto?'Pause':'Play',auto?'danger':'go',!!s.err):''}${button('once',live?'单次':'重采','StepForward')}${button('csv','CSV','Download','',!!s.err)}</div></div>
  <div class="wcard">
- <div class="wrow">${['demo','circuit','uart','i2c','spi','packet'].map((a,i)=>button('source:'+sources.findIndex(([k])=>a===k),['PWM / RC','画布引脚','UART','I²C','SPI','通信回放'][i],'',a===s.src?'sel':'flat')).join('')}</div>
+ <div class="wrow">${s.src.startsWith('cold')?button('tab:3','返回联调','ArrowLeft','soft'):''}${['demo','circuit','uart','i2c','spi','packet'].map((a,i)=>button('source:'+sources.findIndex(([k])=>a===k),['PWM / RC','画布引脚','UART','I²C','SPI','通信回放'][i],'',a===s.src?'sel':'flat')).join('')}</div>
  ${l&&!s.err?`<div class="wrow wlogic"><b>${s.kind==='spi'?'Mode 0 · 1 MHz':s.kind==='i2c'?(s.packet?.hz||100000)/1000+' kHz':(s.packet?.rate||s.rate)+' Bd · 8'+['N','E','O'][s.packet?.parity||0]+'1'}</b>
  ${s.kind==='uart'?`${!s.packet?'发送 '+select('rate',rateList,s.rate,'发送波特率'):''} 解码 ${select('rx',rateList,s.rx,'接收波特率')}`:''}
  ${!s.packet?(s.kind==='i2c'?button('nack',s.nack?'恢复应答':'模拟地址 NACK','Wrench','soft'):`<label>HEX <input data-s="data" aria-label="十六进制字节" size="14" maxlength="47" value="${esc(s.data)}"></label>`):''}
@@ -4245,7 +4738,7 @@ function scopeAction(k,i,v){
  if(k==='grade'){stop();s.challenge=gradeScope();return}
  s.challenge=''
  if(k==='src'||k==='source'){chooseSource(v||sources[i][0]);return}
- if(k==='once'){stop();if(s.src==='packet'||s.err)chooseSource(s.src);else capture();return}
+ if(k==='once'){stop();if(s.src==='packet'||s.src.startsWith('cold')||s.err)chooseSource(s.src);else capture();return}
  if(k==='run'){
   if(auto)stop()
   else auto=setInterval(()=>{capture();if(s.err){stop();render()}else drawScope()},250)
@@ -4339,10 +4832,45 @@ training(8,'I²C 第九拍的 NACK 是谁发的','2-0',
 '点「模拟地址 NACK」，比较正常和故障时第 9 拍的 SDA。若实物边沿太慢，用 tr≈0.8473RpCb 估算。4.7 kΩ 和 100 pF 得约 398 ns，满足标准模式 1000 ns 限制，却超过快速模式 300 ns。减小电阻前核算低电平灌电流。',
 '最后一个读数据字节后看到 NACK，就一定是设备离线吗？','不一定，可能是主机结束读取|一定离线|说明地址多移了一位',0,'判断应答前要确认阶段和发送方向。读数据阶段主机是接收方。')
 
+stages.push('冷链监测终端')
+extraBookFoot.push('联调以 STM32F103 的接口能力为背景，传感器协议和时间序列均为本练习约定。移植到实物前核对器件手册、布局、电源时序和温度范围。')
+training(9,'负载一跳，5 V 母线为何下陷','1-0',
+'冷链车供电在 9～14.4 V 之间变化。U1 把输入降到 5 V，U2 再给主控供 3.3 V。先选「高压重载」，让电源在 0.5 A 基础上多带 0.4 A。关注最差瞬间，万用表平均读数无法显示整个波形。',
+'理想连续导通时，D≈5/Vin，导通段电感电流斜率为 (Vin−5)/L，故 ΔIL=(Vin−5)D/(Lfs)。C1 端电压纹波近似 ΔIL·(ESR+1/(8fsC))。控制器需要时间应对负载变化，电容在此期间供电，额外压降约 ΔI负载·(ESR+Δt/C)。L1 决定电流纹波，C1 影响储能和谷值。',
+'取 fs=400 kHz、L1=22 µH、C1=47 µF、ESR=40 mΩ。14.4 V 时 D=34.7%，电感纹波约 0.371 A。按 15 µs 响应时间保守估计，5 V 谷值约 4.85 V。点「供电波形」比较 SW、5 V 与电感电流。面板按最坏纹波与跌落同时出现计算，离散波形可能高出几毫伏。',
+'增大 C1 后谷值达标，电感纹波仍过大。固定频率和输入时应优先改什么？','增加 L1|减少 L1|减小 C1',0,'同一导通时间内，ΔI 与 L 成反比。真实设计还要校核电感饱和电流、直流电阻和环路稳定性。')
+training(10,'门磁线太长，RC 该滤掉多少','1-0',
+'门磁接口经缓冲后输出 0.4 V 或 2.8 V，线束叠加 20 kHz、峰值 350 mV 的噪声。PA0 只需判断门开关，却要在动作后 4 ms 内完成采样。因此既要限制高频干扰，也要限制滤波延迟。',
+'电容关系 i=C·du/dt 给出 |Xc|=1/(2πfC)。频率越高，电容所需的交流电流越大，电容端电压越小。输出取电容两端时，幅值比为 1/√(1+(2πfRC)²)。20 kHz 时要求幅值比 ≤0.025，解得 RC≥318.2 µs。阶跃剩余误差为 exp(−t/RC)，4 ms 后误差 ≤1%，要求 RC≤868.6 µs。',
+'用 4.7 kΩ 和 100 nF，时间常数为 470 µs。20 kHz 时电容容抗约 79.6 Ω，幅值比约 1.69%，噪声峰值剩约 5.9 mV。切到「日常开门」第 3 帧，点「门磁波形」，用 A/B 游标比较跃变与采样时间。换成 22 kΩ 和 220 nF，再看开门瞬间滤波滞后。',
+'串联 R 和对地 C 都增大两倍，截止频率怎样变化？','变成两倍|变成四分之一|保持不变',1,'fc=1/(2πRC)，时间常数变为四倍。ADC 采样电容的充放电、信号源内阻和器件容差还会改变实物结果。')
+training(11,'长线 I²C 怎样同时满足速度与电流','2-0',
+'传感器的 7 位地址是 0x48。读温度先发 0x90，再发寄存器指针 0x00，重复起始后发 0x91，最后读一个字节。每字节还有 1 个应答时钟，本练习为起始、重复起始和停止另留 3 个时钟的时间预算。',
+'一次读操作估计 39 个时钟。100 kHz 需 390 µs，超过本板 200 µs 预算。400 kHz 可缩到 97.5 µs，但上升时间要 ≤300 ns。用 tr≈0.8473RpCb，代入最长线 220 pF，得到 Rp≤1.61 kΩ。低电平按 0.4 V、3 mA 预算，Rp≥(3.3−0.4)/0.003≈967 Ω。',
+'设 1.5 kΩ 和 400 kHz，观察 100 pF 与 220 pF 上升时间从 127 ns 变为 280 ns。切到「冷启动与失联」第 2 帧，地址阶段 NACK 是预期的掉线。恢复到第 4 帧，看最后一个读字节由主机 NACK 结束。分析仪展示重建的数字时序，RC 上升时间看参数面板。',
+'地址 0x48 的读地址字节是哪一个？','0x48|0x90|0x91',2,'把 7 位地址左移一位，再把最低位置 1。驱动接口若接收 7 位地址，应直接传入 0x48。')
+training(12,'报警程序如何处理回差和传感器失联','2-0',
+'系统每 10 ms 运行一轮教学固件。温度寄存器约定 raw=T+40，失联时驱动返回 −1。门磁连接 PA0，12 位量化后以 2048 为高低分界。PA8 串 330 Ω 驱动指示灯，点亮表示报警。',
+'保留 hot 作为跨帧状态。温度 ≥8 °C 置 1，≤6 °C 清 0，7 °C 保持。失联时不应该覆盖最后的热状态。若只判断 raw<=46，就会把失联的 −1 当成低温。最后计算 alarm=hot || door || raw<0，确保开门和失联能独立触发。',
+'选「冷启动与失联」，第 5 帧 8 °C 触发报警。第 6 帧掉线，第 7 帧恢复到 7 °C，热状态仍应保持。第 8 帧回到 6 °C 才允许解除。改写 loop 中的代码后点「写入并运行」，逐帧查看 hot、PA8 和发送字段。',
+'上一次 9 °C，此次掉线，随后恢复为 7 °C，门始终关闭。最后 PA8 应是多少？','1|0|由序号决定',0,'失联触发独立报警，原先的过温状态保持。只有有效低温才允许清除热状态。')
+training(13,'串口收到六字节，如何判断能否入库','2-0',
+'串口协议使用 115200 Bd、8N1。上报帧由 A5、序号、温度码、门状态、报警位和校验和组成。失联发送 FF；正常温度码需减去 40 才是摄氏度。每轮序号加 1，超过 255 后回绕。',
+'先检查字节格式和速率，再看帧边界和完整性。8N1 每字节用 10 位，六字节连续发送需 60/115200≈521 µs。校验值取前五个字节之和的低 8 位。这里的简单校验不能保证检测所有错误，例如交换两个字节可能保持总和不变。',
+'4 °C、关门、无告警，首帧为 A5 00 2C 00 00 D1。若第 2 帧掉线且门关，前五字节为 A5 01 FF 00 01，校验为 A6。点「解码 TX」选字节对照。时长估计不计帧间隙，分析仪另留间隙以显示每个字节。',
+'收到 FF 温度码，应怎样展示？','215 °C|标记温度无效并告警|自动用 0 °C 覆盖',1,'FF 在该协议中保留给无效数据。接收程序应先区分状态，再做数值换算。')
+training(14,'怎样让一块板通过整机联调','2-0',
+'验收共三组工况，每组从复位开始独立运行 12 帧。日常开门检查门磁，高压重载检查供电与热回差，冷启动与失联检查负温、传感器掉线与恢复。每个工况都同时检查电气指标、程序输出和网关上报。',
+'单一工况容易让错误被遮住。例如 4.7 kΩ 在 100 pF 下上升时间约 398 ns，400 kHz 时已经超标；2.2 kΩ 在 100 pF 下合格，换成 220 pF 就超标。需要使用同一套参数覆盖全部工况，避免只为单次结果调参。',
+'先点整机验收，沿着失败项查看首个异常采样点。排除上游电源与时序问题后，再看报警和数据帧。全部通过后导出报告，保留程序、参数、预期与实测结果。切到自由工况，可编辑 12 帧事件验证自己的边界条件。',
+'现场门开时串口突然丢帧，初步调查先保留哪些信息？','只保留最后一帧|只记温度|同一时间的供电、输入、输出与帧记录',2,'对应同一采样时刻，才能区分电压跌落、输入延迟、状态机错误与接收失败。仿真通过后仍需独立完成实物验证。')
+
+
 function handle(key,value){
  const [k,arg]=key.split(':'),i=Number(arg)
  if(k==='back')return close()
- if(k==='tab'){stop();section=i;root.scrollTop=0;if(section===2&&['board','trace'].includes(scopeState.src))chooseSource(scopeState.src)}
+ if(k==='tab'){stop();section=i;root.scrollTop=0;if(section===2&&(['board','trace'].includes(scopeState.src)||scopeState.src.startsWith('cold')))chooseSource(scopeState.src)}
+ else if(section===3){if(Cold.handle(k,i,value)===false)return}
  else if(section===0)repairAction(k,i,value)
  else if(section===1)regAction(k,arg,value)
  else if(scopeAction(k,i,value)===false)return
@@ -4350,8 +4878,8 @@ function handle(key,value){
 }
 root.addEventListener('click',e=>{const q=e.target.closest('[data-w]');if(q&&!q.disabled)handle(q.dataset.w)})
 root.addEventListener('keydown',e=>{if(e.target.matches('g[data-w]')&&['Enter',' '].includes(e.key)){e.preventDefault();handle(e.target.dataset.w)}})
-root.addEventListener('change',e=>{e.stopPropagation();let s=e.target.dataset.s;if(s)handle(s,e.target.value)})
-root.addEventListener('input',e=>{e.stopPropagation();if(e.target.matches('input[type=range]'))handle(e.target.dataset.s,e.target.value)})
+root.addEventListener('change',e=>{e.stopPropagation();if(e.target.id==='ccCode')return;let s=e.target.dataset.s;if(s)handle(s,e.target.value)})
+root.addEventListener('input',e=>{e.stopPropagation();if(e.target.id==='ccCode')Cold.draft(e.target.value);if(e.target.matches('input[type=range]'))handle(e.target.dataset.s,e.target.value)})
 return {open,close,routes,article,status}
 })()
 
