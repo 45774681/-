@@ -1,0 +1,59 @@
+{
+  "course": 3,
+  "idx": 4,
+  "name": "移动侦测通知",
+  "b": {
+    "c": [
+      {
+        "t": "ESP",
+        "x": 523,
+        "y": 296,
+        "p": [
+          -60,
+          1
+        ],
+        "id": "MCU1",
+        "rot": 0,
+        "code": "void setup() {\n  netBegin(WIFI);\n  delay(2);\n}\n\nvoid loop() {\n  publish(4, digitalRead(IO1));\n  delay(250);\n}"
+      },
+      {
+        "t": "PIR",
+        "x": 200,
+        "y": 206,
+        "p": [
+          0
+        ],
+        "id": "X1",
+        "rot": 0
+      },
+      {
+        "t": "G",
+        "x": 200,
+        "y": 433,
+        "p": [],
+        "id": "G2",
+        "rot": 0
+      }
+    ],
+    "w": [
+      {
+        "a": "MCU1.8",
+        "b": "X1.0",
+        "via": "y68"
+      },
+      {
+        "a": "X1.1",
+        "b": "G2.0"
+      },
+      {
+        "a": "X1.2",
+        "b": "MCU1.0"
+      }
+    ],
+    "probe": [
+      "V",
+      "MCU1.0"
+    ]
+  },
+  "format": 1
+}

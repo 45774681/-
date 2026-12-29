@@ -1,0 +1,70 @@
+{
+  "course": 3,
+  "idx": 6,
+  "name": "BLE 手机调光",
+  "b": {
+    "c": [
+      {
+        "t": "ESP",
+        "x": 396,
+        "y": 296,
+        "p": [
+          -60,
+          1
+        ],
+        "id": "MCU1",
+        "rot": 0,
+        "code": "void setup() {\n  netBegin(BLE);\n  pwmHz(20);\n  delay(2);\n}\n\nvoid loop() {\n  analogWrite(IO5, remote(1));\n  delay(20);\n}"
+      },
+      {
+        "t": "R",
+        "x": 633,
+        "y": 206,
+        "p": [
+          330
+        ],
+        "id": "R1",
+        "rot": 0
+      },
+      {
+        "t": "LED",
+        "x": 643,
+        "y": 315,
+        "p": [
+          1
+        ],
+        "id": "LED1",
+        "rot": 0
+      },
+      {
+        "t": "G",
+        "x": 730,
+        "y": 480,
+        "p": [],
+        "id": "G1",
+        "rot": 0
+      }
+    ],
+    "w": [
+      {
+        "a": "MCU1.4",
+        "b": "R1.0"
+      },
+      {
+        "a": "R1.1",
+        "b": "LED1.0",
+        "via": "y270"
+      },
+      {
+        "a": "LED1.1",
+        "b": "G1.0",
+        "via": "hv"
+      }
+    ],
+    "probe": [
+      "V",
+      "MCU1.4"
+    ]
+  },
+  "format": 1
+}

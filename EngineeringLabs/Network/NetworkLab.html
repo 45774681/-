@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络工坊 · 计算机网络实验室</title><style>*{box-sizing:border-box}
+:root{--ink:#162641;--text:#4e6079;--muted:#6a7b94;--line:#e1e8f2;--paper:white;--blue:#135fe1;--aqua:#0a8a83;--soft:#edf4ff}
+body{margin:0;background:#f2f6fb;color:var(--ink);font:14px/1.6 Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;background:transparent;gap:7px;border:0;padding:0;cursor:pointer;transition:background .16s,color .16s}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,svg [role=button]:focus-visible{outline:3px solid #68a6fe;outline-offset:2px}
+button:hover:not(:disabled){color:var(--blue)}
+svg{display:block;flex:none}
+p,h1,h2,h3,h4{margin:0}
+header,nav,.brand,#score,.row,.heading,.headBtns,.canvasTop,.canvasTop>div,#transport,.control,.line,.legend,.modalHead,.title,.tr{display:flex;align-items:center}
+header{height:72px;padding:0 max(2.2vw,20px);background:white;border-bottom:1px solid var(--line);gap:4.7vw}
+.brand{font-size:21px;font-weight:850;gap:11px;letter-spacing:1px;white-space:nowrap}
+nav{align-self:stretch;gap:27px}nav button{height:100%;font-weight:650;color:var(--text);position:relative}
+nav .on{color:var(--blue)}nav .on:after{content:"";height:3px;border-radius:4px 4px 0 0;background:var(--blue);position:absolute;bottom:0;left:0;right:0}
+#score{margin-left:auto;gap:20px}#score button{color:#556984}
+#score b{padding:5px 12px;border-radius:24px;display:flex;gap:7px;align-items:center;font-size:13px;color:#8e5705;background:#fff5e1}
+#score b svg{color:#e98b00}
+main{display:grid;grid-template-columns:240px minmax(0,1fr) 305px;gap:22px;max-width:1660px;margin:0 auto;padding:24px 2.2vw 38px;align-items:start}
+.card,#left,#right{border:1px solid var(--line);background:white;border-radius:17px;box-shadow:0 3px 10px #253b641f,0 1px 3px #253b6404;box-shadow:0 3px 10px #253b6407}
+#left{overflow:hidden}
+.row,.heading,.canvasTop,.modalHead{justify-content:space-between;gap:8px}
+.tracktop{padding:21px 18px 16px;border-bottom:1px solid var(--line)}
+.title{font-size:16px;font-weight:750;gap:9px}
+.title svg{color:var(--blue)}
+small{font-size:12px;color:var(--muted)}
+progress{appearance:none;display:block;width:100%;height:6px;border:0;background:#e7eef8;border-radius:5px;margin-top:15px}
+progress::-webkit-progress-bar{background:#e7eef8;border-radius:5px}
+progress::-webkit-progress-value{background:linear-gradient(95deg,#226bfc,#36b2fa);border-radius:5px}
+progress::-moz-progress-bar{background:#286bff;border-radius:5px}
+.rail{padding:10px 10px 16px}
+.unit{display:flex;gap:9px;text-align:left;font-weight:680;padding:13px 9px;width:100%;border-radius:8px;font-size:14px}
+.unit small{margin-left:auto;font-size:11px;font-family:monospace}.unit svg{color:#69809e}
+.unit.expanded svg,.unit.expanded{color:var(--blue)}
+.rail button:hover,.unit:hover{background:#f3f7ff}
+.item{width:100%;font-size:13px;justify-content:flex-start;padding:9px 7px 9px 13px;gap:10px;text-align:left;border-radius:9px;color:var(--text)}
+.item b{border-radius:50%;background:#f1f4f9;color:#6c7f98;display:flex;justify-content:center;align-items:center;width:23px;height:23px;font:600 11px ui-monospace,monospace}
+.item.current{background:#e9f1ff;color:var(--blue);font-weight:700}
+.item.current b{background:var(--blue);color:white}.item.built b{background:#daf7ed;color:#138566}
+.items{margin-bottom:8px}
+.footer{padding:15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.footer svg{color:#039c77}
+#kind{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.8px;margin-bottom:3px}
+h1{font-size:clamp(21px,1.9vw,29px);line-height:1.3;letter-spacing:.2px}
+.heading{margin:1px 0 18px}
+.headBtns{gap:6px}
+.headBtns button,.outline{color:#425572;background:white;padding:8px 12px;border-radius:9px;border:1px solid #d8e2ee;font-weight:600;font-size:13px;white-space:nowrap}
+.headBtns svg{color:var(--blue)}.burger{display:none}
+#diagram{background:#0d1b32;color:#ddecfc;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 5px 14px #18346121;background-image:radial-gradient(#819dca31 1px,transparent 1px),radial-gradient(ellipse at center,#18305280,transparent 86%);background-size:18px 18px,100% 100%}
+.canvasTop{padding:15px 19px 0;font-size:13px}
+.canvasTop i{display:block;width:7px;height:7px;border-radius:50%;background:#58eabd;box-shadow:0 0 10px #5debbc99}
+.canvasTop>div{gap:8px}.canvasTop strong{color:#ecf4fa}.canvasTop small{margin-left:6px;color:#91abc9}
+.canvasTop button{color:#c0d3eb;padding:5px}
+.scrollScene{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#527098 #1a3153}
+#scene{width:100%;max-height:380px;min-height:216px;user-select:none}
+#scene text{font-family:inherit;pointer-events:none}
+#scene g[data-a]{cursor:pointer}
+#scene .device:hover .halo{opacity:1}
+#scene .switchable:hover .wire{stroke:#ffd166}
+#scene .hit{fill:transparent}
+#transport{border-top:1px solid #8aa7cf29;background:#14253e;min-height:59px;padding:10px 17px;gap:10px}
+#transport button{color:#bdcfe4;border-radius:8px;padding:8px}#transport button:not(:disabled):hover{background:#263e60;color:white}
+#transport .play{background:#1c6df1;color:white;padding:9px 15px;font-size:13px;font-weight:700;white-space:nowrap}#transport .play:hover:not(:disabled){background:#3881ff}
+#transport .steps{font:12px monospace;color:#cadaef;text-align:center;white-space:nowrap;width:52px}
+#transport input{flex:1;min-width:52px;accent-color:#47d6f8;height:4px;margin:0}
+#transport select{font-size:12px;background:#203858;color:#e4eefc;border:0;border-radius:8px;padding:6px}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0;gap:12px}
+.metric{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:13px}
+.metric b{display:block;font:700 16px/1.35 ui-monospace,"Noto Sans CJK SC",monospace;margin-top:3px;overflow-wrap:anywhere}
+.metric span{flex:none;background:#e9f2ff;color:#1767eb;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px}
+.metric:nth-child(2) span{color:#0b9282;background:#def9f3}
+.metric:nth-child(3) span{color:#7b5ade;background:#f0eaff}
+#events{overflow:hidden}
+.evtHead{padding:16px 18px 11px}
+.pill{color:#53667e;background:#f1f5fb;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 10px}
+.pill.good,.note.good{background:#e2f9f0;color:#077458}
+.pill.warn,.note.warn{background:#fff0e9;color:#b44729}
+.eventinfo{margin:0 18px 12px;background:#f4f8fd;padding:11px 14px;border-radius:10px;font-size:13px;color:var(--text)}
+.eventinfo strong{color:var(--ink)}
+.tr{gap:12px;padding:9px 18px;width:100%;font-size:12px;justify-content:flex-start;text-align:left;color:var(--text);border-top:1px solid #edf1f8}
+.tr:hover,.tr.focus{background:#edf5ff}.tr.bad{color:#b34221}
+.tr span:first-child{font:12px monospace;width:16px}.tr b{flex:none;font:650 12px monospace;width:65px;color:#2365cb}.tr label{flex:none;width:128px;cursor:pointer;font-size:12px}
+.tr.fail b{color:#cb492a}
+#right{padding:20px 19px}
+.sub{margin:14px 0 15px;line-height:1.8;font-size:14px;color:#435573}
+.employee{background:linear-gradient(118deg,#edf4ff,#f1f8ff);padding:15px 16px;border-radius:13px;margin-bottom:18px}
+.employee .sub{margin:8px 0 0;color:#304d72;line-height:1.75}
+.employee .title{color:#1854b8;font-size:15px}
+#right .title{font-size:15px}
+.link{font-size:12px;font-weight:600;color:var(--blue);gap:5px}
+#fields{display:grid;gap:13px;margin:16px 0}
+.field{display:block;min-width:0;font-size:13px;color:#435371;font-weight:600}
+.field>div{display:flex;align-items:center;gap:5px;background:#fbfdff;border:1px solid #d5dfed;border-radius:9px;margin-top:5px;overflow:hidden}
+.field select,.field input{width:100%;min-width:0;height:39px;font:500 14px/1.5 Inter,"Noto Sans CJK SC",sans-serif;color:var(--ink);background:transparent;border:0;padding:0 10px}
+.field input:focus,.field select:focus{outline:none}.field>div:focus-within{border-color:#4984e4;box-shadow:0 0 0 2px #4984e427}
+.field small{padding-right:10px;white-space:nowrap}
+.primary{background:var(--blue);color:white;border-radius:10px;font-weight:700;padding:12px 15px}
+.primary:hover:not(:disabled){color:white;background:#084dcb}
+.actions{width:100%;margin-bottom:9px}
+#fields.free{grid-template-columns:1fr 1fr;gap:6px 10px}
+#fields.free select,#fields.free input{height:32px}
+#hint{padding:10px 0 5px;font-size:13px;color:#455b79}
+#hint .tip{padding:10px 12px;background:#fff6df;color:#815923;border-radius:10px;margin-top:9px}
+#hint button{color:#966203}
+#hint .tip button{margin-top:8px;text-decoration:underline}
+.note{padding:13px;margin:10px 0;border-radius:10px;background:#f0f6ff;color:#31557e;font-size:13px}
+.note button{margin-top:7px;font-weight:700}
+#deep{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+#deep p{color:#586f8b;font-size:13px;line-height:1.8;margin:8px 0 9px}
+#deep .title svg{color:#9071db}
+dialog{border:0;padding:0;width:min(740px,96vw);color:var(--ink);border-radius:18px;box-shadow:0 24px 100px #182e5b33;max-height:88dvh}
+dialog::backdrop{background:#14284670;backdrop-filter:blur(4px)}
+.modalHead{font-weight:750;font-size:18px;border-bottom:1px solid var(--line);padding:18px 22px;background:white;position:sticky;top:0;z-index:5}
+.modalHead button{color:var(--muted);padding:4px}
+.content{padding:20px 23px 26px;font-size:14px;line-height:1.9}
+.content p{margin:8px 0 15px;color:#445974}
+.content .note{font-size:14px;margin:16px 0}
+.content h2{font-size:22px}.content h3{font-size:16px}
+.content .rail{padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{padding:5px 11px;font-size:13px;font-weight:600;border-radius:8px;background:#f1f5fa;color:var(--text)}
+.tabs button.on{color:#fff;background:var(--blue)}
+details{margin:12px 0;background:#f6f8fc;border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}details p{margin-bottom:0!important}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#132748;color:white;border-radius:10px;padding:12px 23px;box-shadow:0 4px 15px #0002;z-index:20;pointer-events:none}
+#toast:empty{display:none}
+@media(max-width:1250px){main{grid-template-columns:210px minmax(0,1fr) 278px;gap:15px;padding:18px 15px}#right{padding:15px}.metric{padding:12px;gap:8px}.metric span{width:30px;height:30px}.rail{padding:8px 5px}.unit{font-size:13px;gap:7px}.metric b{font-size:14px}}
+@media(max-width:1120px){#left{display:none}main{grid-template-columns:minmax(0,1fr) 280px}.burger{display:flex}.headBtns button{font-size:12px}header{gap:4vw}.tr label{width:100px}}
+@media(max-width:875px){.metric span{display:none}#stats{gap:7px}.tr label{display:none}#transport{padding:8px;gap:5px}#transport button{padding:6px}.headBtns button{padding:6px 9px}nav{gap:15px}.brand{font-size:18px}#score{gap:10px}.canvasTop small{font-size:11px}}
+@media(max-width:770px){header{height:auto;flex-wrap:wrap;padding:13px 16px 0;gap:6px 12px}.brand svg{width:31px;height:31px}nav{order:3;width:100%;justify-content:space-around;height:45px;font-size:13px}nav svg{width:16px;height:16px}main{display:flex;flex-direction:column;gap:13px;padding:16px 11px}.stage{display:contents}.heading{width:100%;margin:0}.headBtns{gap:4px}#guide svg{display:none}#right{order:3;width:100%}#events{order:4;width:100%}#diagram,#stats{width:100%}#stats{margin:0}.tr label{display:block}.metric span{display:flex}#fields{grid-template-columns:repeat(2,minmax(0,1fr))}.employee{padding:12px}.employee .sub{font-size:13px}.canvasTop{padding:10px 12px 1px}#scene{min-height:0;max-height:unset}.tr{gap:6px;padding:8px 12px}.tr label{width:86px}.canvasTop small{margin-left:2px}.metric b{font-size:14px}.metric{padding:9px}.metric small{font-size:11px}}
+@media(max-width:540px){.metric span{display:none}#scene{min-width:535px}#diagram.fit #scene{min-width:0}#transport{min-height:49px}#transport .steps{width:42px;font-size:11px}#transport .play{padding:8px 9px}#transport select{padding:5px 2px}.tr label{display:none}.heading{flex-wrap:wrap}.headBtns{margin-left:auto}h1{font-size:19px}#kind{font-size:11px}.headBtns button{font-size:11px}.brand{gap:7px}.metric b{font-size:13px}.content{padding:14px 16px}.canvasTop small{font-size:10px}.field{font-size:12px}.tr b{width:47px}#toast{width:max-content;max-width:90vw}.field select,.field input{font-size:13px;padding:0 5px}}
+
+@media(min-width:541px){#diagram.large #scene{min-width:920px;max-height:unset}}
+#scene .device text,#scene .device circle{pointer-events:none}
+
+</style></head>
+<body><header><div class="brand"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="12" fill="#0965ec"/><path d="M5 15L31 7 23 32 16 21Z" fill="white"/><path d="M16 21L31 7 20 25 12 29Z" fill="#81e6fe"/></svg>网络工坊</div><nav id="nav"></nav><div id="score"></div></header>
+<main>
+<aside id="left"></aside>
+<div class="stage">
+<div class="heading"><div><div id="kind"></div><h1 id="title"></h1></div><div class="headBtns"><button data-a="menu" class="burger">切换关卡</button><button data-a="guide" id="guide"></button></div></div>
+<section id="diagram"><div class="canvasTop"><div><i></i><strong>网络拓扑</strong><small id="graphMode"></small></div><button data-a="zoom" id="zoom"></button></div><div class="scrollScene"><svg id="scene" viewBox="0 0 750 298" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="网络设备与链路"></svg></div>
+<div id="transport"></div></section>
+<div id="stats"></div>
+<div id="events" class="card"></div></div>
+<aside id="right"></aside>
+</main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const icons={"PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","Route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>","Cable":"<path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\"/><path d=\"M17 21v-2\"/><path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\"/><path d=\"M21 21v-2\"/><path d=\"M3 5V3\"/><path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\"/><path d=\"M7 5V3\"/>","Blocks":"<path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\"/><rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","Server":"<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"/><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"/>","Radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","StepBack":"<path d=\"M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z\"/><path d=\"M21 20V4\"/>","StepForward":"<path d=\"M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/><path d=\"M3 4v16\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","ListTree":"<path d=\"M8 5h13\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"M3 10a2 2 0 0 0 2 2h3\"/><path d=\"M3 5v12a2 2 0 0 0 2 2h3\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+'use strict';
+const C=[],L=[],D={}
+const num=(key,label,val,lo,hi,unit='',step=1)=>{D[key]={label,val,lo,hi,unit,step}}
+const sel=(key,label,val,opts)=>{D[key]={label,val,opts}}
+const ch=(title,icon,topic,why,example,question,answer)=>C.push({title,icon,topic,why,example,question,answer})
+function lab(title,target,fields,init,solution,tip,why,opt={}) {
+ const keys=fields.split(' '), fill=a=>Object.fromEntries(keys.map((k,i)=>[k,a[i]??D[k].val]))
+ L.push({title,target,keys,init:fill(init),solution:fill(solution),tip,why,opt,group:C.length-1})
+}
+function cfg(l){return {...Object.fromEntries(Object.entries(D).map(([k,d])=>[k,d.val])),...l.init}}
+const vn=['10','20','30']
+num('a','工作站 · 192.168.1.x',10,0,255)
+num('b','文件机 · 192.168.1.x',50,0,255)
+num('p','两台主机的前缀长度',24,24,30,'位')
+sel('av','工作站端口 VLAN','10',vn);sel('bv','文件机端口 VLAN','10',vn)
+sel('cv','访客端口 VLAN','20',vn)
+sel('wire','文件机链路','已连接',['已断开','已连接'])
+sel('arp','工作站 ARP 缓存','空',['空','旧网卡','当前网卡'])
+ch('以太网与局域网','Cable','帧如何找到下一台设备','交换机按 VLAN 与源 MAC 学习端口，再按目的 MAC 转发。广播只在同一 VLAN 泛洪。主机先用自身掩码判断目的 IP 是否直连，直连就解析目标的 MAC，跨网段就解析网关的 MAC。交换机的转发表与主机的 ARP 表各自独立。','192.168.1.10/24 向 .50 发送数据，首次用广播询问谁拥有 .50。收到单播 ARP 应答后，主机才向文件机的 MAC 发送 IP 报文。若换成 /27，两个地址会分处不同子网。','同一交换机上的两台设备为何可能无法互通？','检查链路、接入口 VLAN、IP 和前缀、重复地址与旧 ARP 记录。相同网段地址不能穿越互相隔离的 VLAN。')
+lab('点亮第一条链路','让工作站通过交换机访问文件机，收到一次 ICMP 回应。','wire bv',['已断开','10'],['已连接','10'],'先看文件机到交换机的虚线。检查物理连接后，再确认两端口均属于 VLAN 10。','链路断开时，交换机不会把帧送往该口。先排物理层，避免盲目修改地址。')
+lab('搬迁后的地址冲突','保留文件机末位 50，给工作站分配同网段的其他可用地址。','a p',[50,24],[10,24],'本实验保留 .0、.1、.200 和 .255。尝试更换工作站地址。','同一广播域应使用唯一的主机地址。地址重复时，缓存映射可能在两块网卡之间跳变。')
+lab('找回消失的广播','工作站和文件机都要加入业务 VLAN 10，并完成 ARP 与回显。','av bv',['20','30'],['10','10'],'业务标识为 10。端口 VLAN 不同会阻断 ARP 广播。','接入口接收普通以太帧后，交换机用端口配置归入对应 VLAN。跨 VLAN 通信需要三层转发。',{biz:true})
+lab('访客网络隔离','业务设备保留 VLAN 10。访客改接 VLAN 20，且不能收到业务广播。','bv cv',['10','10'],['10','20'],'检查访客主机是否收到 ARP 广播。给访客单独的广播域。','把访客端口划到独立 VLAN 可缩小广播域。部署三层网关时还需独立的访问策略。',{iso:true})
+lab('更换网卡后的故障','保留工作站 .10，让它重新解析文件机 .50 的新 MAC，并恢复访问。','arp p',['旧网卡',27],['空',26],'先让 .10 和 .50 处于同一子网，再清空旧缓存，观察重新广播。','/27 每段 32 个地址，/26 每段 64 个。换网卡后旧映射仍可能有效到老化超时。',{renew:true})
+num('net','子网起点 · 192.168.50.x',0,0,255)
+num('prefix','子网前缀长度',26,24,30,'位')
+num('host','终端地址末位',20,0,255)
+num('gw','网关地址末位',1,0,255)
+ch('IPv4 与子网规划','Blocks','从掩码算出地址边界','将 /24 分配给多个部门。前缀 /p 的 IPv4 地址块共有 2^(32−p) 个地址。这里使用普通广播子网，因此网络地址与广播地址不能作为主机。按需求从大到小分配，检查起点对齐与范围不重叠。','一个部门有 27 台终端和一个网关。16 个地址不够，32 个地址可提供 30 个主机位，所以选择 /27。如果 .0～.63 已预留，可从 .64/27 开始，广播为 .95。','为何 /26 不能从 .80 开始？','/26 的地址块大小为 64，最后一段必须按 64 对齐。.80/26 描述的是 .64/26 子网内的主机。/31 点对点链路另有规则，本组不使用。')
+function plan(title,need,start,how,begin,sol,why){
+ lab(title,'192.168.50.0/24 中，为 '+need+' 台终端和 1 个网关分配最小子网，从 .'+start+' 开始。网关用'+(how?'最后':'第一')+'个可用地址。','net prefix gw host',begin,sol,'共需 '+(need+3)+' 个地址（含网络与广播）。向上取 2 的幂，网络末位加块大小再减一就是广播。',why,{need,start,how})
+}
+plan('研发楼扩容',100,0,0,[0,26,1,100],[0,25,1,100],'把容量和利用率一起考虑。/25 提供 126 个主机地址，还可把另半段分配给其他楼层。')
+plan('仓库扫码终端',58,128,1,[120,25,255,144],[128,26,190,144],'相邻子网可以使用不同掩码。最后一个可用地址比广播地址小一。')
+plan('门店收银网络',26,192,0,[192,28,193,222],[192,27,193,222],'容量包含网关。掩码过长会让部分设备落到下一个子网。')
+plan('实验室小分区',12,224,1,[224,27,240,239],[224,28,238,230],'广播地址无法分配给普通设备。预留上一个子网的边界，避免同一地址出现在两个部门。')
+plan('机房管理网段',4,240,0,[238,28,241,247],[240,29,241,246],'4 台终端加 1 个网关至少需要 5 个主机位。/30 只有两个可用地址，/29 则有六个。')
+sel('via','默认路径','自动选路',['自动选路','北线','南线'])
+sel('route','更具体的静态路由','无',['无','203.0.113.0/24 → 北线','203.0.113.9/32 → 南线'])
+num('north','北线首段代价',3,1,30)
+num('south','南线首段代价',7,1,30)
+num('ttl','初始 TTL',8,1,64,'跳')
+sel('up','北线出口链路','在线',['在线','维护'])
+sel('nat','出口源地址转换','启用',['启用','关闭'])
+ch('路由与转发','Route','经由哪条路径离开本地网络','转发先按目的地址做最长前缀匹配。同一前缀、同一路由来源内才比较度量。这里两条默认候选按整条线路代价选择，北线余下代价 6，南线为 3。平局时选北线。手动路径和更具体路由固定下一跳。','路由器收到 TTL 为 1 的报文，若还需转发，就将其丢弃并通常发回 ICMP 时间超时。穿过三台路由器到达服务器，初始 TTL 至少为 4。','经过路由器后，帧和 IP 头会怎样变化？','每跳重新封装链路层头，TTL 递减。常规转发保留源和目的 IP。源 NAT 在边界修改源地址，并用状态表把回包转回内网。')
+lab('分支专线选路','把访问 203.0.113.9 的流量引向代价更低的北线，总代价不超过 10。','via north south',['南线',8,7],['自动选路',3,7],'总成本为首段加余下各段。北线再加 6，南线再加 3。','度量是管理员或协议约定的选路权重。最低代价不一定等于实测延迟最小。',{north:true})
+lab('卡在第三跳','保留南线，使用刚好能到达服务器的最小 TTL。','via ttl',['南线',3],['南线',4],'发送端和服务器不消耗中间转发跳数。三次转发后还要至少剩 1。','TTL 在 IPv4 路由转发时减少，限制循环报文的寿命。探测时可逐次增加初始值并观察失败位置。',{min:true})
+lab('最长前缀优先','默认方向保持北线。单独把 203.0.113.9 发往南线，其他地址维持默认方向。','via route',['北线','203.0.113.0/24 → 北线'],['北线','203.0.113.9/32 → 南线'],'只影响一个 IPv4 目的地，需要全 32 位都匹配。','更长的匹配前缀代表更具体的目的范围，优先于默认路由。',{lpm:true})
+lab('出口地址转换','让私网终端经北线访问外部服务器，回包也必须成功返回。','nat via',['关闭','北线'],['启用','北线'],'观察边界出口处源地址变化。示例上游没有到 10.0.0.0/24 的路由。','教学出口用 198.51.100.2 建立临时转换。真实部署还应考虑回程对称性和映射容量。',{snat:true})
+lab('夜间链路维护','北线出口保持维护，通过自动选路让业务切换至南线。','via route up',['北线','203.0.113.0/24 → 北线','维护'],['自动选路','无','维护'],'取消固定指向故障链路的路由。自动模式按剩余可用路径重新计算。','这里模拟已收敛的链路状态。实际检测、更新和收敛都需要时间。',{fail:true})
+sel('relay','DHCP 中继','启用',['启用','关闭'])
+num('pool','地址池首地址末位',40,0,255)
+num('size','池内地址个数',24,1,255,'个')
+sel('zone','lab.example 的记录','A · 192.0.2.8',['A · 192.0.2.8','A · 192.0.2.4','CNAME · api.example','无记录'])
+sel('cached','本地缓存','无',['无','旧地址 · 余 60 秒','新地址 · 余 60 秒'])
+num('wait','查询前等待',0,0,120,'秒')
+sel('dns','解析器服务','就绪',['就绪','暂停'])
+ch('DHCP 与 DNS','Server','先获得地址，再找到服务','DHCP 初次分配采用 Discover、Offer、Request、ACK。客户端从 UDP 68 发向服务端 UDP 67。路由器通常不转发局域网广播，跨网段要由中继把请求交给服务器。DNS 递归解析器代客户端查询并按有效期缓存答案。','lab.example 的旧地址为 192.0.2.4，新服务器是 .8。当缓存还剩 60 秒时，即使权威数据已经更新，客户端也可能继续访问旧地址。CNAME 则把别名指向另一域名。','DHCP 正常就一定能按域名访问网站吗？','未必。还需检查解析器地址、DNS 记录、缓存、路由及实际应用服务。DNS 的 TTL 以秒计，和 IP 报文的跳数不同。')
+lab('跨网段领地址','让新设备通过网关中继，完成四步 DHCP 租约协商。','relay pool',['关闭',40],['启用',40],'DHCP 服务在另一个网段。第一个广播不会自己跨过路由器。','中继携带客户端所在网段的信息，服务端利用它选择匹配的地址池。',{dhcp:true})
+lab('租约池耗尽','保留 .1～.39 的固定设备，.40 起已有 20 个租约。为 15 台新设备预留足够地址，最大到 .99。','pool size',[40,22],[40,35],'地址池固定从 .40 开始。旧租约和新增终端要一起算。','网关、打印机和服务器地址应从动态池中排除。高峰时要核对剩余容量和租期。',{dhcp:true,crowd:true})
+lab('服务域名上线','恢复解析器，使用直接 A 记录把 lab.example 指向 192.0.2.8。','dns zone',['暂停','无记录'],['就绪','A · 192.0.2.8'],'A 记录给出 IPv4 地址。先确认递归解析器提供服务。','终端请求递归解析。实验将上级区委派折叠为一次权威查询。',{direct:true})
+lab('迁移后的缓存','保持旧缓存，等待其恰好过期，再向已更新的权威服务器查询新地址。','cached wait',['旧地址 · 余 60 秒',5],['旧地址 · 余 60 秒',60],'剩余 TTL 为 60 秒。观察命中缓存与重新发起查询的区别。','迁移前应提前降低 TTL 并等待旧 TTL 结束，切换后留出并行服务时间。',{expire:true})
+lab('别名跟随主站','让 lab.example 始终跟随 api.example，避免维护两份地址。','zone cached',['A · 192.0.2.8','新地址 · 余 60 秒'],['CNAME · api.example','无'],'选择别名记录并让本次查询真正抵达权威端。','CNAME 只给出规范名称，解析器还要继续查目标地址。别名链过长会增加解析开销。',{alias:true})
+
+num('ack','第三次握手 · ACK',7001,0,99999)
+num('seq','首段数据 · SEQ',1001,0,99999)
+num('next','数据确认 · ACK',1501,0,99999)
+num('mss','发送数据段大小',1460,100,2000,'B')
+num('mtu','路径 MTU',1500,576,2000,'B')
+num('rto','固定超时阈值',300,1,3000,'ms')
+num('win','接收窗口',64000,1000,512000,'B')
+num('rtt','往返延时 RTT',50,5,500,'ms')
+ch('TCP 可靠传输','ArrowLeftRight','字节序号、重传与流量控制','TCP 双方各自维护发送序号。SYN 消耗一个序号，纯确认不消耗。ACK 表示下一个期望接收的字节，累计确认之前连续收到的数据。三次握手确认双方可收发并同步初始序号。','不带选项的 IPv4 和 TCP 各使用 20 字节头，路径 MTU 为 1500 时，最大单段负载为 1460 字节。发送窗口 64,000 字节、RTT 50 ms，忽略丢包和头部时，接收窗口限制约 10.24 Mbit/s。','窗口足够大就能填满链路吗？','还受拥塞窗口、链路容量、发送速率和丢包影响。这里只估算接收窗口给出的上限，定时器实验使用固定阈值，真实 TCP 会自适应并退避。')
+lab('补齐三次握手','客户端初始序号 1000，服务端为 7000。填入最终确认号和紧接着的首段数据序号。','ack seq',[7000,1000],[7001,1001],'SYN 各消耗一个序号。ACK 对应对方，SEQ 对应自己。','接收方确认的是下一期待序号。握手的纯 ACK 没有负载，不额外消耗序号。',{hand:true})
+lab('确认下一个字节','客户端首段发出 500 字节。根据起始序号设置服务端返回的累计确认号。','seq next',[1001,1500],[1001,1501],'首字节 1001，最后一个字节是 1500。ACK 指下一期待字节。','累计确认不是报文个数。接收方可以一次确认已按序收到的多段数据。',{bytes:true})
+lab('隧道封装开销','路径 MTU 固定为 1400 B。按无选项 IPv4/TCP 头设置最大无分片数据段。','mtu mss',[1400,1460],[1400,1360],'两层各扣除 20 B。链路层头不属于 IP MTU。','隧道降低内层可用 MTU。实验设置禁止分片，过大的数据包需降低发送尺寸。',{tunnel:true})
+lab('避免过早重发','模仿固定定时器。在 180 ms 往返时延下为一次确认预留 20～40 ms 抖动余量。','rtt rto',[180,120],[180,210],'超时时间要比 RTT 长，过长又会延误真实丢包后的恢复。','这是定时器机制练习。实际 TCP 依据平滑 RTT 和偏差动态设置 RTO，协议实现还有最小 RTO 等限制。',{timer:true})
+lab('跑满长距离专线','RTT 为 80 ms。为 20 Mbit/s 链路配置恰好够用的最小接收窗口，按字节计算。','win rtt',[64000,80],[200000,80],'带宽乘 RTT 得到在途位数，再除以 8 换成字节。双端已协商窗口扩大。','带宽延迟积是管道装满时需要的在途数据量。这里忽略头部、丢包和慢启动。',{bdp:true})
+sel('url','访问协议','HTTPS',['HTTP','HTTPS'])
+sel('port','目的端口','443',['80','443','8080'])
+sel('hostName','请求主机','shop.example',['shop.example','api.example','old.example'])
+sel('cert','服务端证书名','shop.example',['shop.example','api.example','old.example'])
+sel('path','请求路径','/items',['/item','/items','/v2/items'])
+sel('back','网关上游','商品服务',['商品服务','已下线的旧服务','订单服务'])
+sel('method','HTTP 方法','GET',['GET','POST','HEAD'])
+sel('etag','If-None-Match','未发送',['未发送','"v1"','"v2"'])
+ch('Web 与缓存','Globe','从连接建立到应用响应','请求经过传输连接、可选的 TLS 握手、HTTP 路由以及上游服务处理。本组网关仅在 443 提供 HTTPS，80 会重定向。证书仅模拟名称匹配，其余检查假设成功。网关负责选择后端并将响应转发给用户。','GET /items 在 shop.example 返回商品列表。资源版本为 "v2"。客户端带 If-None-Match: "v2" 发起条件 GET，服务器可回复 304，客户端复用已经缓存的内容。','404、405 和 502 分别该往哪里查？','404 先检查地址和资源，405 检查该资源允许的请求方法，502 检查网关和上游的连接或响应。先确认收到的是哪一层返回的状态。')
+lab('消除多余重定向','浏览器直接走加密入口，一次请求取得商品列表，避免 301 跳转。','url port',['HTTP','80'],['HTTPS','443'],'本实验只开放明文 80 和加密 443。让协议与监听端口一致。','明文入口可告知浏览器新的地址。将链接直接指向最终地址可以节省一次往返。')
+lab('站点更名','商品站已改名为 shop.example。用匹配的证书名完成握手并访问新站。','hostName cert',['old.example','old.example'],['shop.example','shop.example'],'请求主机和证书覆盖的名称要对应，旧站没有商品路由。','名称匹配用于确认连接到期望的服务。真实浏览器还会验证有效期、签发链和用途。')
+lab('修正资源地址','读取完整的商品列表。服务提供 /items 接口，只接受读取操作。','path method',['/item','POST'],['/items','GET'],'先看路径是否存在。只需要响应头用 HEAD，需要实体内容用 GET。','路径中每个字符都是路由的一部分。GET 的语义是获取资源，服务可以拒绝不支持的方法。')
+lab('找回失联的上游','新版接口前缀是 /v2。让网关把商品请求交给正确的在线服务。','path back',['/items','已下线的旧服务'],['/v2/items','商品服务'],'先按新版路径匹配规则，再看网关转发给谁。','反向代理可以统一入口和路由规则。网关可以正常应答而上游发生故障。',{v2:true})
+lab('复用已下载的内容','浏览器缓存有 "v2"。通过条件 GET 检查新鲜度，收到 304 并避免重复传输正文。','method etag',['GET','"v1"'],['GET','"v2"'],'用当前副本的 ETag 作为验证器。服务器版本也为 "v2"。','304 是对条件请求的响应，说明可继续使用本地副本。正常 GET 返回 200 通常包含正文。',{cache:true})
+sel('topic','ESP32 发布主题','room/1/temp',['room/1/temp','room/2/temp','room/1/light'])
+sel('sub','仪表盘订阅过滤器','room/1/temp',['room/1/temp','room/2/temp','room/+/temp','room/#'])
+sel('qos','发布 QoS','0',['0','1'])
+sel('sq','订阅授权上限','1',['0','1'])
+sel('retain','保留最新值','关闭',['开启','关闭'])
+num('keep','Keep Alive',60,10,240,'秒')
+num('ping','空闲心跳周期',30,5,200,'秒')
+num('interval','每台上报间隔',1,1,60,'秒')
+num('payload','单条总线开销',200,100,600,'B')
+ch('物联网与 MQTT','Radio','让终端与仪表盘解耦','MQTT 客户端通过代理发布和订阅主题。发布者无需知道每个接收端地址。过滤器中的 + 匹配一层，# 匹配余下的多层。QoS 0 至多一次，QoS 1 至少一次，接收端需容忍重复。本组使用 MQTT 3.1.1 的简化会话。','ESP32 把温度发布到 room/1/temp。仪表盘订阅 room/+/temp 可以同时接收多个房间的温度，又不会看到照明消息。保留消息让后来订阅的设备立即得到最新值。','有了 QoS 1 还需要业务去重吗？','需要。确认丢失时消息可能重复。可携带终端标识、递增序号和采样时刻。代理到订阅者的 QoS 还受订阅时授权等级限制。')
+lab('温室监视大屏','接收 1 号和 2 号房间的全部温度消息，排除所有照明主题。','topic sub',['room/1/temp','room/#'],['room/1/temp','room/+/temp'],'用单层通配符替代房间编号，最后一层限定为 temp。','精确订阅能减少无关业务开销。全量通配符会把照明等事件也送到温度面板。',{topics:true})
+lab('可靠的报警投递','要求发布到代理、代理到仪表盘两段都使用 QoS 1，观察两次 PUBACK。','qos sq',['0','0'],['1','1'],'两段交付分别选择等级，订阅端不能把发布端的 QoS 0 提升为 1。','发布者收到代理确认只说明第一段完成。最终业务处理成功还需要应用层确认。',{reliable:true})
+lab('打开即见温度','终端先发消息，大屏稍后订阅。无需等待下一次采样就读到刚才的温度。','retain sub',['关闭','room/2/temp'],['开启','room/1/temp'],'打开保留标记并匹配 room/1/temp。','保留消息只保留每个主题的最新状态，历史趋势需要单独存储。',{late:true})
+lab('电池终端保活','服务要求 Keep Alive 固定为 60 秒。留至少 5 秒余量，用尽可能长的心跳间隔节省电量。','keep ping',[60,100],[60,55],'空闲时客户端应在约定间隔内发控制报文。服务器通常会在 1.5 倍间隔无数据后断开。','空闲心跳可检测半开连接。深度休眠的设备往往选择短暂唤醒后重连。',{heartbeat:true})
+lab('一百台设备共享网关','每台每次总计 200 B，100 台节点平均上行预算 40 kbit/s。选择尽可能短的整数秒上报间隔。','interval payload',[1,200],[4,200],'100 × 200 × 8 位除以间隔秒数。采用十进制 kbit/s。','平均值满足预算并不能排除瞬间拥塞。实际可让节点错开上报，并预留重传余量。',{fleet:true})
+
+
+function model(l,d) {
+ const n={},e=[],t=[],o=l.opt,stats=[]
+ const node=(id,x,y,k,title,addr,role)=>n[id]={id,x,y,k,title,addr,role}
+ function link(id,label='',on=true){e.push({id,label,on})}
+ function msg(hops,proto,summary,detail='',bad=false){
+  const start=hops[0],end=hops.at(-1)
+  t.push({hops,proto,summary,detail,bad,start,end})
+ }
+ function fail(h,p,s,x=''){msg(h,p,s,x,true)}
+ const st=(x,y)=>stats.push([x,y])
+ const ok=(h,p,s,x)=>msg(h,p,s,x)
+ function lan(){
+  const {a,b,p,av,bv,cv,wire,arp}=d
+  node('A',75,130,'pc','工作站 A','192.168.1.'+a,'发起 ICMP 回显请求。先检查本网段，再查 ARP 表。网卡 MAC 尾号为 0A。')
+  node('S',282,130,'sw','接入交换机','SW-01','按接入口划分 VLAN，学习收到帧的源 MAC，广播只在帧所属 VLAN 内复制。')
+  node('B',666,130,'server','文件机 B','192.168.1.'+b,'在收到本机目标地址的 ARP 请求后发送应答。当前网卡 MAC 尾号为 32。')
+  node('V',451,216,'pc','访客终端','192.168.1.200','访客终端不应收到业务网络的广播。是否同一广播域由接入 VLAN 决定。')
+  node('G',451,46,'router','楼层网关','192.168.1.1','接入 VLAN 10，作为外部网段的下一跳。本组只验证本地直接通信。')
+  link('AS','VLAN '+av);link('SB','VLAN '+bv,wire==='已连接');link('SV','V'+cv);link('SG','V10')
+  const size=2**(32-p),base=Math.floor(a/size)*size
+  st('前缀','/'+p);st('主机范围','.'+(base+1)+' – .'+(base+size-2));st('访客域',av===cv?'同域':'隔离')
+  msg('A','IPv4','检查目标 192.168.1.'+b,'工作站从 192.168.1.'+a+'/'+p+' 发起，直连网络起点为 .'+base+'。')
+  if([a,b].some(v=>v%size===0||v%size===size-1||[1,200].includes(v)))return fail('A','IPv4','地址被预留或落在子网边界','主机地址不能使用网络地址、广播地址和已分配地址。')
+  if(a===b)return fail('A','IPv4','工作站地址与文件机重复')
+  if(Math.floor(b/size)!==Math.floor(a/size))return fail('A','IPv4','文件机在另一个子网，本地直连失败','当前前缀 /'+p+' 将两个地址分到不同的网络。')
+  if(arp==='旧网卡')return fail('AS','ARP','仍在向旧网卡发送','旧映射 MAC 尾号为 31，当前设备尾号为 32。')
+  if(arp==='空'){
+   msg('AS','ARP','广播查询 .'+b+' 的网卡地址','以太网目的地址 FF:FF:FF:FF:FF:FF。交换机学习源地址和入端口。')
+   if(av==='10')msg('SG','ARP','楼层网关收到广播，不是目标')
+   if(av===cv)msg('SV','ARP','访客也收到业务广播','相同 VLAN 会泛洪广播帧。')
+  }
+  if(wire!=='已连接')return fail('S','L1','文件机端口没有物理链路','连接文件机和交换机后再试。')
+  if(av!==bv)return fail('S','VLAN','交换机阻止跨 VLAN 转发','入端口 '+av+' 与文件机端口 '+bv+' 属于不同广播域。')
+  if(arp==='空'){msg('SB','ARP','交换机向文件机复制广播帧');msg('BSA','ARP','文件机单播应答 .'+b+' → MAC …:32','交换机学习文件机源 MAC，工作站记录映射。')}
+  else msg('A','ARP','已有有效缓存，跳过广播')
+  msg('ASB','ICMP','Echo Request · id 01 / seq 1','工作站封装 IPv4 报文，交换机按目的 MAC 送往文件机。')
+  msg('BSA','ICMP','Echo Reply · seq 1','回显已完成。交换机在二层转发，不会递减 IP 的 TTL。')
+  if((o.biz||o.iso)&&av!=='10'||o.iso&&cv!=='20')return fail('S','验收','通信成功，但端口策略未满足任务')
+  if(o.renew&&arp!=='空')return fail('A','验收','通信已通，还需要实际重新学习地址')
+ }
+ function subnet(){
+  const {net,prefix,gw,host}=d,{need,start,how}=o
+  const size=2**(32-prefix),base=Math.floor(net/size)*size,end=base+size-1
+  node('H',92,133,'pc','部门终端','192.168.50.'+host,'终端与网关使用相同前缀。地址不可和其他设备重复。')
+  node('S',365,133,'sw','接入交换机',need+' 台终端','普通二层交换不占用业务主机地址。这里忽略设备管理地址。')
+  node('R',651,133,'router','部门网关','192.168.50.'+gw,'网关在本子网占用一个主机地址，连接其他子网。')
+  link('HS','LAN');link('SR','/'+prefix)
+  st('子网','.'+base+'/'+prefix);st('广播','.'+end);st('可用 / 需求',(size-2)+' / '+(need+1))
+  msg('R','CIDR','子网掩码 255.255.255.'+(256-size),'每块 '+size+' 个地址，当前可分配 .'+(base+1)+' 至 .'+(end-1)+'。')
+  if(net!==base||base!==start)return fail('R','CIDR','子网起点没有按预留边界对齐','该区域应从 .'+start+' 开始，块大小为 '+size+'。')
+  if(need+1>size-2)return fail('R','容量','还缺 '+(need+3-size)+' 个可用地址')
+  if(need+1<=size/2-2)return fail('R','容量','仍能缩小子网，尝试更长前缀')
+  msg('RS','IPv4','网关配置 /'+prefix+' 直连子网')
+  if(gw!==(how?end-1:base+1))return fail('R','IPv4','网关未使用指定端点')
+  if(host<=base||host>=end||host===gw)return fail('H','IPv4','终端地址越界、重复或被预留')
+  msg('HSR','ARP','终端确认网关地址 .'+gw)
+  msg('RSH','ARP','网关发回 MAC，子网验收完成','当前还可增加 '+(size-3-need)+' 台设备。')
+ }
+ function routing(){
+  node('H',62,136,'pc','工作站','10.0.0.8','访问外网时将数据交给默认网关，目标 IP 仍为远端地址。')
+  node('A',218,136,'router','分支路由','R1','先查更具体前缀，再比较候选路径总成本。')
+  node('B',375,58,'router','北线路由','R2','北线后段代价为 6。维护时到出口的链路断开。')
+  node('C',375,218,'router','南线路由','R3','南线后段代价为 3。北线故障后可承接业务。')
+  node('E',532,136,'router','边界出口','198.51.100.2','在内外网之间转发。源地址转换开启时，回包查表恢复内部目的地址。')
+  node('S',688,136,'server','服务站','203.0.113.9','示例公网服务只配置到示例公网的回程路由。')
+  const {via,route,north,south,up,nat,ttl}=d,offline=up==='维护',bn=north+6,bs=south+3
+  link('HA');link('AB',north);link('BE',6,!offline);link('AC',south);link('CE',3);link('ES')
+  const x=(route!=='无'?route.endsWith('北线'):via==='自动选路'?!offline&&bn<=bs:via==='北线')?'B':'C'
+  st('北线代价',offline?'断开':bn);st('南线代价',bs);st('初始 TTL',ttl)
+  msg('HA','IPv4','目的 203.0.113.9 · TTL '+ttl,'目的 MAC 是分支网关的接口地址。')
+  msg('A','FIB','选择'+(x==='B'?'北':'南')+'线 · '+(x==='B'?bn:bs),'命中 '+(route==='无'?'默认路由，模式为'+via:route)+'。')
+  const q='A'+x+'ES'
+  for(let i=0;i<3;i++){
+   if(ttl<=i+1)return fail(q[i],'ICMP','TTL 递减为 0，转发终止','此处为第 '+(i+1)+' 台路由器。')
+   if(i===1&&x==='B'&&offline)return fail('B','链路','北线出口正在维护，固定路径失效')
+   msg(q.slice(i,i+2),i===2&&nat==='启用'?'SNAT':'IPv4','转发 · TTL '+(ttl-i-1),'源 '+(i===2&&nat==='启用'?'198.51.100.2':'10.0.0.8')+' → 203.0.113.9。')
+  }
+  if(nat==='关闭')return fail('S','IPv4','服务站缺少到 10.0.0.8 的回程路由')
+  msg('SE'+x+'AH','ICMP','回包到达边界并还原内网地址','本例回程沿原路返回，初始 TTL 为 64。')
+  if(o.north&&(x!=='B'||bn>=bs||bn>10)||o.min&&(x!=='C'||ttl!==4)||o.lpm&&(x!=='C'||via!=='北线'||route==='无')||o.snat&&x!=='B'||o.fail&&(!offline||route!=='无'||via!=='自动选路'))fail('A','验收','链路可达，但路由策略未达标',l.target)
+ }
+ function services(){
+  const h=o.dhcp,{relay,pool,size,zone,cached,wait,dns}=d
+  node('A',73,143,'pc','新终端',h?'0.0.0.0':'10.8.0.40','启动时申请地址，获得配置后可根据域名寻找业务服务。')
+  node('G',288,h?143:97,'router',h?'中继网关':'递归解析器',h?'10.8.0.1':'10.8.0.2',h?'将 DHCP 请求转发到远端服务器。':'代终端发起递归解析，按记录有效期缓存答案。')
+  node('B',621,h?143:57,'server',h?'DHCP 服务':'权威 DNS','192.0.2.53',h?'按中继提供的网段信息选择地址池。':'管理 lab.example 和 api.example 的记录。')
+  link('AG',h?'局域网':'UDP 53');link('GB',h?'中继':'查询')
+  if(h){
+   const used=o.crowd?20:0,req=o.crowd?15:1
+   st('地址段','.'+pool+' – .'+(pool+size-1));st('已租用',used);st('剩余',Math.max(0,size-used))
+   msg('AG','DHCP','Discover · 0.0.0.0 → 广播','客户端 UDP 68 → 服务端 UDP 67，初次请求尚无有效地址。')
+   if(relay==='关闭')return fail('G','DHCP','广播停在网关，服务端没有收到请求')
+   msg('GB','DHCP','Relay · 附上网关地址 10.8.0.1')
+   if(pool<40||pool+size>100||o.crowd&&pool!==40)return fail('B','DHCP','地址池和预留区重叠或起点错误','可租用范围 .40～.99，保留已有租约。')
+   if(size-used<req)return fail('B','DHCP','剩余租约不足，无法满足整批终端')
+   msg('BGA','DHCP','Offer · 推荐地址 10.8.0.'+(pool+used))
+   msg('AGB','DHCP','Request · 选择该租约')
+   return msg('BGA','DHCP','ACK · 下发地址、掩码、网关和 DNS','展示批次中的第一台设备。')
+  }
+  node('S',621,216,'server','应用主机','192.0.2.8','只有新地址提供服务。旧主机 .4 已下线。');link('AS','业务流量')
+  const hit=cached!=='无'&&wait<60
+  st('本地缓存',hit?'命中':'未命中');st('剩余 TTL',hit?(60-wait)+' s':'—');st('服务地址','.8')
+  if(hit)msg('A','缓存','命中'+cached.slice(0,3)+'，跳过网络查询')
+  else{
+   msg('AG','DNS','QNAME lab.example · A')
+   if(dns==='暂停')return fail('G','DNS','递归服务无响应')
+   msg('GB','DNS','递归器请求权威答案')
+   if(zone==='无记录')return fail('BG','DNS','NXDOMAIN · 域名不存在')
+   msg('BG','DNS',zone)
+   if(zone.startsWith('CNAME')){msg('GB','DNS','查询 api.example');msg('BG','DNS','A · 192.0.2.8')}
+   msg('GA','DNS','返回最终 IPv4 地址')
+  }
+  if(hit?cached.startsWith('旧'):zone.endsWith('.4'))return fail('A','服务','解析为 192.0.2.4，旧服务已下线')
+  msg('AS','HTTP','按地址访问新服务')
+  if(o.alias&&(hit||!zone.startsWith('CNAME'))||o.direct&&!zone.startsWith('A')||o.expire&&(wait!==60||!cached.startsWith('旧')))fail('A','验收','地址可达，尚未验证指定解析过程',l.target)
+ }
+ function tcp(){
+  const {ack,seq,next,mss,mtu,rto,win,rtt}=d,rate=win*8/rtt/1000
+  node('A',82,133,'pc','发送端','ISN 1000','主动建立连接。发送数据时，SEQ 标记这一段的首字节编号。')
+  node('R',375,133,'router','路径网关','MTU '+mtu,'本实验不允许 IPv4 分片。超过路径 MTU 的 IP 包无法转发。')
+  node('B',662,133,'server','接收端','ISN 7000','用累计确认反馈下一个期望字节。接收窗口告诉对端可接收的字节数。')
+  link('AR','TCP');link('RB','RTT '+rtt+' ms')
+  st('窗口',win+' B');st('RTT',rtt+' ms');st('窗口上限',+rate.toFixed(2)+' Mb/s')
+  msg('ARB','TCP','SYN · SEQ 1000','客户端发起连接，请求同步初始序号。')
+  msg('BRA','TCP','SYN + ACK · SEQ 7000 / ACK 1001','服务端消耗一个序号并确认客户端的 SYN。')
+  if(ack!==7001)return fail('ARB','TCP','ACK '+ack+' 无法确认对端 SYN')
+  msg('ARB','TCP','ACK · SEQ 1001 / ACK '+ack,'纯 ACK 不额外消耗序号。')
+  if(seq!==1001)return fail('A','TCP','首段序号和 SYN 不连续')
+  const len=o.tunnel?mss:500
+  msg('AR','TCP','SEQ '+seq+' · 负载 '+len+' B','最后一个字节为 '+(seq+len-1)+'。IPv4 包共 '+(len+40)+' B。')
+  if(len+40>mtu)return fail('R','ICMP','需要分片但 DF 已置位','总长度 '+(len+40)+' B 超过 '+mtu+' B。')
+  msg('RB','TCP','交付数据至接收端')
+  if(o.timer&&rto<=rtt)return fail('AR','RTO','计时器提前超时，触发重复发送','此时原段的确认还未处理，产生不必要的重传。')
+  if(o.bytes&&next!==seq+len)return fail('B','TCP','确认号 '+next+' 不符合已接收字节范围')
+  msg('BRA','TCP','ACK '+(seq+len)+' · RTT '+rtt+' ms','接收方已收到连续数据，下一期待字节是 '+(seq+len)+'。')
+  if(o.tunnel&&(mtu!==1400||len!==1360)||o.timer&&(rtt!==180||rto<200||rto>220)||o.bdp&&(rate!==20||rtt!==80))fail('A','验收','已交付，但性能指标未满足',l.target)
+ }
+
+ function web(){
+  const {url,port,hostName,cert,path,back,method,etag}=d
+  node('A',73,135,'pc','浏览器',hostName,'本地访问模拟。客户端发起 HTTP 请求并复用可验证的缓存副本。')
+  node('G',347,135,'router','反向代理',url+' · '+port,'检查入口主机与路径，根据配置将请求转发给相应的上游服务。')
+  node('B',640,58,'server','商品服务','v2','处理商品接口。资源目前使用 "v2" 作为实体标签。')
+  node('C',640,218,'server','订单服务','orders','接收订单接口，无法处理商品请求。')
+  link('AG','TCP');link('GB','商品');link('GC','订单')
+  st('协议',url);st('方法',method);st('路径',path)
+  msg('AG','TCP','连接 '+hostName+':'+port)
+  if(port==='8080')return fail('GA','TCP','该入口端口没有监听服务')
+  if((port==='443')!==(url==='HTTPS'))return fail('G','协议','端口和应用协议不相符')
+  if(url==='HTTP')return fail('GA','HTTP','301 · 请改用 HTTPS 地址','客户端还要再次发起请求，不满足直达条件。')
+  msg('GA','TLS','站点证书覆盖 '+cert,'检查请求域名是否与证书覆盖的域名相符。')
+  if(cert!==hostName)return fail('A','TLS','站点名称不匹配，停止连接')
+  msg('AG','HTTP',method+' '+path,'Host 为 '+hostName+'，If-None-Match '+etag+'。')
+  if(hostName!=='shop.example'||path!==(o.v2?'/v2/items':'/items'))return fail('GA','HTTP','404 · 入口未找到资源')
+  if(back==='已下线的旧服务')return fail('GA','HTTP','502 · 上游未提供有效响应')
+  if(back==='订单服务')return fail('GC','HTTP','404 · 订单服务没有商品资源')
+  msg('GB','HTTP','代理转发至商品服务')
+  if(method==='POST')return fail('BGA','HTTP','405 · 该接口仅允许读取')
+  const match=etag==='"v2"'
+  msg('BG','HTTP',match?'304 · 缓存版本有效':'200 · 成功返回')
+  msg('GA','HTTP',match?'不含正文，复用已有缓存':method==='HEAD'?'仅返回响应头':'取得完整商品列表')
+  if(method!=='GET'||o.cache&&!match)fail('A','验收','响应可用，仍需满足任务策略',l.target)
+ }
+ function mqtt(){
+  const {sub,topic,qos,sq,retain,keep,ping,interval,payload}=d
+  node('A',77,139,'iot','ESP32','room / 1','无线温度探头，发布 room/1/temp。由电池供电时要控制长连接和发送频率。')
+  node('B',376,139,'server','消息代理','MQTT 3.1.1','按主题路由。保留消息启用时，代理保存主题的最新状态。')
+  node('C',655,139,'pc','主控大屏','subscriber','按过滤器订阅消息。授权等级限制第二段的交付质量。')
+  link('AB','发布端');link('BC','订阅端')
+  let q=Math.min(+qos,+sq),rate=100*payload*8/interval/1000
+  st('转发 QoS',q);st('保留',retain);st(o.fleet?'平均流量':'保活',o.fleet?+rate.toFixed(2)+' kb/s':keep+' s')
+  msg('AB','MQTT','CONNECT · 保活 '+keep+' s')
+  msg('BA','MQTT','CONNACK · 接受新会话')
+  if(o.heartbeat){
+   if(ping>keep*1.5)return fail('B','MQTT','空闲时间过长，代理已关闭会话')
+   if(ping>keep)return fail('A','MQTT','未在约定保活间隔内发送控制报文')
+   msg('AB','MQTT','PINGREQ · 空闲 '+ping+' s')
+   msg('BA','MQTT','PINGRESP · 会话仍在线')
+   if(keep!==60||ping!==55)return fail('A','验收','心跳余量还未达到节能目标')
+   return
+  }
+  function subscribe(){msg('CB','MQTT','SUBSCRIBE · '+sub);msg('BC','MQTT','SUBACK · 授权 QoS '+sq)}
+  if(!o.late)subscribe()
+  msg('AB','MQTT','PUBLISH · '+topic,'QoS '+qos+'，保留'+retain+'。本次采样 26 °C。')
+  if(+qos)msg('BA','MQTT','PUBACK · 代理确认')
+  if(o.late){subscribe();if(retain==='关闭')return fail('B','MQTT','订阅较晚，代理没有保留消息')}
+  if(sub!==topic&&sub!=='room/#'&&!(sub==='room/+/temp'&&topic.endsWith('temp')))return fail('B','MQTT','主题与过滤器不匹配')
+  msg('BC','MQTT','PUBLISH · 已转发，QoS '+q)
+  if(q)msg('CB','MQTT','PUBACK · 大屏确认')
+  if(o.reliable&&!q)return fail('B','验收','两段尚未都获得确认')
+  if(o.topics&&sub!=='room/+/temp')return fail('C','验收',sub==='room/#'?'会收到照明消息':'无法覆盖两间温室')
+  if(o.fleet&&(interval!==4||payload!==200))return fail('A','吞吐','总上报量 '+(+rate.toFixed(2))+' kbit/s，未达到目标',l.target)
+ }
+ function sandbox(){
+  const ns=['A','B','C','D','E','F','G']
+  for(let [i,[x,y]] of [[64,131],[222,58],[222,216],[375,132],[530,58],[530,216],[687,131]].entries()){
+   let id=ns[i]
+   node(id,x,y,i===0?'pc':i===6?'server':'router','节点 '+id,d.src===id?'起点':d.dst===id?'终点':'中继','本沙盒采用非负代价无向图。点击链路可切换通断，面板可调各边代价。')
+  }
+  for(let k of edges)link(k,d[k],d[k]>0)
+  const cost={...Object.fromEntries(ns.map(k=>[k,Infinity])),[d.src]:0},path={[d.src]:d.src},open=new Set(ns)
+  while(open.size){
+   const x=[...open].sort((a,b)=>cost[a]-cost[b])[0]
+   open.delete(x)
+   if(!isFinite(cost[x]))break
+   for(let k of edges){
+    if(!k.includes(x)||!d[k])continue
+    let v=k.replace(x,'')
+    if(cost[v]>cost[x]+d[k]){cost[v]=cost[x]+d[k];path[v]=path[x]+v}
+   }
+  }
+  let p=path[d.dst]
+  st('总代价',p?cost[d.dst]:'∞');st('边数',p?p.length-1:'—');st('在线链路',e.filter(v=>v.on).length)
+  if(!p)return fail(d.src,'路由','终点不可达','尝试重新启用一条断开的链路。')
+  msg(d.src,'SPF','最短路径 '+p.split('').join(' → '),'Dijkstra 算法每次确定离起点最近的未确定节点。相同成本时保留先得到的路径。')
+  for(let i=1;i<p.length;i++)msg(p.slice(i-1,i+1),'SPF','累计代价 '+cost[p[i]],'下一站 '+p[i]+'，当前最短路径树已收敛。')
+  msg(d.dst,'到达','累计代价 '+cost[d.dst],'改动任意一条链路并对照新路径。')
+ }
+ ;[lan,subnet,routing,services,tcp,web,mqtt,sandbox][l.group]()
+ return {n,e,t,stats,pass:!t.some(i=>i.bad)}
+}
+const edges=['AB','AC','BD','CD','BE','CF','DE','DF','EG','FG']
+const free={title:'最短路径沙盒',group:7,keys:['src','dst',...edges],target:'点击图中链路切换通断，或调整权重，观察最短路径如何改变。',tip:'任意节点都能作为起点或终点。代价 0 表示断开，图中边为双向。',why:'实验只模拟收敛后的最短路径选取，不模拟协议报文和收敛时序。',init:{src:'A',dst:'G',AB:3,AC:1,BD:2,CD:4,BE:3,CF:10,DE:2,DF:1,EG:7,FG:2}}
+sel('src','起点','A','ABCDEFG'.split(''));sel('dst','终点','G','ABCDEFG'.split(''))
+for(const k of edges)num(k,k[0]+' ↔ '+k[1],free.init[k],0,50)
+
+
+const $=id=>document.getElementById(id),pad=i=>('0'+i).slice(-2),icon=(name,size=17)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true">'+icons[name]+'</svg>'
+const btn=(a,name='',ic='',cls='',title='')=>'<button type="button" data-a="'+a+'" class="'+cls+'" '+(title?'title="'+title+'" aria-label="'+title+'"':'')+'>'+(ic?icon(ic):'')+name+'</button>'
+const heading=(ic,text)=>'<div class="title">'+icon(ic,18)+text+'</div>'
+const row=(a,b)=>'<div class="row">'+a+b+'</div>'
+let won=new Set()
+try{won=new Set(JSON.parse(localStorage.getItem('net35.best')||'[]'))}catch(e){}
+let idx=0,l,d,r,step=0,playing=false,started=false,accordion=0,book=0,clock=0,pace=1,tip=0,notify=0,prev=0,cache={},menuOn=false,last=0
+function toast(msg){$('toast').textContent=msg;clearTimeout(notify);notify=setTimeout(()=>$('toast').textContent='',2400)}
+function nav(){
+ $('nav').innerHTML=btn('tasks','实验闯关','PanelsTopLeft',idx>=0?'on':'')+btn('free','路由沙盒','Route',idx<0?'on':'')+btn('book','图书馆','BookOpen')
+ $('score').innerHTML='<b>'+icon('Trophy')+won.size*50+' XP</b>'+btn('help','','CircleHelp','','操作指南')
+ $('guide').innerHTML=icon('BookOpen')+'实验讲义'
+ $('zoom').innerHTML=icon('Scan',18)
+ $('zoom').title='切换拓扑大小'
+ $('zoom').setAttribute('aria-label','切换拓扑大小')
+ $('left').innerHTML='<div class="tracktop">'+row(heading('Layers','实验地图'),'<small>'+won.size+' / 35 关</small>')+'<progress max="35" value="'+won.size+'"></progress></div>'+rail()+'<div class="footer">'+icon('CircleCheck',15)+'离线运行 · 仅模拟虚拟网络</div>'
+}
+function rail(){
+ return '<div class="rail">'+C.map((c,j)=>{
+  let k=j*5,done=L.slice(k,k+5).filter((_,i)=>won.has(i+k)).length
+  return btn('group:'+j,c.title+'<small>'+done+'/5</small>'+icon(j===accordion?'ChevronUp':'ChevronDown',14),c.icon,'unit '+(j===accordion?'expanded':''))+(j===accordion?'<div class="items">'+L.slice(k,k+5).map((x,i)=>btn('load:'+(k+i),'<b>'+(won.has(i+k)?icon('Check',14):pad(i+k+1))+'</b>'+x.title,'','item '+(idx===i+k?'current ':'')+(won.has(i+k)?'built':''))).join('')+'</div>':'')
+ }).join('')+'</div>'
+}
+function load(i){
+ pause();close();menuOn=false
+ if(l)cache[idx]=d
+ idx=i
+ if(i>=0)last=i
+ $('scene').parentElement.scrollLeft=0;l=i<0?free:L[i];d=cache[i]||cfg(l);accordion=idx<0?-1:l.group
+ $('kind').textContent=i<0?'自由实验  /  07 节点':'挑战 '+pad(i+1)+'    /    '+C[l.group].title
+ $('title').textContent=l.title
+ $('graphMode').textContent=i<0?'点连线切换通断':'点击设备查看作用'
+ $('right').innerHTML='<div class="employee">'+heading('Target',i<0?'沙盒规则':'实验目标')+'<p class="sub">'+l.target+'</p></div>'+row(heading('SlidersHorizontal','参数配置'),btn('reset','重置','RotateCcw','link'))+'<div id="fields" class="'+(i<0?'free':'')+'"></div>'+btn('run',i<0?'计算路径':'发送并验证','Send','primary actions')+'<div id="outcome"></div><div id="hint"></div><div id="deep">'+heading('Lightbulb','为什么这样做')+'<p>'+l.why+'</p>'+btn('guide','阅读实验讲义 '+icon('ArrowUpRight',15),'','link')+'</div>'
+ nav();drawFields();tip=0;hint();refresh()
+ window.scrollTo(0,0)
+}
+function drawFields(){
+ $('fields').innerHTML=l.keys.map(k=>{let f=D[k];return '<label class="field">'+f.label+'<div>'+(f.opts?'<select data-k="'+k+'">'+f.opts.map(x=>'<option '+(x===d[k]?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input type="number" data-k="'+k+'" min="'+f.lo+'" max="'+f.hi+'" step="'+f.step+'" value="'+d[k]+'">'+(f.unit?'<small>'+f.unit+'</small>':''))+'</div></label>'}).join('')
+}
+function hint(){
+ $('hint').innerHTML=btn('hint',tip?'收起提示':'需要一点提示','Lightbulb','link')+(tip?'<div class="tip">'+l.tip+(idx<0?'':tip===1?'<br>'+btn('reveal','查看参考配置'):'<hr>'+l.keys.map(k=>D[k].label+'　<b>'+l.solution[k]+' '+(D[k].unit||'')+'</b>').join('<br>'))+'</div>':'')
+}
+function refresh(){
+ pause();step=0;started=false
+ r=model(l,d)
+ $('stats').innerHTML=r.stats.map(([a,b],i)=>'<div class="metric card"><span>'+icon(['Activity','Network','Gauge'][i],20)+'</span><div><small>'+a+'</small><b>'+b+'</b></div></div>').join('')
+ $('transport').innerHTML=btn('play','播放','Play','play')+btn('back','','StepBack','','上一步')+btn('forward','','StepForward','','下一步')+'<input id="progress" type="range" aria-label="数据包进度" min="0" max="'+r.t.length+'" value="0"><span class="steps" id="steps"></span><select id="pace" aria-label="回放速度">'+[.5,1,2,4].map(v=>'<option value="'+v+'" '+(v===pace?'selected':'')+'>'+v+'×</option>').join('')+'</select>'+btn('rewind','','RotateCcw','','回到起点')
+ $('outcome').innerHTML=''
+ drawStep()
+}
+function pause(){clearTimeout(clock);playing=false;if($('steps'))sync()}
+function sync(){
+ const host=$('transport')
+ host.querySelector('.play').innerHTML=icon(playing?'Pause':step===r.t.length?'RotateCcw':'Play',16)+(playing?'暂停':step===r.t.length?'重播':'播放')
+ host.querySelector('[data-a=back]').disabled=step===0
+ host.querySelector('[data-a=forward]').disabled=step===r.t.length
+ $('progress').value=step
+ $('steps').textContent=pad(step)+' / '+pad(r.t.length)
+}
+function play(restart=false){
+ if(playing&&!restart)return pause()
+ for(const el of document.querySelectorAll('[data-k]'))el.value=d[el.dataset.k]
+ clearTimeout(clock)
+ if(restart||step>=r.t.length)step=0
+ playing=true
+ advance()
+}
+function advance(){
+ step++
+ drawStep()
+ if(step<r.t.length)clock=setTimeout(advance,940/pace)
+ else pause()
+}
+function seek(i){pause();step=i;drawStep()}
+function drawStep(){
+ let final=step===r.t.length,q=r.t[step-1],status=!step?'等待发送':!final?'传输中':r.pass?(idx<0?'已到达':'验证通过'):'需要排查'
+ if(final&&r.pass&&idx>=0&&!won.has(idx)){
+  won.add(idx);nav()
+  try{localStorage.setItem('net35.best',JSON.stringify([...won]))}catch(e){}
+  toast('挑战成功！  +50 XP')
+ }
+ graph(q);sync()
+ $('outcome').innerHTML=!final?'':'<div class="note '+(r.pass?'good':'warn')+'"><b>'+status+'</b><br>'+q.summary+(r.pass&&idx>=0?'<br>'+btn('next',idx===34?'查看进度':'下一关 '+icon('ArrowRight',16)):'')+'</div>'
+ $('events').innerHTML='<div class="row evtHead">'+heading('ListTree','数据包记录')+'<span class="pill '+(final?r.pass?'good':'warn':'')+'">'+status+'</span></div><div class="eventinfo">'+(q?'<strong>'+q.proto+' · '+q.summary+'</strong>'+(q.detail?'<br>'+q.detail:''):'调整配置参数，然后发送数据。可用单步按钮逐条检查，点击记录回看对应路径。')+'</div>'+r.t.slice(0,step).reverse().map((a,j)=>btn('seek:'+(step-j),'<span>'+pad(step-j)+'</span><b>'+a.proto+'</b><label>'+r.n[a.start].title+(a.start===a.end?'':' → '+r.n[a.end].title)+'</label>'+a.summary,'','tr '+(j?'':'focus ')+(a.bad?'bad fail':''))).join('')
+}
+const defs='<defs><linearGradient id="steel" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#e1efff"/><stop offset="1" stop-color="#7599cf"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#379bff"/><stop offset="1" stop-color="#2251cf"/></linearGradient><radialGradient id="halo"><stop stop-color="#378dff" stop-opacity=".6"/><stop offset="1" stop-color="#275ce7" stop-opacity="0"/></radialGradient><filter id="shine" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter></defs>'
+const graphic={
+ pc:'<path d="M-6 12H6L9 23H-9ZM-16 23H16V26H-16Z" fill="url(#steel)"/><rect x="-32" y="-26" width="64" height="42" rx="5" fill="url(#steel)"/><rect x="-29" y="-23" width="58" height="34" rx="3" fill="url(#blue)"/><path d="M-15 -12L-9 -6 -15 0M-4 1H7" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="13" r="1.2" fill="#244073"/>',
+ server:[-20,-1,18].map((y,i)=>'<g transform="translate(0 '+y+')"><path d="M-25 -8L-17 -14H19L26 -8Z" fill="#dcedff"/><rect x="-26" y="-8" width="52" height="16" rx="3" fill="url(#steel)"/><rect x="-22" y="-5" width="44" height="10" rx="2" fill="#203c68"/><path d="M-17 0H-4" stroke="#6688b6" stroke-width="3"/><circle cx="11" r="2" fill="#44f6c4"/><circle cx="17" r="2" fill="#ffca68"/></g>').join(''),
+ router:'<path d="M-30 -9V9A30 14 0 0 0 30 9V-9Z" fill="url(#blue)"/><ellipse cy="-8" rx="30" ry="14" fill="#3888ff" stroke="#86cfff" stroke-width="1.5"/><path stroke="#edfcff" stroke-width="2.2" fill="none" stroke-linecap="round" d="M-18 -8H-6L-10 -11M-6 -8L-10 -5M18 -8H6L10 -11M6 -8L10 -5M0 -10V-17L-4 -14M0 -17L4 -14M0 -6V1L4 -2M0 1L-4 -2"/><circle cx="-6" cy="13" r="2" fill="#58ffd7"/><circle cy="13" r="2" fill="#58ffd7"/><circle cx="6" cy="13" r="2" fill="white"/>',
+ sw:'<path d="M-41 -5L-27 -23H27L41 -5Z" fill="#4ab3fb" stroke="#a7d9fe" stroke-width="1"/><rect x="-41" y="-5" width="82" height="23" rx="4" fill="url(#blue)"/><path fill="none" stroke="white" stroke-width="2" stroke-linecap="round" d="M-15 -17H15L10 -20M15 -17L10 -14M15 -10H-15L-10 -13M-15 -10L-10 -7"/>'+Array.from({length:8},(_,i)=>'<rect x="'+(-36+i*9)+'" y="1" width="7" height="8" rx="1" fill="#102943"/><rect x="'+(-35+i*9)+'" y="10" width="4" height="2" fill="#75f7e5"/>').join(''),
+ iot:'<rect x="-25" y="-31" width="50" height="62" rx="5" fill="#028e86"/><rect x="-16" y="-19" width="32" height="33" rx="3" fill="url(#steel)"/><rect x="-7" y="21" width="14" height="10" fill="#d6e0ef"/><path d="M-11 -7Q0 -17 11 -7M-7 -3Q0 -9 7 -3M-3 1Q0 -1 3 1M0 4V6" stroke-width="2" fill="none" stroke="#164a71"/>'+[-21,21].map(x=>Array.from({length:8},(_,i)=>'<circle cx="'+x+'" cy="'+(i*7-24)+'" r="2" fill="#ffe6a6"/>').join('')).join('')
+}
+function graph(q){
+ const n=r.n, pt=id=>n[id].x+' '+n[id].y
+ let s=defs,hot=q?.bad?'#ff926c':'#4af3cf'
+ for(let {id,label,on} of r.e){
+  let a=n[id[0]],b=n[id[1]],x=(a.x+b.x)/2,y=(a.y+b.y)/2,active=q&&(q.hops.includes(id)||q.hops.includes(id[1]+id[0])),color=active?hot:on?'#6295cf':'#ff8861'
+  let z='M'+pt(id[0])+'L'+pt(id[1])
+  s+='<g '+(idx<0?'class="switchable" role="button" tabindex="0" data-a="edge:'+id+'"':'')+'><path d="'+z+'" stroke="#162b47" stroke-width="8"/><path class="wire" d="'+z+'" stroke="'+color+'" stroke-width="'+(active?3:2.5)+'" '+(!on?'stroke-dasharray="6 5"':'')+'/><path d="'+z+'" stroke="transparent" stroke-width="22"/>'
+  if(label!==''||!on){
+   let str=!on?(idx<0?'断':'断开'):label,w=String(str).length>3?74:39
+   if(id==='SB'&&l.group===0){x+=88;y-=18}
+   else if(id==='AS'&&l.group===3){x+=99;y+=3}
+   else if(idx<0&&id==='CF')y+=17
+   else if(idx<0&&id==='BE')y-=16
+   else if(a.y===b.y)y-=17
+   else y-=7
+   s+='<rect x="'+(x-w/2)+'" y="'+(y-12)+'" width="'+w+'" height="23" rx="7" fill="#162d49" stroke="'+color+'" stroke-opacity=".5"/><text text-anchor="middle" x="'+x+'" y="'+(y+4)+'" font-size="12" fill="'+(!on?'#ffa58a':'#d2e7ff')+'">'+str+'</text>'
+  }
+  s+='</g>'
+ }
+ for(const a of Object.values(n)){
+  let active=q?.hops.includes(a.id),ending=q?.end===a.id
+  s+='<g data-a="node:'+a.id+'" class="device" role="button" tabindex="0" aria-label="'+a.title+'" transform="translate('+a.x+' '+a.y+')"><circle class="halo" r="60" opacity="'+(active?1:.38)+'" fill="url(#halo)"/><rect x="-50" y="-35" width="100" height="99" class="hit"/><ellipse cy="28" rx="31" ry="5" fill="#030d24" opacity=".45"/>'+(ending?'<circle r="39" fill="none" stroke="'+hot+'" stroke-width="1.7" stroke-dasharray="5 3"/>':'')+graphic[a.k]+'<text text-anchor="middle" y="52" font-weight="700" font-size="15" fill="'+(ending?hot:'#f2f7ff')+'" stroke="#102039" stroke-width="4" paint-order="stroke">'+a.title+'</text><text text-anchor="middle" y="70" font-size="13" fill="#abc6e8" stroke="#102039" stroke-width="3" paint-order="stroke">'+a.addr+'</text></g>'
+ }
+ if(q&&q.hops.length>1){
+  let z='M'+q.hops.split('').map(pt).join('L')
+  s+='<g><circle r="11" fill="'+hot+'" opacity=".56" filter="url(#shine)"/><rect x="-9" y="-6" width="18" height="12" rx="2" fill="'+hot+'" stroke="#102e47"/><path d="M-8 -5L0 1 8 -5" stroke="#124869" fill="none"/><animateMotion path="'+z+'" dur="'+((playing?.84:1.65)/pace)+'s" repeatCount="indefinite"/></g>'
+ }
+ $('scene').innerHTML=s
+ if(q){
+  let center=n[q.end].x/750*$('scene').getBoundingClientRect().width,scroll=$('scene').parentElement
+  if(scroll.scrollWidth>scroll.clientWidth)scroll.scrollLeft=Math.max(0,center-scroll.clientWidth/2)
+ }
+}
+
+function close(){if($('dlg').open)$('dlg').close();menuOn=false}
+function modal(title,html,menu=false){
+ pause();menuOn=menu
+ $('dlg').innerHTML='<div class="modalHead">'+title+btn('close','','X','','关闭')+'</div><div class="content">'+html+'</div>'
+ if(!$('dlg').open)$('dlg').showModal()
+ $('dlg').scrollTop=0
+}
+function library(j){
+ if(j<0||j>=7)j=2
+ book=j
+ const c=C[j]
+ modal('网络图书馆','<div class="tabs">'+C.map((v,i)=>btn('book:'+i,v.title,'',i===j?'on':'')).join('')+'</div><h2>'+c.topic+'</h2><p>'+c.why+'</p><div class="note"><b>代入实例</b><br>'+c.example+'</div><details><summary>面试自测 · '+c.question+'</summary><p>'+c.answer+'</p></details><h3>配套实验</h3>'+L.slice(j*5,j*5+5).map((a,i)=>btn('load:'+(j*5+i),'<b>'+pad(j*5+i+1)+'</b>'+a.title+icon('ArrowRight',14),'','item')).join(''))
+}
+function action(a){
+ let [x,y]=a.split(':'),v=+y
+ switch(x){
+ case 'book':library(y==null?l.group:v);break
+ case 'guide':modal('实验讲义','<h2>'+l.title+'</h2><p>'+l.target+'</p><h3>设计依据</h3><p>'+l.why+'</p><h3>怎么定位</h3><p>'+l.tip+'</p>'+(idx<0?'<p>权重为正时链路可用。本实验的权重为抽象开销，不等于实际延迟。图中节点属于抽象图，源和目的可重合。</p>':'<div class="note">'+C[l.group].example+'</div>')+btn('book','对应章节','BookOpen','primary'));break
+ case 'tasks':if(idx<0)load(last);else modal('实验地图',rail(),true);break
+ case 'menu':modal('实验地图',rail(),true);break
+ case 'group':accordion=accordion===v?-1:v;nav();if(menuOn)modal('实验地图',rail(),true);break
+ case 'load':load(v);break
+ case 'free':load(-1);break
+ case 'node':{let a=r.n[y];modal('设备说明',heading('Network',a.title)+'<div class="note">'+a.addr+'</div><p>'+a.role+'</p><h3>相邻链路</h3><p>'+r.e.filter(k=>k.id.includes(y)).map(k=>r.n[k.id.replace(y,'')].title+' · '+(k.on?'已连接':'断开')+' '+k.label).join('<br>')+'</p>'+btn('close','返回拓扑','ArrowLeft','outline'));break}
+ case 'edge':d[y]=d[y]?0:free.init[y];drawFields();refresh();break
+ case 'rewind':seek(0);break
+ case 'seek':seek(v);break
+ case 'back':seek(Math.max(0,step-1));break
+ case 'forward':seek(Math.min(r.t.length,step+1));break
+ case 'play':play();break
+ case 'run':play(true);if(innerWidth<771)$('diagram').scrollIntoView({behavior:'smooth'});break
+ case 'hint':tip=tip?0:1;hint();break
+ case 'reveal':tip=2;hint();break
+ case 'reset':d=cfg(l);drawFields();tip=0;hint();refresh();break
+ case 'next':if(idx===34)modal('学习进度','<h2>已通关 '+won.size+' / 35</h2><p>共获得 '+won.size*50+' XP。还可以在路由沙盒自由实验。</p>'+btn('free','打开路由沙盒','Route','primary'));else load(idx+1);break
+ case 'zoom':if(innerWidth<=540)$('diagram').classList.toggle('fit');else $('diagram').classList.toggle('large');break
+ case 'close':close();break
+ case 'help':modal('操作指南','<h3>第一次传输</h3><p>点击「发送并验证」，在数据包记录中读出失败原因。把文件机链路改成已连接，再次发送。每关首次成功获得 50 XP，可直接选择任何实验。</p><h3>追踪数据包</h3><p>播放会逐条推进协议事件，暂停或拖动可选中某条记录。信封在所选路径循环指示方向，代表一次逻辑传输。图中粗线指示当前路径，虚线表示链路断开。点击设备查看功能。小屏可左右滚动拓扑，点右上角适应全图。</p><h3>实验范围</h3><p>全部网络为虚拟教学场景，不会发送真实数据。回放间隔不代表真实延迟。每次发送按当前配置重新演算，未显示的参数取场景预设。浏览器允许时自动保存已通过的关卡，参数仅在本次打开期间保留。空格播放，左右键单步，Esc 关闭对话框。</p>'+btn('book','图书馆','BookOpen','primary'));break
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]')
+ if(b){if(b.closest('#scene'))pause();action(b.dataset.a)}
+ if(e.target===$('dlg')){let r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}
+})
+$('dlg').onclose=()=>menuOn=false
+document.addEventListener('input',e=>{
+ let el=e.target
+ if(el.id==='progress')seek(+el.value)
+ else if(el.id==='pace')pace=+el.value
+ else if(el.dataset.k){
+  let k=el.dataset.k,f=D[k]
+  d[k]=f.opts?el.value:Math.round(Math.min(f.hi,Math.max(f.lo,+el.value)))
+  refresh()
+ }
+})
+document.addEventListener('change',e=>{let k=e.target.dataset.k;if(k)e.target.value=d[k]})
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,select')||$('dlg').open)return
+ if(e.target.closest('button')&&['Enter',' '].includes(e.key))return
+ if(e.key==='Enter'&&e.target.closest('[data-a]'))return action(e.target.closest('[data-a]').dataset.a)
+ const a=({' ':'play',ArrowLeft:'back',ArrowRight:'forward'})[e.key]
+ if(a){e.preventDefault();action(a)}
+})
+{
+ const target=location.hash.match(/^#lab-(\d+)$/),index=Number(target?.[1])-1
+ load(L[index]?index:0)
+}
+</script></body></html>

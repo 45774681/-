@@ -1,0 +1,10 @@
+{
+  "g": 4,
+  "j": 4,
+  "s": {
+    "forward": 0,
+    "shared": 0,
+    "code": "LD R0, [0]\nLD R1, [1]\nLD R2, [2]\nLD R3, [3]",
+    "step": 0
+  }
+}

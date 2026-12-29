@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "course": 2,
+  "idx": -5,
+  "name": "三色流水灯",
+  "b": {
+    "c": [
+      {
+        "t": "MCU",
+        "x": 160,
+        "y": 280,
+        "p": [],
+        "id": "MCU1",
+        "rot": 0,
+        "code": "void setup() {\n  pinMode(PA8, OUTPUT);\n  pinMode(PB0, OUTPUT);\n  pinMode(PB1, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(PA8, HIGH);\n  delay(300);\n  digitalWrite(PA8, LOW);\n  digitalWrite(PB0, HIGH);\n  delay(300);\n  digitalWrite(PB0, LOW);\n  digitalWrite(PB1, HIGH);\n  delay(300);\n  digitalWrite(PB1, LOW);\n}"
+      },
+      {
+        "t": "R",
+        "x": 460,
+        "y": 130,
+        "p": [
+          330
+        ],
+        "id": "R1",
+        "rot": 0
+      },
+      {
+        "t": "R",
+        "x": 460,
+        "y": 280,
+        "p": [
+          330
+        ],
+        "id": "R2",
+        "rot": 0
+      },
+      {
+        "t": "R",
+        "x": 460,
+        "y": 430,
+        "p": [
+          330
+        ],
+        "id": "R3",
+        "rot": 0
+      },
+      {
+        "t": "LED",
+        "x": 650,
+        "y": 90,
+        "p": [
+          0
+        ],
+        "id": "LED1",
+        "rot": 0
+      },
+      {
+        "t": "LED",
+        "x": 650,
+        "y": 240,
+        "p": [
+          1
+        ],
+        "id": "LED2",
+        "rot": 0
+      },
+      {
+        "t": "LED",
+        "x": 650,
+        "y": 390,
+        "p": [
+          3
+        ],
+        "id": "LED3",
+        "rot": 0
+      },
+      {
+        "t": "J",
+        "x": 750,
+        "y": 280,
+        "p": [],
+        "id": "J1",
+        "rot": 0
+      },
+      {
+        "t": "J",
+        "x": 750,
+        "y": 430,
+        "p": [],
+        "id": "J2",
+        "rot": 0
+      },
+      {
+        "t": "G",
+        "x": 750,
+        "y": 480,
+        "p": [],
+        "id": "G1",
+        "rot": 0
+      }
+    ],
+    "w": [
+      {
+        "a": "MCU1.4",
+        "b": "R1.0",
+        "via": "x330"
+      },
+      {
+        "a": "MCU1.5",
+        "b": "R2.0",
+        "via": "x330"
+      },
+      {
+        "a": "MCU1.6",
+        "b": "R3.0",
+        "via": "x330"
+      },
+      {
+        "a": "R1.1",
+        "b": "LED1.0"
+      },
+      {
+        "a": "R2.1",
+        "b": "LED2.0"
+      },
+      {
+        "a": "R3.1",
+        "b": "LED3.0"
+      },
+      {
+        "a": "LED1.1",
+        "b": "J1.0",
+        "via": "hv"
+      },
+      {
+        "a": "LED2.1",
+        "b": "J1.0"
+      },
+      {
+        "a": "J1.0",
+        "b": "J2.0"
+      },
+      {
+        "a": "LED3.1",
+        "b": "J2.0"
+      },
+      {
+        "a": "J2.0",
+        "b": "G1.0"
+      }
+    ],
+    "probe": [
+      "V",
+      "MCU1.4"
+    ],
+    "name": "三色流水灯"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "course": 3,
+  "idx": 0,
+  "name": "ESP32-S3 温度采集",
+  "b": {
+    "c": [
+      {
+        "t": "ESP",
+        "x": 523,
+        "y": 296,
+        "p": [
+          -60,
+          1
+        ],
+        "id": "MCU1",
+        "rot": 0,
+        "code": "void setup() {\n  \n  delay(2);\n}\n\nvoid loop() {\n  int raw = analogRead(IO1);\n  int mv = (raw * 3300 + 2047) / 4095;\n  Serial.println((mv - 500) / 10);\n  delay(50);\n}"
+      },
+      {
+        "t": "TEMP",
+        "x": 200,
+        "y": 206,
+        "p": [
+          26
+        ],
+        "id": "X1",
+        "rot": 0
+      },
+      {
+        "t": "G",
+        "x": 200,
+        "y": 433,
+        "p": [],
+        "id": "G2",
+        "rot": 0
+      }
+    ],
+    "w": [
+      {
+        "a": "MCU1.8",
+        "b": "X1.0",
+        "via": "y68"
+      },
+      {
+        "a": "X1.1",
+        "b": "G2.0"
+      },
+      {
+        "a": "X1.2",
+        "b": "MCU1.0"
+      }
+    ],
+    "probe": [
+      "V",
+      "MCU1.0"
+    ]
+  },
+  "format": 1
+}

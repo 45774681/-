@@ -1,0 +1,10 @@
+{
+  "g": 4,
+  "j": 0,
+  "s": {
+    "forward": 0,
+    "shared": 0,
+    "code": "MOV R0, 1\nMOV R1, 2\nMOV R2, 3\nMOV R3, 4",
+    "step": 0
+  }
+}

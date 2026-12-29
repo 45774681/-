@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "course": 2,
+  "idx": 10,
+  "name": "05 PC 调试接口",
+  "b": {
+    "c": [
+      {
+        "t": "MCU",
+        "x": 575,
+        "y": 240,
+        "p": [],
+        "id": "MCU1",
+        "rot": 0,
+        "code": "void setup() {\n  uartBegin(115200, 0);\n}\n\nvoid loop() {\n  int rx = uartRead();\n  if (rx >= 0) {\n    uartWrite(rx);\n    Serial.println(rx);\n  }\n  delay(10);\n}"
+      },
+      {
+        "t": "USB",
+        "x": 185,
+        "y": 300,
+        "p": [
+          4,
+          0
+        ],
+        "id": "USB1",
+        "rot": 0
+      }
+    ],
+    "w": [
+      {
+        "a": "USB1.0",
+        "b": "MCU1.2"
+      },
+      {
+        "a": "USB1.1",
+        "b": "MCU1.3"
+      },
+      {
+        "a": "USB1.2",
+        "b": "MCU1.9",
+        "via": "y480"
+      }
+    ],
+    "probe": [
+      "V",
+      "MCU1.2"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "g": 4,
+  "j": 2,
+  "s": {
+    "forward": 1,
+    "shared": 0,
+    "code": "ADD R0, R1\nSUB R2, R0\nAND R1, R2",
+    "step": 0
+  }
+}

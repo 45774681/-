@@ -1,0 +1,26 @@
+{
+  "g": 2,
+  "j": 7,
+  "s": {
+    "code": "LD R0,[0]\nMOV R1,1\nMOV R2,0\nloop: ADD R2,R0\nSUB R0,R1\nJNZ R0,loop\nST R2,[2]\nHALT",
+    "mem": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "step": 0
+  }
+}
