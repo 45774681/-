@@ -1,2 +1,2 @@
-[EngineeringLabs.zip](https://github.com/user-attachments/files/36950677/EngineeringLabs.zip)
-
+此项目包含数字电路，模拟电路，单片机，以及计算机组成原理和计算机网络
+旨在帮助初学者快速建立学习概念，减轻学习负担
