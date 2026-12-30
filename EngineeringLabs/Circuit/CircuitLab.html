@@ -1984,6 +1984,9 @@ function refreshScene(force=false){
 }
 function transform(){
  let el=$('stage'),w=el.clientWidth,h=el.clientHeight
+ // The reader can take up all available width for one frame on a narrow resize.
+ // Keep the last valid transform until the reader's next layout pass.
+ if(!w||!h||!Number.isFinite(zoom)||zoom<=0)return
  baseScale=Math.min(w/810,Math.max(1,h-92)/560,1.43)
  scale=baseScale*zoom
  let a=w/2+(pan.x-400)*scale,b=h/2+(pan.y-280)*scale
@@ -3737,7 +3740,7 @@ function open(route){
   if(section===1&&reg.mode!==n-3)reg=startReg(n-3)
   if(section===2)chooseSource(['demo','uart','i2c'][n-6])
  }
- root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><strong>LAB　4.4</strong></div><div id="wbody"></div>`
+ root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><strong>LAB　4.5</strong></div><div id="wbody"></div>`
  render();root.scrollTop=0
 }
 function render(){
@@ -4217,6 +4220,17 @@ function status(){
  const r=row()
  return profile().name+' · '+(r.i*10+4)+' ms　'+labels[probe]+'　'+pretty(dmm(),3)+' V\n'+(feedback||explain[stage][0])
 }
+function powerCurve(a,p,cap){
+ return Array.from({length:801},(_,i)=>{
+   let t=i*.05,ph=(i%50)/50,ramp=ph<a.duty?ph/a.duty:(1-ph)/(1-a.duty)
+   const dt=t-10,u=dt-13.75,decay=Math.exp(-(u-5)/13.75)
+   const load=u<0?0:u<5?u/2.5:1+decay
+   const charge=u<0?dt:u<5?13.75+u-u*u/5:13.75*decay
+   const loss=dt<0?0:p.jump*((1-load)*.04+charge/cap)
+   const bus=5-loss+(ramp-.5)*a.ripple
+   return [ph<a.duty?p.vin:0,bus,clamp(bus-.3,0,3.3),1000*(.5+p.jump*load+a.di*(ramp-.5))]
+ })
+}
 function scopeSetup(s){
  const a=current().a,r=row(),p=profile()
  s.th=1.65;s.err=''
@@ -4225,17 +4239,7 @@ function scopeSetup(s){
   s.dt=.05e-6;s.info='40 µs 窗口，10 µs 处负载跳升。开关节点与电感为连续导通近似，5 V 纹波按三角波估算。CH4 显示电感电流。'
   s.channels.forEach((c,i)=>{c.scale=[10,.1,2,500][i];c.offset=[2.45,.7,-1.48,-3.65][i]})
   s.channels[1].ac=true;s.channels[3].unit='mA';s.channels[3].scale=1000
-  s.rows=Array.from({length:801},(_,i)=>{
-   let t=i*.05,ph=(i%50)/50,ramp=ph<a.duty?ph/a.duty:(1-ph)/(1-a.duty)
-   // Integrate the capacitor current deficit. The envelope ramps through
-   // the new load, restores the missing charge and then settles.
-   const dt=t-10,u=dt-13.75,decay=Math.exp(-(u-5)/13.75)
-   const load=u<0?0:u<5?u/2.5:1+decay
-   const charge=u<0?dt:u<5?13.75+u-u*u/5:13.75*decay
-   const loss=dt<0?0:p.jump*((1-load)*.04+charge/cfg.cap)
-   const bus=5-loss+(ramp-.5)*a.ripple
-   return [ph<a.duty?p.vin:0,bus,clamp(bus-.3,0,3.3),1000*(.5+p.jump*load+a.di*(ramp-.5))]
-  })
+  s.rows=powerCurve(a,p,cfg.cap)
  }else if(s.src==='coldRC'){
   setChannels(['门磁','PA0','干扰','ADC 采样'])
   s.dt=2e-6;s.info='本帧门磁阶跃，4 ms 采样。CH3 单独显示叠加在原信号上的 20 kHz 分量，CH4 是采样时间标记。'
@@ -4384,7 +4388,7 @@ function ui(){
  const p=profile(),r=row(),a=current().a,where=['供电波形','门磁波形','解码 I²C','解码 TX']
  const extra=probe===2?'谷值':probe===8?(r.alarm?pretty(1000*(a.vdd-2)/330)+' mA':'0 mA'):probe===1?'均值':probe===0?'约 '+pretty(5*(.5+p.jump)/(.9*p.vin),3)+' A':probe===5?(r.adc??'—')+' / 4095':probe===9?'空闲':'对地'
  return `<div class="wtitle ccTitle"><div><small>FIELD LAB　/　STM32F103</small><h1>冷链监测终端</h1></div>
- <div class="wrow"><small>已验收 ${badges.length} / 6</small>${button('ccReset',dry?'确认重开':'重开工程','RotateCcw','flat')}${button('ccGateway','Linux 网关','Terminal','soft')}${button('ccFinal','整机验收','Award','go')}</div></div>
+ <div class="wrow"><small>已验收 ${badges.length} / 6</small>${button('ccReset',dry?'确认重开':'重开工程','RotateCcw','flat')}${button('ccDispatch','故障工单','Crosshair','soft')}${button('ccGateway','Linux 网关','Terminal','soft')}${button('ccFinal','整机验收','Award','go')}</div></div>
  <div class="ccSteps">${stages.map((s,i)=>button('ccStep:'+i,`<b>${checked[i]?'✓':pad(i+1)}</b>${s}`,'',(stage===i?'current ':'')+(checked[i]?'green':''))).join('')}</div>
  <div class="ccLayout"><div class="wcol"><div class="wcard ccBoard"><div class="wbar"><div class="wrow">${select('ccProfile',all.map((v,i)=>[i,v.name]),index,'当前工况')}${button('ccRun',auto?'暂停':'回放',auto?'Pause':'Play','soft')}${button('ccTick','单步','StepForward')}</div><small>${p.vin} V　+${p.jump*1000} mA　${p.pf} pF</small></div>
  <div class="ccSurface"><div class="ccMeter">${select('ccProbe',labels.map((s,i)=>[i,s]),probe,'移动探头')}<output>${dmm().toFixed(3)} V</output><span>${extra}</span><strong>${r.i*10+4} ms</strong></div>${schematic()}</div>
@@ -4405,6 +4409,7 @@ function handle(k,i,value){
  const n=Number(value)
  if(k!=='ccRun')stop()
  if(k!=='ccReset')dry=false
+ if(k==='ccDispatch'){Dispatch.open();return false}
  if(k==='ccGateway'){
   if(draftCode!==cfg.code){visit(3);feedback='程序尚未写入，请先写入再接入网关。';return}
   if(current().error||current().rows.some(q=>q.tx.length!==6)){visit(3);feedback='请先修正程序，确保每帧发送 6 字节。';return}
@@ -4466,7 +4471,12 @@ function handle(k,i,value){
   return false
  }
 }
-return {ui,visit,handle,status,scopeSetup,draft,stage:()=>stage}
+// Keep the diagnostic bench independent from the learner's open project.
+function inspect(n,d){
+ const p=tests[n],r=run(p,d)
+ return {...r,p:copy(p),power:powerCurve(r.a,p,d.cap)}
+}
+return {ui,visit,handle,status,scopeSetup,draft,stage:()=>stage,inspect,solution}
 })()
 
 const colors=['#ffe478','#53e1ed','#ff91bb','#9ef18b']
@@ -4886,7 +4896,7 @@ root.addEventListener('click',e=>{const q=e.target.closest('[data-w]');if(q&&!q.
 root.addEventListener('keydown',e=>{if(e.target.matches('g[data-w]')&&['Enter',' '].includes(e.key)){e.preventDefault();handle(e.target.dataset.w)}})
 root.addEventListener('change',e=>{e.stopPropagation();if(e.target.id==='ccCode')return;let s=e.target.dataset.s;if(s)handle(s,e.target.value)})
 root.addEventListener('input',e=>{e.stopPropagation();if(e.target.id==='ccCode')Cold.draft(e.target.value);if(e.target.matches('input[type=range]'))handle(e.target.dataset.s,e.target.value)})
-return {open,close,routes,article,status}
+return {open,close,routes,article,status,inspect:Cold.inspect,referenceCode:Cold.solution}
 })()
 
 function dialog(title,html,k='',width=540){
@@ -5677,7 +5687,7 @@ document.addEventListener('keydown',ev=>{
  ev.stopImmediatePropagation()
  if(ev.key==='Escape'){ev.preventDefault();close()}
 },true)
-return {open,close,current,status}
+return {open,close,current,status,replay:(pack,opts)=>simulate(pack,5,{...baseline,...opts})}
 })()
 const launchBridge=n=>Gateway.open(n)
 function gatewayRoute(){
@@ -5687,6 +5697,490 @@ function gatewayRoute(){
 }
 addEventListener('hashchange',gatewayRoute)
 gatewayRoute()
+
+
+</script><style>#dxView{position:fixed;inset:0 var(--study-size,0px) var(--study-dock,0px) 0;z-index:7;overflow:auto;overscroll-behavior:contain;background:#f2f5f8;color:#172c40;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--mut:#597088;--border:#dbe3e9;--sea:#086e61;--mono:ui-monospace,Consolas,monospace;--radius:15px;--pad:clamp(14px,1.8vw,27px);--shadow:0 2px 3px #12233904}
+#dxView[hidden]{display:none!important}
+#dxView :is(div,button,select){min-width:0}
+#dxView :is(h1,h2,p,pre,hr){margin:0;letter-spacing:normal}
+#dxView :is(button,input,select){font:inherit;font-size:13px}
+#dxView button,#dxView select,#dxView input[type=text]{background:white;border-radius:8px;padding:7px 11px;border:1px solid var(--border);min-height:34px;color:#31475b;font-weight:560}
+#dxView button{display:inline-flex;gap:6px;align-items:center;justify-content:center}
+#dxView button:hover,#dxView .on{background:#e1f5ef;color:#0e7466;border-color:#acd9d2}
+#dxView button:disabled,#dxView select:disabled{opacity:.53;pointer-events:none}
+#dxView :is(button,select,input):focus-visible{outline:3px solid #60b9bc;outline-offset:1px}
+#dxView .primary{background:#087563;color:white;border-color:#087563;flex:1}
+#dxView .dark{background:#1d344e;color:white;border-color:#1d344e}
+#dxView :is(.primary,.dark):hover{background:#07594f;color:white}
+#dxView .wide{width:100%}
+#dxView .link{background:none;border-color:transparent;padding:4px 0;color:#446076}
+#dxView small,#dxView p{font-size:12px;color:var(--mut)}
+#dxView p{line-height:1.65;font-size:13px}
+#dxView h1{font-size:17px;color:#1c3347;font-weight:750}
+#dxView h2{font-size:15px;display:flex;align-items:center;gap:7px;line-height:1.6}
+#dxView .dxRow,#dxView .dxBar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#dxView .dxBar{justify-content:space-between}
+#dxView .dxNav{background:white;border-bottom:1px solid var(--border)}
+#dxView .dxNav>.dxBar,#dxView .dxContent{max-width:1350px;margin:auto;padding:12px var(--pad)}
+#dxView .dxNav i{height:18px;border-left:1px solid var(--border);margin:0 8px}
+#dxView .dxNav .dxRow>.ico{color:var(--sea)}
+#dxView .dxContent{padding-top:15px;padding-bottom:24px}
+#dxView .dxBrief{display:flex;align-items:center;gap:18px;margin:0 0 14px;flex-wrap:wrap;row-gap:5px}
+#dxView .dxBrief b{font-size:21px;letter-spacing:-.02em}
+#dxView .dxBrief p{color:#41556a;font-size:14px}
+#dxView .dxStamp,#dxView .dxPill,#dxView .dxFlag,#dxView h2 em{padding:4px 9px;color:#466375;font:650 12px/1.45 var(--mono);background:#e3eaf1;border-radius:6px}
+#dxView .dxStamp{background:#152c40;color:#f5faff}
+#dxView .dxPill,#dxView .dxFlag.bad{background:#ffead6;color:#9f4c10}
+#dxView .dxFlag,#dxView h2 em{color:#086c58;background:#def5ec}
+#dxView .dxFlag.wait{background:#f0eefc;color:#644caa}
+#dxView .dxLayout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(304px,1fr);gap:15px;align-items:start}
+#dxView .dxCol{display:flex;flex-direction:column;gap:13px}
+#dxView :is(.dxPaper,.dxStation,.dxPick){display:grid;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;gap:10px;box-shadow:var(--shadow);grid-template-columns:minmax(0,1fr)}
+#dxView .dxModes{display:flex;gap:3px;background:#edf2f6;padding:3px;border-radius:10px;max-width:100%}
+#dxView .dxModes button{padding:5px 9px;min-height:29px;font-size:12px;border:0;background:transparent;color:#4b6076}
+#dxView .dxModes button.on{background:white;box-shadow:0 1px 4px #11365825;color:#066f60}
+#dxView .dxBoard{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:17px;column-gap:6px;padding:12px 13px;border:3px solid #123f39;border-radius:13px;background-color:#11463e;background-image:radial-gradient(#72c49e26 .9px,transparent 1px),linear-gradient(120deg,#16564a,#0d3736);background-size:11px 11px,100% 100%;box-shadow:inset 0 0 0 1px #71a294}
+#dxView .dxBoard:before,#dxView .dxBoard:after{content:'';position:absolute;left:6px;top:6px;border-radius:50%;width:6px;height:6px;border:2px solid #bcab74;background:#102527}
+#dxView .dxBoard:after{inset:auto 6px 6px auto}
+#dxView .dxCopper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#dxView .dxFlow{animation:dxrun 1.5s linear infinite}
+@keyframes dxrun{to{stroke-dashoffset:-62}}
+@media(prefers-reduced-motion:reduce){#dxView .dxFlow{animation:none}}
+#dxView .dxBoard button{display:flex;flex-direction:column;gap:3px;border-radius:9px;padding:4px 0 5px;background:#10393352;border:1.5px solid transparent;color:#dcefe8}
+#dxView .dxBoard button:hover{background:#3c7e7155;border-color:#7cc6b2}
+#dxView .dxBoard button[aria-pressed=true]{border-color:#f1c379;background:#29716180;box-shadow:0 0 0 1px #fae1ab26,inset 0 0 22px #d29a341b}
+#dxView .dxBoard button svg{height:clamp(42px,4vw,60px);width:92%;max-width:138px;filter:drop-shadow(1px 3px 1px #04191955)}
+#dxView .dxPad{display:flex;gap:6px;align-items:center;justify-content:center;font:600 11px var(--mono);color:#e5ede2;background:#16483d;border-radius:5px;padding:2px 5px}
+#dxView .dxPad i{width:11px;height:11px;border:2px solid #f3d181;border-radius:50%;background:#927038;box-shadow:0 0 0 2px #17302c}
+#dxView [aria-pressed=true] .dxPad i{background:#fff7b4;box-shadow:0 0 5px 2px #fed16b}
+#dxView .dxSilk{color:#effff8;line-height:1.4;font-size:13px;text-shadow:0 1px 2px #0c2f24;background:#133e35cb;border-radius:4px;padding:1px 5px}
+#dxView .dxFoot{font-size:12px;color:#52687b}
+#dxView .dxFoot :is(i,b){display:inline-block;vertical-align:middle;width:14px;border-top:3px solid #e5b35e;margin-right:6px}
+#dxView .dxFoot b{border-color:#67b4bf}
+#dxView .dxScope{border-radius:var(--radius);padding:12px 18px 14px;background:#0f2135;color:#e9f5ff;font-size:14px}
+#dxView .ghost{width:auto;height:auto;background:#192f48;border-color:#344861;color:#cadbee;font-size:12px;min-height:30px;padding:4px 8px}
+#dxView .ghost:hover{color:white;background:#2b4a66}
+#dxView .dxLegend,#dxView .dxScrub,#dxView .dxPlot{display:flex;align-items:center;gap:12px}
+#dxView .dxLegend{flex-wrap:wrap;font:13px var(--mono);margin:9px 0;color:#58ecc6;row-gap:4px}
+#dxView .dxLegend span+span{color:#f8ca86}
+#dxView .dxLegend b{margin-left:auto;color:white;font-weight:500}
+#dxView .dxPlot div{height:114px;display:flex;flex-direction:column;justify-content:space-between;font:11px var(--mono);text-align:right;color:#a7bfd6;padding:7px 0;min-width:41px}
+#dxView .dxPlot svg{flex:1;min-width:0;height:114px;overflow:visible}
+#dxView .dxScrub small{font:12px var(--mono);color:#cadbee}
+#dxView #dxCursor{min-width:0;flex:1;cursor:pointer;accent-color:#63e6c1;height:23px}
+#dxView .dxExtra{font:12px/1.5 var(--mono);color:#d3e2f0;margin-top:8px}
+#dxView .dxMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dxView .dxMetrics div{padding:10px 12px;border-radius:9px;background:#f0f5f7}
+#dxView .dxMetrics strong{display:block;font:650 clamp(16px,1.3vw,19px) var(--mono);letter-spacing:-.05em;margin-top:3px}
+#dxView .dxPaper .dxRole{color:#31475b}
+#dxView hr{border:0;border-top:1px solid #e5ebef}
+#dxView .dxChanges{display:flex;gap:8px;flex-wrap:wrap}
+#dxView .dxChanges label{font-size:12px;flex:1;min-width:92px;color:var(--mut)}
+#dxView .dxChanges select{display:block;width:100%;padding:7px 5px;margin-top:4px}
+#dxView .dxChanges label:nth-child(3){flex-basis:100%}
+#dxView .dxPaper pre{font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;padding:9px;background:#f3f7f9;color:#224866;border-radius:7px}
+#dxView :is(.dxProof,.dxInfo,.dxHint,.dxWin){font-size:12px;padding:9px 12px;background:#e7f7f0;color:#116452;border-radius:8px}
+#dxView .dxInfo{background:#eef3fd;color:#305b8a}
+#dxView .dxHint{background:#fff5e4}
+#dxView .dxWin{display:flex;gap:14px;align-items:center}
+#dxView .dxWin b{font-size:17px}
+#dxView .dxPaper :is(summary,details p){font-size:12px;color:#446176;cursor:pointer}
+#dxView .dxEnd{margin-top:12px}
+#dxView .dxTests button{display:flex;justify-content:space-between;width:100%;font-size:12px;min-height:30px;border:0;padding:4px 6px}
+#dxView .dxTests button.pass strong{color:#087563}
+#dxView .dxTests button.fail strong{color:#a74612}
+#dxView .dxPick{margin-bottom:15px}
+#dxView .dxGrid{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+#dxView .dxGrid button{justify-content:space-between}
+#dxView .dxGrid b{font-size:11px;font-weight:500;color:#617a91}
+#dxView #dxSeed{width:104px}
+@media(max-width:940px){#dxView .dxLayout{gap:10px}#dxView :is(.dxPaper,.dxStation){padding:13px}#dxView .dxGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:829px){#dxView .dxLayout{grid-template-columns:minmax(0,1fr)}#dxView .dxBrief{display:block}#dxView .dxBrief p{margin-top:5px}#dxView .dxNav>.dxBar{padding:9px var(--pad)}#dxView .dxNav>.dxBar>.dxRow:last-child{margin-left:auto}}
+@media(max-width:555px){#dxView{--pad:10px}#dxView .dxBoard{padding:10px 5px;gap:10px 2px}#dxView .dxBoard button svg{height:35px}#dxView .dxGrid{grid-template-columns:1fr}#dxView .dxSilk{font-size:11px;padding:1px 2px}#dxView .dxScope{padding:12px}#dxView .dxModes button{padding:4px 6px}#dxView .dxExtra{font-size:11px}#dxView .dxBoard:before,#dxView .dxBoard:after{display:none}#dxView .dxBrief b{font-size:18px}#dxView .dxLegend{font-size:12px}#dxView .dxScope strong{font-size:13px}#dxView .ghost{padding:4px 7px}#dxView .dxLegend b{margin-left:0}#dxView .dxPaper{gap:9px}#dxView .dxFoot{font-size:11px}}
+
+</style><script>
+// Each work order uses a private copy of the circuit, firmware and gateway settings.
+const Dispatch=(()=>{
+'use strict'
+const panels=['稳压电源','门磁滤波','I²C 测温','报警逻辑','串口发送','日志落盘','离线队列','远端入库']
+const tags=['5V','PA0','SDA','PA8','TX','DISK','FIFO','ACK']
+const names=['日常开门','高压重载','冷启动与失联']
+const pad=n=>String(n).padStart(2,'0'),hex=n=>n.toString(16).toUpperCase().padStart(2,'0')
+const fmt=(n,d=2)=>String(+n.toFixed(d)),tp=i=>'TP'+pad(i+1)
+const base={l:22,cap:47,r:4.7,c:100,pull:1.5,addr:72,hz:400,baud:115200,parity:0,sum:2,logic:0,sync:1,capacity:8,dedup:1}
+const parameters=[
+ [['l','L1',[10,22,33,47],'µH'],['cap','C1',[10,22,47,100],'µF']],
+ [['r','R1',[1,2.2,4.7,10,22],'kΩ'],['c','C2',[10,22,47,100,220],'nF']],
+ [['pull','上拉',[.68,1,1.5,2.2,4.7,10],'kΩ'],['addr','7 位地址',[72,73,74],n=>'0x'+hex(n)]],
+ [['logic','固件策略',[1,0,2],n=>['双阈值并保持热状态','单阈值直接比较','低温及失联均清零'][n]]],
+ [['baud','速率',[9600,57600,115200],'Bd'],['parity','格式',[0,1,2],n=>['8N1','8E1','8O1'][n]],['sum','末字节',[0,1,2],n=>['固定为零','只加后四项','前五项求和取低字节'][n]]],
+ [['sync','同步时机',[0,4,1],n=>!n?'只在退出时同步':'每 '+n+' 条同步一次']],
+ [['capacity','队列容量',[2,4,8,12],'条']],
+ [['dedup','入库策略',[0,1],n=>n?'会话与序号联合去重':'每次收到均追加']]
+]
+const label=([k,t,opts,u],v)=>typeof u==='function'?u(v):v+' '+u
+const code=[Workshop.referenceCode,'hot = raw >= 48;\nalarm = hot || door || raw < 0;','if (raw >= 48) hot = 1;\nif (raw <= 46) hot = 0;\nalarm = hot || door || raw < 0;']
+const faults=[
+ [0,{cap:10},1,'重载切换时，5 V 母线短暂跌出允许范围。','先看电压谷值，再核对电感纹波。负载阶跃期间谁在供电？'],
+ [1,{c:10},0,'门磁线靠近开关电源，20 kHz 干扰穿过了输入级。','测 PA0 的高频幅值比。增大时间常数后也要检查响应时间。'],
+ [1,{r:22},0,'输入很干净，开门后的首个采样却未达到稳定精度。','4 ms 内残差应低于 1%。切换到阶跃曲线，核对 4.605τ。'],
+ [2,{pull:2.2},2,'短线正常，换成长线后在线的探头也报失联。','比较日常与冷启动工况的上升时间。400 kHz 下要求不超过 300 ns。'],
+ [3,{logic:1},1,'超温后降到 7 °C，关门时报警过早熄灭。','在高压重载工况比较 PA8 和目标电平。温度回到 7 °C 时应记住热状态。'],
+ [4,{sum:1},0,'示波器有串口活动，网关找不到完整的有效帧。','查看 TX 原始帧的末字节。检查 A5 是否参与求和。'],
+ [5,{sync:4},2,'掉电后本地历史中间出现缺口，应用之前已成功写入。','查看第 5 帧写入与重启之间的待同步条数。'],
+ [6,{capacity:4},0,'网络恢复后远端缺少一段连续序号，本地日志仍完整。','离线七拍，恢复的第一拍先入队再发送。测峰值和丢弃数。'],
+ [0,{l:10},1,'换料后电源纹波验收失败，直流电压看起来却很正常。','在高压重载下切到电感电流，比较峰峰值与 400 mA 上限。'],
+ [7,{dedup:0},0,'确认超时后，后台同一条报警被记录了两次。','对照远端行数、不同的确认数和重试次数。检查接收端写入策略。'],
+ [2,{addr:73},0,'供电正常，换短线也读不出在线传感器的温度。','核对 SDA 上的写地址字节。0x90 右移一位才是程序中的地址。'],
+ [3,{logic:2},2,'探头短暂掉线又恢复到 7 °C，之前的过温保护却消失了。','观察冷启动工况第 5～7 帧。失联时 raw = −1 不能当成低温。'],
+ [4,{parity:1},1,'串口两端波特率相同，接收端仍收不到可用字节。','核对字符格式。网关固定为 8 个数据位、无校验、1 个停止位。'],
+ [2,{pull:.68},2,'总线上升很快，低电平驱动电流却超出探头保证范围。','检查 IOL 预算。2.9 V 除以上拉阻值，不能超过 3 mA。']
+]
+const tickets=[
+ ['装车首测',0],['邻线干扰',1],['门开迟报',2],['延长线束',3],['温区回落',4],['有波形无数据',5],['掉电重启',6],['隧道补报',7],
+ ['替代料验收',8,9],['夜间误报',10,11],['串口板返修',12,6],['长线与弱网',13,7]
+]
+function order(id){
+ let row=tickets[id]
+ if(!row){
+  const pairs=[]
+  faults.forEach(([a],i)=>faults.forEach(([b],j)=>{if(i<j&&a!==b)pairs.push([i,j])}))
+  row=['随机双故障',...pairs[(id-1000)%pairs.length]]
+ }
+ const list=row.slice(1).map(k=>faults[k])
+ return {id,title:row[0],list,initial:Object.assign({...base},...list.map(f=>f[1])),profile:list[0][2]}
+}
+function run(profile,c){
+ const b=Workshop.inspect(profile,{...c,code:code[c.logic]})
+ const packet={type:'cold-uart',version:1,name:b.p.name,rate:c.baud,parity:c.parity,frames:b.rows.map(q=>q.tx)}
+ const g=Gateway.replay(packet,{sync:c.sync,capacity:c.capacity,dedup:c.dedup})
+ const {a,rows}=b,s=g.end
+ const mismatch=rows.filter(q=>q.alarm!==q.target)
+ const invalid=rows.filter(q=>!q.received)
+ const upstream=!rows.every(q=>q.link),noRX=invalid.length>0
+ // A later block can lack input. Do not attribute a missing packet to a healthy disk.
+ const flags=[!a.supply,!a.filter,!b.checks[2],upstream?null:!b.checks[3],noRX,
+  noRX?null:s.volatileLoss>0,noRX?null:s.overflow>0,noRX?null:s.duplicates>0]
+ return {...b,c,g,s,flags,mismatch,invalid,ok:b.good&&!g.fault}
+}
+const normal=names.map((_,i)=>run(i,base))
+function observe(q,k){
+ const {s,a,c,p,rows,mismatch,invalid}=q,validCount=rows.filter(t=>t.ok&&t.actual!==-1).length
+ const r=invalid[0]||rows[0],sum=r.tx.slice(0,5).reduce((v,n)=>v+n,0)&255
+ const skip=q.flags[k]===null
+ const l=rows.find(t=>!t.link&&t.ok)||rows.find(t=>t.ok)
+ const data=[
+  ['5 V 谷值',fmt(a.valley,3)+' V','纹波 ΔIL',fmt(1000*a.di,1)+' mA','母线 ≥ 4.75 V，ΔIL ≤ 400 mA。输入 '+p.vin+' V，负载突增 '+fmt(p.jump*1000)+' mA。'],
+  ['20 kHz 幅值比',fmt(a.gain*100,3)+' %','1% 稳定时间',fmt(a.settle,3)+' ms','幅值比 ≤ 2.5%，稳定时间 ≤ 4 ms。τ = '+fmt(a.tau)+' µs，容抗 '+fmt(1e9/(2*Math.PI*2e4*c.c),1)+' Ω。'],
+  ['30–70% 上升',fmt(a.tr,1)+' ns','低电平电流',fmt(a.sink,3)+' mA','限值 300 ns、3 mA。'+p.pf+' pF，写地址 0x'+hex(c.addr*2)+'，预期 0x90。在线读取成功 '+validCount+'/'+rows.filter(t=>t.ok).length+'。'],
+  ['报警帧',rows.filter(t=>t.alarm).length+' / 12','与目标不符',mismatch.length+' 帧',skip?'测温异常会改变报警输入，请先排除 TP03。':mismatch.length?'首个偏差在第 '+(mismatch[0].i+1)+' 帧。'+(mismatch[0].ok?mismatch[0].t+' °C':'失联')+'，应为 '+mismatch[0].target+'，实测 '+mismatch[0].alarm+'。':'8 °C 置位，6 °C 复位。门开或失联强制报警。'],
+  ['UART',c.baud+' '+['8N1','8E1','8O1'][c.parity],'有效帧',(12-invalid.length)+' / 12','第 '+(r.i+1)+' 帧 '+r.tx.map(hex).join(' ')+'，应以 '+hex(sum)+' 结尾。接收 115200 Bd、8N1。'],
+  ['持久日志',s.disk.length+' / 12','掉电丢失',s.volatileLoss+' 条','第 5 帧后重启。正常退出前同步剩余缓存，本次共同步 '+s.writes+' 次。'],
+  ['队列峰值',s.high+' 条','队满丢弃',s.overflow+' 条','第 3～9 帧离线。第 10 帧起每拍最多发 2 条，先入队后发送。'],
+  ['远端写入',s.remote.length+' 条','重复写入',s.duplicates+' 条','已确认 '+s.acks+' 个序号，重发 '+s.retries+' 次，拦截重复 '+s.suppress+' 次。核对同一序号是否重复入库。']
+ ][k]
+ if(skip&&k>4)data[4]='串口没有送来有效数据，先查 TP05，再排查下游。'
+ return data
+}
+const describe=v=>v[0]+' '+v[1]+'，'+v[2]+' '+v[3]
+const roles=[
+ 'L1 限制每个开关周期的电流变化。C1 在调节环路跟上负载前供电。',
+ 'R1 限制充放电速度，C2 将高频干扰旁路到地。用扫频和阶跃交叉验证。',
+ '开漏线由上拉电阻充电。阻值太小会加重拉低负担，地址错误也会导致读失败。',
+ 'PA8 驱动报警灯。策略控制 hot 状态，报警还取决于门磁和测温是否有效。',
+ 'USART2 将温度、门磁与报警打包。最后一字节供接收端检查帧完整性。',
+ 'write 后日志可以留在内存。fsync 完成后，本模型才保证断电可恢复。',
+ 'FIFO 按顺序保存待确认消息。队满会丢弃新消息，本地文件不受影响。',
+ '确认丢失会触发重发。识别同一会话内的重复序号，仍须返回确认。']
+
+
+const loops=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function components(i){
+ const r=(x,y,w,h,color,rx=2,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${color}" ${more}/>`
+ const c=(x,y,n,color)=>`<circle cx="${x}" cy="${y}" r="${n}" fill="${color}"/>`
+ const t=(x,y,s,text,color='#c3d2d9')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${color}" font-family="monospace" text-anchor="middle">${text}</text>`
+ const lead=(x,y,w,h)=>r(x,y,w,h,'#869793',.5)+r(x+.5,y,w-1,h-1.6,'#d4e0d8',.5)
+ const resistor=(x,y,w,v)=>lead(x,y,w,11)+r(x+5,y-1,w-10,12,v?'#182531':'#cb995c')+(v?t(x+w/2,y+7,8,v):r(x+7,y,w-14,3,'#ebc187'))
+ const chip=(x,y,w,h,n,v,quad=false)=>{
+  const pins=loops(n,j=>lead(x+4+(w-8)*(j+.5)/n-2,y-5,4,h+10))
+  return (quad?`<g transform="rotate(90 ${x+w/2} ${y+h/2})">${pins}</g>`:'')+pins+r(x,y,w,h+2,'#0a1621',3)+r(x,y,w,h-1,'url(#dxIC)',3,'stroke="#617079" stroke-width=".75"')+c(x+5,y+5,1.7,'#97a9aa')+t(x+w/2,y+h/2+3,9,v)
+ }
+ const init=loops(2,j=>loops(3,k=>c(4+j*111,12+k*16,2.5,'#b8955e')+c(4+j*111,12+k*16,1.5,'#123a39')))
+ let d
+ if(i===0)d=r(11,11,48,38,'#bfc9be')+r(15,5,40,46,'#202c33',5)+r(16,5,38,43,'#39484c',5)+c(35,26,16,'#26383f')+t(35,30,12,'L1')+c(83,29,19,'#132a2e')+c(83,26,18,'#9baea8')+c(83,25,16,'#e0e2d1')+'<path d="M71 15L95 35M71 35L95 15" stroke="#8a9993" stroke-width="1.7"/>'+c(83,25,6,'#c7cbbd')
+ if(i===1)d=resistor(16,8,38,'R1')+resistor(16,36,38,'')+c(83,29,20,'#294649')+c(83,26,19,'#dbaa64')+c(83,26,16,'#8b6735')+c(83,26,12,'#1a3333')+t(83,29,11,'C2','#ffe0af')
+ if(i===2)d=resistor(13,8,34,'R2')+resistor(13,35,34,'R3')+chip(57,12,46,31,4,'TEMP')
+ if(i===3)d=chip(34,4,48,48,8,'STM32',true)+resistor(89,9,19,'')+lead(92,30,13,18)+r(91,33,15,12,'#6b271c')+r(93,34,11,8,'#ff936b')
+ if(i===4)d=chip(14,12,52,32,6,'UART')+r(76,6,29,43,'#121f22')+loops(3,j=>r(80,10+13*j,20,9,'#24333a')+r(84,11+13*j,12,6,'#b27b40')+r(84,11+13*j,12,3,'#f5d795'))
+ if(i===5)d=chip(19,10,82,36,11,'eMMC')+r(29,34,62,4,'#17232b')+loops(10,j=>r(32+j*6,35,3,2,'#949687'))
+ if(i===6)d=chip(12,10,45,36,6,'RAM')+chip(64,10,44,36,6,'RAM')
+ if(i===7)d=r(21,7,78,45,'#697f82',4)+r(21,4,78,43,'#bdceca',4)+r(28,10,64,29,'#0c2029')+r(48,34,24,9,'#0c2029')+loops(8,j=>r(33+j*7,11,4,16,'#e2b675',.6))+r(26,40,13,4,'#4fbf82')+r(80,40,13,4,'#f0ad4e')
+ return `<svg viewBox="0 0 120 56" aria-hidden="true">${init}${d}</svg>`
+}
+function board(q){
+ const copper=(d,a,live)=>`<path d="${d}" stroke="${a}" opacity=".42" stroke-width="2.3" fill="none"/>${live?`<path class="dxFlow" d="${d}" stroke="${a}" stroke-dasharray="7 24" stroke-linecap="round" stroke-width="3" fill="none"/>`:''}`
+ return `<div class="dxBoard"><svg class="dxCopper" viewBox="0 0 800 230" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="dxIC" x1="0%" y1="0%" x2="25%" y2="100%"><stop stop-color="#3c4a57"/><stop offset="1" stop-color="#15222a"/></linearGradient></defs>
+ ${loops(6,i=>`<path d="M8 ${32+10*i}H50L${76+i*7} 10H${550+i*22}L${580+i*22} 40H790 M0 ${205+i*4}H${265+i*10}l25 -25H790" fill="none" stroke="#40766e" stroke-width="1" opacity=".46"/>`)}
+ ${copper('M15 49H105V19H690V47M303 19V48M500 19V48','#ecc27b',true)}
+ ${copper('M308 50V102L323 117H680L705 92V50 M507 52V109H674L691 92V50','#83e7c1',true)}
+ ${copper('M716 55H786V123L775 134H123L98 152V174H300','#75d6fa',true)}
+ ${copper('M300 174H725','#75d6fa',q.s.parsed.length>0)}
+ </svg>${panels.map((s,i)=>`<button data-dx="pin-${i}" aria-pressed="${state.pin===i}" aria-label="${tp(i)} ${s}"><span class="dxPad"><i></i>${tp(i)}</span>${components(i)}<span class="dxSilk">${s}${state.records[i]?' ✓':''}</span></button>`).join('')}</div>`
+}
+function series(q,k,alt){
+ const {a,c,rows,p,g}=q
+ const sweep=(n,f)=>Array.from({length:n},(_,j)=>f(j/(n-1)))
+ if(k===0)return q.power.map(v=>v[alt?3:1])
+ if(k===1)return alt?sweep(201,t=>100*(1-Math.exp(-t*6000/a.tau))):sweep(201,t=>-10*Math.log10(1+(2*Math.PI*10**(1+4*t)*a.tau/1e6)**2))
+ if(k===2)return sweep(201,t=>3.3*(1-Math.exp(-t*2000/(c.pull*p.pf))))
+ if(k===3)return rows.map(v=>3.3*v.alarm)
+ if(k===4)return rows.map(v=>v.tx[5])
+ const read=s=>[s.disk.length,s.queue.length,s.remote.length][k-5]
+ return g.snaps.map(read)
+}
+const chartSpec=[
+ ['5 V 负载阶跃','V','0 µs','40 µs'],['RC 扫频 · 对数横轴','dB','10 Hz','100 kHz'],['SDA 释放上升沿','V','0 ns','2000 ns'],
+ ['PA8 报警电平','V','第 1 帧','第 12 帧'],['TX 末字节','码','第 1 帧','第 12 帧'],['持久日志','条','接收 01','结束'],['拍末队列深度','条','接收 01','结束'],['远端写入','条','接收 01','结束']]
+function graph(q,ref,k){
+ const [name,u,left,right]=alt&&k<2?[['电感电流','mA','0 µs','40 µs'],['归一化阶跃','%','0 ms','6 ms']][k]:chartSpec[k]
+ const v=series(q,k,alt),z=series(ref,k,alt)
+ // Some replays end earlier. Hold the final value for the rest of the comparison.
+ const n=Math.max(v.length,z.length),j=Math.round(cursor*(n-1)),t=j/(n-1)
+ const at=(arr,m)=>arr[Math.min(m,arr.length-1)]
+ const unit=x=>k===4?'0x'+hex(x):fmt(x,k===0&&!alt?3:2)+' '+u
+ const lo=Math.min(...v,...z),hi=Math.max(...v,...z)
+ const bottom=k<2?lo:0,top=Math.max(hi,bottom+1e-3),range=top-bottom
+ const x=m=>+(m*600/(n-1)).toFixed(2),y=b=>+(91-81*(b-bottom)/range).toFixed(2)
+ const trace=(b,s)=>`<path d="${loops(n,m=>(m?k>=3?'H'+x(m)+'V':'L'+x(m)+' ':'M0 ')+y(at(b,m)))}" stroke="${s?'#f6c77c':'#53ebc3'}" stroke-width="${s?2:2.35}" ${s?'stroke-dasharray="6 5"':''} fill="none" vector-effect="non-scaling-stroke"/>`
+ let pos=k===0?fmt(t*40)+' µs':k===1?alt?fmt(t*6)+' ms':fmt(10**(1+4*t),1)+' Hz':k===2?fmt(t*2000)+' ns':k<=4?'第 '+(j+1)+' 帧':(q.g.snaps[j]||ref.g.snaps[j]).phase+' · 步 '+(j+1)
+ const extra=k===3?`${q.rows[j].ok?q.rows[j].t+' °C':'失联'} · ${q.rows[j].door?'门开':'门关'} · hot ${q.rows[j].hot}`:k===4?q.rows[j].tx.map(hex).join(' '):k>=5?(q.g.snaps[j]?.events.join('，')||'本次回放已结束'):''
+ return `<div class="dxBar"><strong>${name}</strong><div class="dxRow">${k<2?btn('alt',k?alt?'看扫频':'看阶跃':alt?'看电压':'看电流','ghost','Activity'):''}${btn('ref',old?'对照原板':'对照良品','ghost','Layers')}</div></div>
+ <div class="dxLegend"><span>实测　${unit(at(v,j))}</span><span>${old?'原板':'良品'}　${unit(at(z,j))}</span><b>${pos}</b></div>
+ <div class="dxPlot"><div><span>${fmt(top,3)}</span><span>${fmt(bottom,3)}</span></div><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-label="${name}实测与参考波形">
+ ${loops(11,i=>`<path d="M${60*i} 0V100 M0 ${i*10}H600" stroke="#243950" fill="none" stroke-width=".8"/>`)}
+ ${trace(v,false)}${trace(z,true)}<path d="M${x(j)} 0V100" stroke="#e4f1ff" opacity=".8" stroke-dasharray="4 3"/><circle cx="${x(j)}" cy="${y(at(v,j))}" r="4.5" fill="#fff" stroke="#0b9c8c" stroke-width="2"/></svg></div>
+ <div class="dxScrub"><small>${left}</small><input type="range" id="dxCursor" aria-label="波形游标" min="0" max="${n-1}" value="${j}"><small>${right}</small></div>${extra?`<div class="dxExtra">${extra}</div>`:''}`
+}
+
+
+const root=document.createElement('div')
+root.id='dxView';root.hidden=true;document.body.appendChild(root)
+const saved=readStore('dispatch45',{}),sessions=new Map(),best={}
+for(let i=0;i<12;i++)if(Number.isInteger(saved?.best?.[i])&&saved.best[i]>=1&&saved.best[i]<=100)best[i]=saved.best[i]
+const validID=n=>Number.isInteger(n)&&(n>=0&&n<12||n>=1000&&n<=9999)
+const validCfg=c=>c&&parameters.every(list=>list.every(([k,,opts])=>opts.includes(c[k])))
+let job,state,prev,batch,orig,old=false,alt=false,cursor=.625,storeOK=true,menu=false,confirming=false,feedback='',typed='',pending,checked=false
+const stringify=t=>JSON.stringify(t)
+const get=key=>root.querySelector('#dx'+key)
+const btn=(key,title,cl='',icon='',disabled=false)=>`<button data-dx="${key}" class="${cl}" ${disabled?'disabled':''}>${icon?ico(icon,16):''}${title}</button>`
+function blank(j){return {c:{...j.initial},pin:0,n:j.profile,records:{},history:[],hints:0,attempts:0,done:false}}
+function initialTest(j,n,k){
+ // Reveal a masked fault only after its upstream input has been restored.
+ const fault=j.list.find(f=>f[0]===k)
+ return fault?run(n,{...base,...fault[1]}):null
+}
+function originalAt(k,n){
+ return orig[n].flags[k]===null?initialTest(job,n,k)||orig[n]:orig[n]
+}
+function restore(id,s){
+ if(!validID(id)||!Number.isInteger(s?.pin)||!panels[s.pin]||!Number.isInteger(s.n)||!names[s.n]||!validCfg(s.c))return
+ const j=order(id),st=blank(j)
+ for(const [k] of parameters.flat())st.c[k]=s.c[k]
+ st.pin=s.pin;st.n=s.n
+ for(let k=0;k<8;k++){
+  const n=s.records?.[k]
+  if(Number.isInteger(n)&&names[n]&&initialTest(j,n,k)?.flags[k]===true)st.records[k]=n
+ }
+ st.history=Array.isArray(s.history)?s.history.filter(v=>typeof v==='string'&&v.length<250).slice(-40):[]
+ st.hints=Number.isInteger(s.hints)?Math.min(j.list.length,Math.max(0,s.hints)):0
+ st.attempts=Number.isInteger(s.attempts)?Math.min(5000,Math.max(0,s.attempts)):0
+ st.done=s.done===true
+ sessions.set(id,st)
+}
+for(const [k,v] of Object.entries(saved?.items||{}).slice(0,13))restore(+k,v)
+let last=validID(saved?.last)?saved.last:0
+function persist(){
+ storeOK=saveStore('dispatch45',{best,items:Object.fromEntries(sessions),last})
+}
+const count=()=>Object.keys(best).length
+const score=()=>Math.max(10,100-state.hints*10-5*Math.max(0,state.attempts-job.list.length))
+const tag=()=>job.id<12?'工单 '+pad(job.id+1):'挑战码 '+job.id
+function calculate(){
+ batch=names.map((_,i)=>run(i,state.c))
+ if(!complete())state.done=false
+}
+function complete(){return batch.every(q=>q.ok)&&job.list.every(([k])=>state.records[k]!==undefined)}
+function tune(){
+ const k=state.pin,q=batch[state.n]
+ cursor=[.625,.825,.15,(q.mismatch[0]?.i??5)/11,0,5/(q.g.snaps.length-1),8/(q.g.snaps.length-1),1][k]
+ alt=false;feedback='';pending={...state.c}
+}
+function select(id,reset=false){
+ last=id;job=order(id)
+ for(const key of sessions.keys())if(key>=1000&&key!==id)sessions.delete(key)
+ if(reset||!sessions.has(id))sessions.set(id,blank(job))
+ state=sessions.get(id);old=menu=confirming=false
+ orig=names.map((_,i)=>run(i,job.initial))
+ calculate();checked=state.done;tune();persist();root.scrollTop=0
+}
+function open(id=last,pin){
+ if(Gateway.current())Gateway.close()
+ if(root.hidden){
+  closeDialog()
+  prev={play:playing,blocked:[],focus:document.activeElement}
+  for(const e of document.querySelectorAll('body>header,body>main,#ws'))if(!e.inert){prev.blocked.push(e);e.inert=true}
+  playing=false;root.hidden=false
+ }
+ select(id)
+ if(pin!==undefined){state.pin=pin;tune();persist()}
+ render()
+}
+function close(){
+ if(root.hidden)return
+ root.hidden=true;root.replaceChildren()
+ for(const e of prev.blocked)e.inert=false
+ playing=prev.play;prev.focus?.focus({preventScroll:true})
+}
+function status(){
+ const q=batch[state.n],k=state.pin
+ return tag()+'　'+tp(k)+' · '+panels[k]+'\n'+describe(observe(q,k))+'\n'+(feedback||roles[k])
+}
+const current=()=>root.hidden?'':'x'+state.pin
+function evidence(k){
+ const n=state.records[k]
+ return names[n]+' · '+describe(observe(originalAt(+k,n),+k))+' → '+describe(observe(batch[n],+k))
+}
+function ticket(){
+ return `<div class="dxBrief"><div class="dxRow"><span class="dxStamp">${tag()}</span><b>${job.title}</b><span class="dxPill">${job.list.length===1?'单故障':'双故障'}</span></div>
+ <div>${job.list.map((f,j)=>`<p>${job.list.length>1?(j+1)+'. ':''}${f[3]}</p>`).join('')}</div></div>`
+}
+function list(){
+ return `<div class="dxPick"><div class="dxGrid">${tickets.map(([title],i)=>btn('job-'+i,`<span>${pad(i+1)}　${title}</span><b>${best[i]?best[i]+' 分':i>7?'双故障':'单故障'}</b>`,job.id===i?'on':'')).join('')}</div>
+ <div class="dxBar"><div class="dxRow">${btn('random','随机双故障','dark','RefreshCcw')}<input id="dxSeed" aria-label="四位挑战码" inputmode="numeric" type="text" maxlength="4" placeholder="四位挑战码">${btn('seed','载入')}</div><small>输入 1000–9999 复现相同故障。保留最近一张随机单。</small></div><p role="status">${esc(typed)}</p></div>`
+}
+function selector(){
+ return `<div class="dxModes">${names.map((s,i)=>btn('mode-'+i,s,state.n===i?'on':'')).join('')}</div>`
+}
+function strip(k,m){
+ const q=batch[state.n],flag=q.flags[k]
+ return `<div class="dxBar"><h2><em>${tp(k)}</em>${panels[k]}</h2><span class="dxFlag ${flag===null?'wait':flag?'bad':''}">${flag===null?'上游异常':flag?'偏离规格':'符合规格'}</span></div>
+ <div class="dxMetrics">${[0,2].map(i=>`<div><small>${m[i]}</small><strong>${m[i+1]}</strong></div>`).join('')}</div>
+ <p>${m[4]}</p><p class="dxRole">${roles[k]}</p>`
+}
+function repair(k){
+ const recorded=state.records[k]!==undefined,blocked=!recorded||state.done
+ return `<div class="dxBar"><h2>维修记录</h2><small>已取证 ${Object.keys(state.records).length} / ${job.list.length}</small></div>
+ ${recorded?`<div class="dxProof">${ico('Check',14)} 已记录 · ${names[state.records[k]]} · ${describe(observe(originalAt(k,state.records[k]),k))}</div>`:
+ `<p>点选板上测点，切换工况查找异常。记录偏离规格的读数后才能改动该处。</p>${btn('record','记录当前读数','wide dark','Crosshair',state.done)}`}
+ <div class="dxChanges">${parameters[k].map(p=>`<label>${p[1]}<select data-key="${p[0]}" aria-label="${p[1]}" ${blocked?'disabled':''}>${p[2].map(v=>`<option value="${v}" ${pending[p[0]]===v?'selected':''}>${label(p,v)}</option>`).join('')}</select></label>`).join('')}</div>
+ ${k===3?`<pre>${esc(code[pending.logic])}</pre>`:''}
+ ${recorded?btn('apply','应用并重测','wide dark','Wrench',blocked):''}
+ ${feedback?`<div role="status" class="dxInfo">${esc(feedback)}</div>`:''}`
+}
+function results(){
+ const ok=state.done
+ return `<div class="dxBar"><h2>交付复测</h2><small>三组工况 · 共 36 帧</small></div>
+ ${checked?`<div class="dxTests">${batch.map((q,i)=>btn('go-'+i,`<span>${names[i]}</span><span>远端 ${q.s.remote.length} 行</span><strong>${q.ok?'通过':'待修'}</strong>`,q.ok?'pass':'fail')).join('')}</div>`:''}
+ ${ok?`<div class="dxWin">${ico('Trophy',24)}<div><b>工单完成　${score()} 分</b><p>36 帧均已核对，逐条收到确认。</p></div></div>${btn('next',job.id<11?'下一张工单':job.id===11?'挑战双故障':'再抽一单','wide primary','ArrowRight')}`:
+ `<div class="dxRow">${btn('verify','全部复测','primary','CircleCheck')}${btn('hint',state.hints===job.list.length?'查看提示':'提示 −10','', 'Lightbulb')}</div>`}
+ ${state.hints?`<div class="dxHint">${job.list.slice(0,state.hints).map(f=>`<p>${f[4]}</p>`).join('')}</div>`:''}
+ <div class="dxBar"><small>已调整 ${state.attempts} 次 · 提示 ${state.hints} 次</small>${btn('export','导出记录','link','Download')}</div>
+ ${state.history.length?`<details><summary>调整历史</summary>${state.history.map(v=>`<p>${esc(v)}</p>`).join('')}</details>`:''}`
+}
+const scope=()=>graph(batch[state.n],old?originalAt(state.pin,state.n):normal[state.n],state.pin)
+function render(){
+ const q=batch[state.n],k=state.pin,focus=document.activeElement?.dataset.dx
+ root.innerHTML=`<div class="dxNav"><div class="dxBar"><div class="dxRow">${btn('close','返回','link','ArrowLeft')}<i></i>${ico('CircuitBoard',23)}<h1>冷链故障诊断</h1></div>
+ <div class="dxRow"><small>已完成 ${count()} / 12</small>${btn('menu',menu?'收起工单':'切换工单',menu?'on':'','List')}${btn('restart',confirming?'确认重开':'重开','','RotateCcw')}</div></div></div>
+ <div class="dxContent">${menu?list():''}${ticket()}
+ ${storeOK?'':'<p>当前环境未能持久保存进度。请及时导出记录。</p>'}
+ <div class="dxLayout"><div class="dxCol"><div class="dxStation"><div class="dxBar"><h2>${ico('Crosshair',17)}选择测点</h2>${selector()}</div>${board(q)}<div class="dxBar dxFoot"><span><i></i>供电　<b></b>信号与数据</span><span>${q.p.vin} V　/　+${fmt(q.p.jump*1000)} mA　/　${q.p.pf} pF</span></div></div>
+ <div class="dxScope" id="dxScope">${scope()}</div></div>
+ <div class="dxCol"><div class="dxPaper" id="dxMeter">${strip(k,observe(q,k))}<hr>${repair(k)}</div>
+ <div class="dxPaper" id="dxResult">${results()}</div></div></div>
+ <div class="dxBar dxEnd"><small>独立仿真工单，不改变你的冷链工程。流线表示供电与数据路径，游标可拖动。</small><small>每处可免费调整一次，额外调整每次扣 5 分。</small></div></div>`
+ if(focus)root.querySelector('[data-dx="'+focus+'"]')?.focus({preventScroll:true})
+}
+function report(){
+ const text=['冷链故障诊断 · '+tag()+'　'+job.title,state.done?'全部复测通过 · '+score()+' 分':'未完成交付',...job.list.map(f=>f[3]),'','原板 → 当前板',...Object.keys(state.records).map(k=>tp(+k)+' '+panels[k]+'　'+evidence(+k)),'','调整记录',...state.history,'','当前参数',...parameters.flat().map(p=>p[1]+' '+label(p,state.c[p[0]])),'',code[state.c.logic],'','三组仿真明细（按已应用参数）',
+ ...batch.flatMap((q,i)=>[names[i]+'　'+(q.ok?'通过':'未通过'),...panels.map((name,k)=>tp(k)+' '+name+'　'+describe(observe(q,k))+'　'+observe(q,k)[4]),'TX 与目标报警',...q.rows.map(t=>pad(t.i+1)+' '+t.tx.map(hex).join(' ')+' 目标 '+t.target+' 实际 '+t.alarm),'远端日志',...q.s.remote.map(t=>t.text),'']),
+ '教学近似，交付结果仅适用于给定工况。'].join('\r\n')
+ const a=document.createElement('a')
+ a.download='冷链诊断-'+tag()+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function handle(key){
+ const [cmd,arg]=key.split('-'),i=Number(arg),k=state.pin,n=state.n
+ if(cmd==='close')return close()
+ if(cmd==='export')return report()
+ if(cmd!=='restart')confirming=false
+ if(cmd==='menu'){menu=!menu;typed='';root.scrollTop=0}
+ if(cmd==='restart'){if(confirming)select(job.id,true);else confirming=true}
+ if(cmd==='job')select(i)
+ if(cmd==='seed'){
+  const input=get('Seed').value.trim()
+  if(/^[1-9]\d{3}$/.test(input))select(+input)
+  else typed='请输入 1000 到 9999 之间的整数。'
+ }
+ if(cmd==='random'||cmd==='next'&&job.id>=11)select(1000+Math.floor(Math.random()*9000))
+ if(cmd==='next'&&job.id<11)select(job.id+1)
+ if(cmd==='pin'){state.pin=i;tune()}
+ if(cmd==='mode'||cmd==='go'){state.n=i;tune()}
+ if(cmd==='alt'){alt=!alt;cursor=alt&&k===1?2/3:k===1?.825:.625}
+ if(cmd==='ref')old=!old
+ if(cmd==='record'){
+  const flag=batch[n].flags[k]
+  if(flag===true&&originalAt(k,n).flags[k]===true){state.records[k]=n;feedback='已取证。选择调整项，应用后再看实测曲线。'}
+  else feedback=flag===null?'上游输入异常，当前读数不能作为独立故障证据。':'本工况下没有直接异常。试试另一测点或另一组工况。'
+ }
+ if(cmd==='apply'&&!state.done&&state.records[k]!==undefined){
+  const changes=parameters[k].filter(([f])=>state.c[f]!==pending[f])
+  if(changes.length){
+   state.history.push(tp(k)+'　'+changes.map(p=>p[1]+' '+label(p,state.c[p[0]])+' → '+label(p,pending[p[0]])).join('，'))
+   state.history=state.history.slice(-40);state.c={...pending};state.attempts++;checked=false
+   calculate();old=true
+   feedback=batch.some(q=>q.flags[k]===true)?'该处仍有工况超限，请比较三组读数。':batch.some(q=>q.flags[k]===null)?'该处仍缺少有效输入，先排查上游。':'这个测点在三组工况下均正常。可继续测量或全部复测。'
+  }else feedback='请先更改至少一项参数。'
+ }
+ if(cmd==='hint')state.hints=Math.min(job.list.length,state.hints+1)
+ if(cmd==='verify'){
+  checked=true;state.done=complete()
+  if(state.done&&job.id<12)best[job.id]=Math.max(best[job.id]||0,score())
+  feedback=state.done?'全部复测通过。可导出本次维修记录。':'仍有工况未通过。点下方工况切换，逐段排查。'
+ }
+ persist();render()
+ if(['verify','hint','record','apply'].includes(cmd))get(cmd==='verify'||cmd==='hint'?'Result':'Meter').scrollIntoView({block:'nearest'})
+ if(cmd==='go'||cmd==='pin'&&root.clientWidth<830)root.querySelector(cmd==='go'?'.dxStation':'#dxMeter').scrollIntoView({block:'nearest'})
+}
+root.addEventListener('click',e=>{e.stopPropagation();const v=e.target.closest('[data-dx]');if(v&&!v.disabled)handle(v.dataset.dx)})
+root.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='dxCursor'){
+  cursor=+t.value/+t.max
+  const dummy=document.createElement('div');dummy.innerHTML=scope()
+  for(const cl of ['.dxPlot','.dxLegend','.dxExtra'])if(dummy.querySelector(cl))get('Scope').querySelector(cl).replaceWith(dummy.querySelector(cl))
+ }
+})
+root.addEventListener('change',e=>{
+ const k=e.target.dataset.key
+ if(k){pending[k]=+e.target.value;if(k==='logic')get('Meter').querySelector('pre').textContent=code[pending.logic]}
+})
+document.addEventListener('keydown',e=>{
+ if(root.hidden||e.target.id==='studyReader')return
+ if(e.key==='Escape'){e.stopImmediatePropagation();close()}
+ else if(!root.contains(e.target))e.stopImmediatePropagation()
+},true)
+root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&e.target.id==='dxSeed')handle('seed')})
+return {open,close,current,status}
+})()
+const launchDrill=i=>Dispatch.open([0,1,3,4,5,6,7,8][i],i)
+function diagnoseRoute(){
+ const m=location.hash.match(/^#diagnose(?:-([1-8]))?$/)
+ if(m){if(m[1])launchDrill(+m[1]-1);else Dispatch.open()}
+ else Dispatch.close()
+}
+addEventListener('hashchange',diagnoseRoute)
+diagnoseRoute()
 
 
 </script><script>
@@ -5777,6 +6271,66 @@ for(const x of catalog.values())if(x.go&&!x.id.startsWith('g')){
  const prior=x.go
  x.go=()=>{if(Gateway.current())Gateway.close();return prior()}
 }
+
+const lastNow=now,lastReportText=liveText
+now=()=>Dispatch.current()||lastNow()
+liveText=()=>Dispatch.current()?Dispatch.status():lastReportText()
+for(const x of catalog.values())if(x.go){
+ const prior=x.go
+ x.go=()=>{if(Dispatch.current())Dispatch.close();return prior()}
+}
+
+const diagnosticGuides=[
+ ['负载突增时，先换电感还是电容',
+ '万用表显示接近 5 V，负载一启动却触发欠压。直流平均值会掩盖微秒级谷值。先在负载端测 5 V，再观察电感电流变化，记录输入电压和负载阶跃。',
+ '连续导通的 Buck 在开通期间，电感两端电压约等于 Vin − Vo。开通时间约为 D / fs，因此 ΔIL ≈ (Vin − Vo)D / (Lfs)，D ≈ Vo / Vin。电感变大，电流纹波减小。负载突然增大时控制器来不及补足电流，差额暂时由输出电容提供，额外跌落近似 ΔI × (ESR + Δt/C)。',
+ '14.4 V 输入降到 5 V，400 kHz，L = 22 µH，可得约 371 mA 峰峰值。0.4 A 负载增量、等效 15 µs、40 mΩ ESR 时，10 µF 电容造成约 616 mV 跌落，47 µF 约 144 mV。保守谷值还要减去半个纹波电压，所以它可能比游标读到的最低点更低。',
+ '用「看电流」判断 ΔIL 是否超过 400 mA，回到电压图观察 10 µs 后的变化。每次只改一个变量。实板还要查电感饱和、陶瓷电容直流偏压降容和控制环稳定性。',
+ '为什么不能只堆大电容解决所有电源问题？','电容可短时补电，却不能修复电感饱和或供电持续限流。过大的电容也可能增加上电浪涌、改变环路响应。'],
+ ['门磁 RC 排故，为什么更干净却更迟钝',
+ '门磁输出串联 R1，采样点 PA0 经 C2 接地。电容满足 i = C·dv/dt。电压变化越快，充放电电流越大，串联电阻上的交流压降随之增大，高频成分在采样点就变小了。',
+ '正弦稳态下容抗的大小 Xc = 1/(2πfC)。电容电压和电流有 90° 相位差，因此幅值比是 Xc / √(R² + Xc²)。扫频图显示 20 log₁₀(幅值比)，增益为负的 dB 值表示衰减。频率升高十倍，远高于截止频率时幅度约降 20 dB。',
+ 'R1 = 4.7 kΩ，C2 = 100 nF，τ = 470 µs。20 kHz 下 Xc ≈ 79.6 Ω，幅值比约 1.69%，约 −35.4 dB。阶跃残差为 exp(−t/τ)，降到 1% 需要 4.605τ ≈ 2.16 ms。若 R1 增至 22 kΩ，干扰更小，但稳定时间变成 10.13 ms。',
+ '低通需同时满足 20 kHz 幅值比 ≤ 2.5% 和 4 ms 内稳定到 1%。前者要求 τ 至少约 318 µs，后者限制 τ 不超过约 869 µs。切换扫频与阶跃，用游标看 4 ms 处能否达到 99%。',
+ '4 ms 时已经超过 ADC 半量程，为什么仍不能验收？','越过门限只表示这次能识别开关。余量、噪声和采样精度要另行检查。稳定到 1% 是本工单的独立要求。'],
+ ['长线 I²C 失联怎样区分地址和上拉',
+ '开漏输出主动拉低，释放后由电阻给总线电容充电。长线、连接器和探头都会增加电容。上升沿慢可能错过高电平采样，电阻太小则可能使从机拉不低。',
+ '从 30% 到 70% 电源电压的上升时间为 ln(0.7/0.3)RpCb ≈ 0.8473RpCb。400 kHz 快速模式取 300 ns 上限。低电平按 0.4 V、3 mA 的保证值估算下界，Rp ≥ (3.3−0.4)/0.003 ≈ 967 Ω。',
+ '220 pF 时上界约 1.61 kΩ，1.5 kΩ 对应约 280 ns 和 1.93 mA。2.2 kΩ 在 100 pF 时约 186 ns，到 220 pF 时约 410 ns。测得边沿正常后，检查线上写地址 0x90 = (0x48 << 1) | 0。',
+ '比较三种线束，确认上升时间和低电平电流都达标。观察在线读取成功数，题设要求失联的帧不计入分母。图中展示单次释放波形，不代表完整 I²C 事务。',
+ '两块模块各带 2.2 kΩ 上拉会怎样？','并联等效 1.1 kΩ，边沿更快，拉低电流也更大。应根据总线电压、总电容和最弱器件的灌电流能力重新核算。'],
+ ['从 PA8 反查报警状态机',
+ '明确三个输入的优先关系。温度决定有记忆的热状态，门开和测温失败独立触发报警。这两个条件解除后，输出还取决于先前的热状态。',
+ '有效温度 ≥ 8 °C 置位，≤ 6 °C 复位，中间的 7 °C 沿用原值。固件接收到的温度码为摄氏度加 40，失联是 −1。因此复位条件必须先验证 raw ≥ 0，再判断 raw ≤ 46。',
+ '按 8 °C、失联、7 °C、6 °C 输入，门始终关。预期 hot 为 1、1、1、0。若把 −1 当成低温，失联当拍仍会报警，直到恢复到 7 °C 才暴露错误。',
+ '看冷启动第 5～7 帧，拖动游标比较目标与 PA8。切换三种固件策略可预览核心语句，应用后才执行。测温输入异常时先排除 TP03。',
+ '两段程序的报警总次数相等就能交付吗？','不能。一次误报与一次漏报可能相互抵消。逐帧比对输出，也要复核内部 hot 状态，避免门开掩盖了错误。'],
+ ['用原始字节定位串口与校验错误',
+ 'TX 有跳变只能说明线在活动。先对齐两端的速率、数据位、校验位、停止位，再看接收端能否恢复协议数据。这里网关固定 115200 Bd、8N1。',
+ '每帧按 A5、序号、温度码、门位、报警位、低八位校验和排列。8N1 每字节共 10 位，6 字节约 521 µs。示波图按帧展示末字节数值，需要逐位检查时进入整机联调的 TX 解码。',
+ '日常首帧温度 4 °C、关门、无报警。A5 + 00 + 2C + 00 + 00 = D1，均为十六进制。若漏加帧头会得到 2C。遇到温度码 FF 时仍需将结果对 256 取余。',
+ '先比 TX 六字节，再比较接收格式。末字节曲线即使完全重合，字符格式也可能错误。当前模型会拒收不匹配的字符流，实物还可能出现乱码。',
+ '为什么仅靠求和不能判断一帧绝对正确？','不同的字节变化可能相互抵消，交换两个字节也可能保持总和。还要校验长度、字段范围、序号和系统行为。'],
+ ['掉电后少一条，沿写入路径取证',
+ '把「程序写过」「内核接受」「设备持久化」拆开。本实验将未同步写入留在易失缓存，第 5 帧落笔后立即断电。重启只能扫描已经持久化的日志。',
+ 'write 成功通常只说明有相应字节被接受。fsync 成功返回时，文件数据与恢复所需元数据才获得相应的持久化保证。实际系统还要处理短写、错误返回和存储设备的缓存行为。',
+ '每 4 条同步一次，第 4 条已保存，第 5 条仍在缓存。掉电后第 5 条丢失，退出前再同步也找不回。逐条同步在本例保证 12 条都在，代价是等待更多持久化操作。',
+ '选 TP06，逐步拖动游标看第 5 帧和重启前后的记录数。检查 TP07、TP08 的缺行是否只是上游丢失造成的后果。',
+ '配置用临时文件替换后，是否只同步文件就够？','还要考虑目录项的持久性。常见做法是在同一文件系统写临时文件并同步，原子重命名后同步父目录，并检查每个调用的返回值。'],
+ ['七拍断网为何要留八个队列槽',
+ '队列吸收短时间的输入与输出速率差。要区分入队瞬间的最大深度和这一拍结束时的剩余深度。图中显示拍末值，数字表记录拍内峰值。',
+ '第 3 到第 9 帧共 7 条无法发出。第 10 帧先入队再发送，因此峰值达到 8。恢复时最多处理两条，若期间丢失确认，待重试的记录会继续占用位置。',
+ '若每拍都进入 1 条、最多送出 2 条，在没有额外重试时每拍只能消化 1 条旧积压。容量 4 时不要只看最终是否清空，也要查丢弃数。重启后只从已同步、未确认的记录恢复待发队列。',
+ '在 TP07 对照良品，检查 TP06 的本地日志行数与 TP08 的远端写入。此模型队满丢新消息，不会自动回扫已经丢弃的记录。',
+ '离线时长不设上限，有限队列如何保证绝不丢失？','仅靠内存队列无法保证。需要限速或背压、持久化暂存、容量告警与约定清楚的丢弃策略。'],
+ ['确认丢失时，区分重复发送与重复入库',
+ '发送端没收到业务确认时，不知道远端是否已完成写入。第 4 次远端写入成功后，确认在回程丢失，发送端会重发同一条消息。',
+ '重试复用同一会话和序号。远端发现该键已成功写入时，跳过再次写入并重新确认。只有识别重复后仍返回成功，发送方才可以从队列移除它。',
+ '门开数据若重复入库，12 个已确认序号可能对应 13 行日志。排查时分别数发送尝试、重复抑制、不同序号确认和最终落库数，切勿只看最后一次成功。',
+ '在 TP08 对照原板与修后曲线。导出记录中核对每组原始帧和远端明细。先排除 TP05 无输入，再检查 TP06 掉电和 TP07 溢出。',
+ '能否把单字节序号长期作为唯一键？','序号 256 次后会回绕，重启也可能归零。实际系统需要设备标识、可靠的会话或递增事件号，并在同一事务里处理去重与业务写入。']
+]
+diagnosticGuides.forEach(([title,...v],i)=>add('x'+i,title,'故障诊断 · TP0'+(i+1),['先看现象','原理与边界','手算一遍','操作与复测','面试追问','展开解答'].map((s,j)=>j===5?[s,v[j],'fold']:[s,v[j]]),()=>launchDrill(i),['x'+(i+1)%8,['p74','p75','p76','p77','p78','g2','g3','g4'][i]]))
 
 const host=document.createElement('div')
 host.id='studyReader'

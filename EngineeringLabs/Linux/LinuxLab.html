@@ -1432,7 +1432,7 @@ document.addEventListener('keydown',ev=>{
  ev.stopImmediatePropagation()
  if(ev.key==='Escape'){ev.preventDefault();close()}
 },true)
-return {open,close,current,status}
+return {open,close,current,status,replay:(pack,opts)=>simulate(pack,5,{...baseline,...opts})}
 })()
 const launchBridge=n=>Gateway.open(n)
 function gatewayRoute(){
