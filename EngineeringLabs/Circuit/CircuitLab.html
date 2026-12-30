@@ -309,6 +309,9 @@ header .headRight .bookLink:hover,.caseBtn:hover{background:#e5e0ff}
 @media(max-width:875px){#ws .wmobile{display:flex;align-items:center;justify-content:space-between;border-radius:9px;background:#152239;padding:7px 10px;color:#87ffd1;font:16px monospace}#ws .wmobile button{min-height:28px;padding:4px 8px}}
 @media(max-width:650px){#ws .pcb{min-width:0}#ws .pcb text{font-size:17px}#ws .wtitle .wrow select{font-size:12px}}
 @media(max-width:370px){#ws .wframes button{white-space:normal}#ws .wstrips{grid-template-columns:1fr}#ws .wchallenge{align-items:start;flex-direction:column}}
+@media(max-width:960px){#ws .whead .powerBtn span{display:none}#ws .whead .powerBtn{padding:6px;gap:0}#ws .wtabs button{padding-inline:9px}}
+@media(max-width:650px){#ws .wtabs button{padding-inline:3px}}
+@media(max-width:385px){#ws .wtabs{overflow-x:auto}#ws .wtabs button{font-size:11px;min-width:max-content}#ws .whead{gap:2px;padding-inline:3px}}
 #ws .ccLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(318px,31%);gap:16px;align-items:start}
 #ws .ccSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 #ws .ccSteps button{background:white;border-color:#dde2ef;min-height:44px;padding:6px;font-weight:650}
@@ -2472,6 +2475,7 @@ function powerPanel(){
  <div class="stats4">${stat('输入电压',cut(p.vi)+' V',fmt(p.ii,'A'))+stat('输出电压',cut(p.vo)+' V',fmt(p.io,'A'))+stat('器件损耗',cut(1000*p.loss)+' mW',mode)+stat('估算效率',cut(p.eff)+'%','Pout / Pin')}</div>
  <div class="energy"><div class="row"><b>负载 ${cut(p.vo*p.io)} W</b><b>热损耗 ${cut(p.loss)} W</b></div><div><i style="width:${pct}%"></i></div></div>
  <div class="prose"><h3>为什么要这样选</h3><p>${detail}</p><h3>把损耗换算成温升</h3><p>估算结温 ≈ 环境温度 + 损耗 × θJA。以 40 °C 和 65 °C/W 为例，得到 <b>${cut(p.temp)} °C</b>。这是热设计练习假设，实际热阻随铜面积、风速和封装改变。模块损耗分布在多个器件上，应分别核算。</p><h3>布局与实测</h3><p>${ldo?'核对稳定性需要的电容值和 ESR。将输入和输出电容各自接到短的地回路，检查负载阶跃时的跌落与恢复。':'缩短高 di/dt 开关电流环路，控制 SW 铜面积，让反馈取样远离开关节点。用短接地弹簧测输出电容两端的纹波。'} 此表取当前仿真点，请等启动瞬态结束后查看。</p></div>
+ ${['BUCK','BOOST'].includes(c.t)?btn('toSwitch','带入开关电源实验台','Zap','soft full'):''}
  <div class="actions">${btn('related','原理与面试题','BookOpen','soft')}${btn('focuspart:U1','调整 U1','SlidersHorizontal','primary')}</div>`,'power',700)
 }
 let sweep=null
@@ -2616,6 +2620,12 @@ function learnAction(k,str,n){
  switch(k){
  default:classicAction(k,n);break
  case 'jump':{let [i,j]=str.split('-').map(Number);loadBoard(i,j);break}
+ case 'toSwitch':{
+  const c=component('U1'),v=+calcPower(sim).vi.toFixed(2)
+  if(!c||!['BUCK','BOOST'].includes(c.t)||!Number.isFinite(v)||v<3.3||v>18||c.p[0]<10||c.p[0]>78)return toast('实验台范围为输入 3.3～18 V，占空比 10～78%')
+  SwitchLab.open(-1,{type:c.t.toLowerCase(),vin:v,duty:Math.round(c.p[0]*10)/10})
+  break
+ }
  case 'analyze':{let t=sectionType();if(t==='radio')openRadio();else if(t==='ac')sweepPanel();else if(t==='power')powerPanel();else busPanel();break}
  case 'radio':openRadio();break
  case 'pushCmd':sendCommand();break
@@ -3740,7 +3750,7 @@ function open(route){
   if(section===1&&reg.mode!==n-3)reg=startReg(n-3)
   if(section===2)chooseSource(['demo','uart','i2c'][n-6])
  }
- root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><strong>LAB　4.5</strong></div><div id="wbody"></div>`
+ root.innerHTML=`<div class="whead">${button('back','返回电路','ArrowLeft','flat')}<div class="wtabs">${tabs.map(([t,k],i)=>button('tab:'+i,t,k)).join('')}</div><button data-w="dcSwitch" aria-label="开关电源实验台" class="soft powerBtn">${ico('Zap',16)}<span>开关电源</span></button></div><div id="wbody"></div>`
  render();root.scrollTop=0
 }
 function render(){
@@ -4885,6 +4895,7 @@ training(14,'怎样让一块板通过整机联调','2-0',
 function handle(key,value){
  const [k,arg]=key.split(':'),i=Number(arg)
  if(k==='back')return close()
+ if(k==='dcSwitch'){stop();SwitchLab.open();return}
  if(k==='tab'){stop();section=i;root.scrollTop=0;if(section===2&&(['board','trace'].includes(scopeState.src)||scopeState.src.startsWith('cold')))chooseSource(scopeState.src)}
  else if(section===3){if(Cold.handle(k,i,value)===false)return}
  else if(section===0)repairAction(k,i,value)
@@ -6183,6 +6194,671 @@ addEventListener('hashchange',diagnoseRoute)
 diagnoseRoute()
 
 
+</script><style>#powerView{position:fixed;inset:0 var(--study-size,0px) var(--study-dock,0px) 0;z-index:7;overflow:auto;overscroll-behavior:contain;background:#f0f4f8;color:#192f45;--pwLine:#dae3eb;--pwBlue:#1760bf;--pwMono:ui-monospace,Consolas,monospace;--pwPad:clamp(13px,1.6vw,26px);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+#powerView[hidden]{display:none!important}
+#powerView :is(h1,h2,p,hr){margin:0;letter-spacing:normal}
+#powerView :is(div,button,select,input){min-width:0}
+#powerView :is(button,select,input){font-family:inherit;font-size:13px;color:inherit}
+#powerView :is(button,select,input[type=number]){padding:6px 10px;border-radius:8px;background:white;border:1px solid var(--pwLine);color:#334d68;min-height:33px;font-weight:580}
+#powerView button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer}
+#powerView select{cursor:pointer;max-width:100%}
+#powerView button:hover{background:#eaf3fe;color:#1456a5;border-color:#c1d7ef}
+#powerView :disabled{opacity:.56;pointer-events:none}
+#powerView :focus-visible{outline:3px solid #61a6ec;outline-offset:2px}
+#powerView :is(.pwMain,.pwMain:hover){background:#155ebd;color:white;border-color:transparent}
+#powerView .pwMain:hover{background:#124992}
+#powerView .pwBare{background:transparent;border-color:transparent;padding:4px 1px;min-height:24px;color:#506c88}
+#powerView h1{font-size:17px;font-weight:760}
+#powerView small,#powerView .pwMuted{color:#597088;font-size:12px}
+#powerView p{font-size:13px;color:#415a70;line-height:1.65}
+#powerView strong{font-size:15px;font-weight:690}
+#powerView :is(.pwLine,.pwFlex){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#powerView .pwLine{justify-content:space-between}
+#powerView .pwHeader{background:white;border-bottom:1px solid var(--pwLine)}
+#powerView .pwHeader>.pwLine,#powerView .pwBody{max-width:1370px;margin:auto;padding:12px var(--pwPad)}
+#powerView .pwHeader i{height:18px;border-left:1px solid var(--pwLine);margin:0 5px}
+#powerView .pwHeader .pwFlex>.ico{color:#d77a17}
+#powerView .pwHeader select{background:#f4f7fa}
+#powerView .pwLayout{display:grid;gap:13px;align-items:stretch;grid-template-columns:minmax(0,1.96fr) minmax(306px,1fr);grid-template-areas:"stats stats" "board control" "scope measure" "budget budget"}
+#powerView .pwHeader>.pwLine{padding-block:11px}
+#powerView :where(.pwPaper,.pwDevice,.pwScope,.pwStats,#pwGoal:not(:empty)){border:1px solid var(--pwLine);border-radius:14px;padding:15px 17px;background:#fff;box-shadow:0 2px 4px #12324c04}
+#powerView .pwPaper{display:flex;flex-direction:column;gap:9px}
+#powerView .pwStats{grid-area:stats;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:11px 0}
+#powerView .pwStats>div{display:flex;justify-content:center;align-items:flex-start;flex-direction:column;padding:0 clamp(10px,1.55vw,24px)}
+#powerView .pwStats>div+div{border-left:1px solid #e5ebf1}
+#powerView .pwStats b{font:650 clamp(19px,1.62vw,24px)/1.4 var(--pwMono);letter-spacing:-.04em}
+#powerView .pwStats em{font:550 13px system-ui;letter-spacing:0;color:#65778a}
+#powerView .pwStats div:first-child b{color:#115eb2}
+#powerView .pwStats div:last-child b{color:#087663}
+#powerView .pwDevice,#powerView .pwScope{color:#eff7ff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#122337;border-color:#172d46}
+#powerView .pwDevice{grid-area:board}
+#powerView .pwTabs{display:inline-flex;gap:3px;background:#0c1a29;border-radius:10px;padding:4px}
+#powerView .pwTabs button{background:none;border-color:transparent;color:#a9c0d5;font-size:14px;padding:5px 12px}
+#powerView .pwTabs button.on{color:white;background:#30506d;border-color:#416481;opacity:1}
+#powerView :is(.pwPlay,.pwGlass,.pwLane select){color:#dceeff;background:#203951;border:1px solid #38566f}
+#powerView .pwPlay{padding-inline:14px}
+#powerView #pwMode{font:650 13px var(--pwMono);color:#5ce0c2;letter-spacing:.08em}
+#powerView #pwCircuit{margin:auto 0}
+#powerView .pwMap{display:block;width:100%;max-height:316px;user-select:none}
+#powerView .pwMap text{font-family:var(--pwMono);font-weight:600}
+#powerView .pwNode,#powerView .pwPart{cursor:pointer}
+#powerView .pwTarget{fill:transparent;stroke:transparent;stroke-width:1.6}
+#powerView .pwPart:hover .pwTarget,#powerView .pwPart.selected .pwTarget{stroke:#f5be64;fill:#ffbf5914}
+#powerView .pwNode:hover text{fill:white}
+#powerView .pwFlow{animation:pwRun linear infinite}
+@keyframes pwRun{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:reduce){#powerView .pwFlow{animation:none}}
+#powerView #pwPhases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#powerView button.pwState{border-color:#2b435e;background:#1b3046;color:#acc3d8;min-height:33px}
+#powerView .pwState{--phase:#ffc273}
+#powerView .pwState:nth-child(2){--phase:#57ebc8}
+#powerView .pwState:nth-child(3){--phase:#80b7ff}
+#powerView .pwState.active{color:var(--phase);border-color:var(--phase)}
+#powerView .pwState i{height:7px;width:7px;border-radius:50%;background:var(--phase)}
+#powerView .pwState b{font:12px var(--pwMono)}
+#powerView .pwRead{display:flex;gap:12px;align-items:baseline;font-size:13px;color:#c5d8e8}
+#powerView #pwTime{white-space:nowrap;color:white;font:600 13px var(--pwMono)}
+#powerView .pwControl{grid-area:control;justify-content:space-between}
+#powerView .pwFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#powerView .pwControl label{color:#546981;font-size:12px}
+#powerView .pwFields select{display:block;width:100%;padding:6px 3px;margin-top:4px;background:#f7f9fc;font-size:13px}
+#powerView .pwDuty{display:flex;gap:6px;align-items:center}
+#powerView #pwNum{width:64px;text-align:center;padding-inline:2px}
+#powerView input[type=range]{flex:1;accent-color:#1972d5;cursor:pointer;min-width:24px;margin:0;height:24px}
+#powerView summary{font-size:13px;color:#375b77;font-weight:610;cursor:pointer}
+#powerView details{border-top:1px solid #e7edf3;padding-top:9px}
+#powerView details[open] .pwFields{margin-top:6px}
+#powerView .pwMeasure{grid-area:measure;justify-content:center}
+#powerView #pwMeter{display:grid;gap:9px}
+#powerView .pwMeasures{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#powerView .pwMeasures>div{background:#f0f5f9;border-radius:9px;padding:10px}
+#powerView .pwMeasures b{display:block;font:650 clamp(14px,1.24vw,18px) var(--pwMono);letter-spacing:-.045em;color:#134767}
+#powerView .pwProbes{display:flex;gap:7px;align-items:center;border-top:1px solid #e5ebf1;padding-top:10px}
+#powerView .pwProbes label{color:#273b4d;font-size:12px;font-weight:680}
+#powerView .pwProbes label:first-child{color:#ba4031}
+#powerView .pwProbes select{padding:4px 2px;width:64px;margin-left:3px}
+#powerView output{margin-left:auto;font:650 15px var(--pwMono);color:#12684f;letter-spacing:-.05em}
+#powerView #pwRecord:empty{display:none}
+#powerView #pwRecord button{width:100%}
+#powerView .pwScope{grid-area:scope;padding-block:13px;gap:8px}
+#powerView .pwGlass{font-size:12px;min-height:29px;padding:5px 8px}
+#powerView .pwScope strong{display:flex;align-items:center;gap:7px}
+#powerView .pwScope small,#powerView .pwScope .pwBare{color:#b0c9dd}
+#powerView #pwPlots{display:grid;gap:10px}
+#powerView .pwLane{display:grid;grid-template-columns:98px 60px minmax(0,1fr);align-items:center;gap:5px}
+#powerView .pwLane select{width:98px;padding:2px 4px;border:0;color:var(--ch);font-size:12px;min-height:25px}
+#powerView .pwVLabel b{font:600 13px var(--pwMono);display:block;color:var(--ch);margin:5px 0}
+#powerView .pwLane small{font-size:11px}
+#powerView .pwBounds{display:flex;flex-direction:column;justify-content:space-between;height:66px;font:11px var(--pwMono);color:#a5bed6;text-align:right}
+#powerView .pwScreen{position:relative;cursor:crosshair;background:linear-gradient(to right,#2a4056 1px,transparent 1px),linear-gradient(#263e55 1px,transparent 1px);background-size:10% 25%;border-right:1px solid #2a4056;border-bottom:1px solid #263e55}
+#powerView .pwGraph{display:block;width:100%;height:78px}
+#powerView .pwNeedle{position:absolute;left:var(--pwX);top:0;bottom:0;width:1px;background:#f3fbff;box-shadow:0 0 4px #f3fbff55}
+#powerView .pwNeedle:before{content:'';position:absolute;top:0;left:-4px;border:5px solid transparent;border-top-color:#f3fbff}
+#powerView .pwScrub{display:flex;gap:8px;align-items:center;padding-left:116px}
+#powerView #pwCursor{accent-color:#76d4ff}
+#powerView .pwEnergy{grid-area:budget;display:grid;grid-template-columns:1fr 2.3fr 1.1fr;align-items:center;gap:20px}
+#powerView .pwEnergy>.pwLine{flex-direction:column;align-items:start}
+#powerView .pwEnergy p{font-size:12px}
+#powerView .pwLoss{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+#powerView .pwLoss>div{display:flex;align-items:center;gap:7px;font:13px var(--pwMono)}
+#powerView .pwLoss>div>div{flex:1;height:7px;background:#e6edf3;border-radius:5px;overflow:hidden}
+#powerView .pwLoss i{display:block;height:100%;background:#347cca}
+#powerView .pwLoss span{width:80px;text-align:right;font-size:12px}
+#powerView #pwGoal:not(:empty){margin-bottom:12px;box-shadow:inset 4px 0 #357bd1;padding:11px 17px}
+#powerView .pwGoal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#powerView .pwGoal>div:first-child{flex:1 1 380px}
+#powerView .pwGoal p{color:#193c61;font-size:14px;font-weight:580;margin-bottom:6px}
+#powerView :is(.pwWait,.pwOk){display:inline-block;padding:3px 7px;border-radius:6px;font-size:12px;color:#925022;background:#fff1e3}
+#powerView .pwOk{color:#046b58;background:#dff7ef}
+#powerView .pwHint,#powerView .pwNotice{margin-top:7px;color:#2365a3}
+#powerView .pwTests{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font:12px var(--pwMono)}
+#powerView .pwFoot{color:#617084;font-size:12px;margin:12px 3px 10px}
+@media(max-width:1010px){
+ #powerView .pwLayout{gap:10px}
+ #powerView :is(.pwPaper,.pwDevice,.pwScope){padding:13px}
+ #powerView .pwEnergy{grid-template-columns:1fr 2.6fr}#powerView .pwEnergy p{grid-column:1/-1}
+}
+@media(max-width:830px){
+ #powerView .pwLayout{grid-template-columns:minmax(0,1fr);grid-template-areas:"stats" "board" "measure" "control" "scope" "budget"}
+ #powerView .pwEnergy{grid-template-columns:1fr}#powerView .pwEnergy>.pwLine{flex-direction:row}
+ #powerView .pwHeader>.pwLine>.pwFlex:last-child{margin-left:auto}
+ #powerView .pwDevice{gap:8px}
+ #powerView .pwStats b{font-size:16px}
+}
+@media(max-width:570px){
+ #powerView{--pwPad:10px}
+ #powerView .pwStats{grid-template-columns:repeat(3,1fr);row-gap:6px}
+ #powerView .pwStats div:nth-child(4){border:0}
+ #powerView .pwStats>div{padding:0 8px}
+ #powerView .pwStats b{font-size:15px}#powerView .pwStats em{font-size:11px}
+ #powerView .pwHeader>.pwLine>.pwFlex:last-child{width:100%;gap:5px;justify-content:space-between}
+ #powerView .pwHeader>.pwLine>.pwFlex:last-child small{display:none}
+ #powerView .pwHeader select{max-width:61%}
+ #powerView .pwDevice .pwLine,#powerView .pwTabs,#powerView .pwFlex{gap:5px}
+ #powerView .pwTabs button{font-size:12px;padding:4px 6px;min-height:26px}
+ #powerView .pwPlay{padding-inline:6px;font-size:12px}
+ #powerView .pwState{gap:4px;font-size:12px!important;padding:4px!important}
+ #powerView .pwState b{font-size:10px}
+ #powerView .pwRead{font-size:12px;gap:8px}
+ #powerView .pwMap text{font-size:19px}
+ #powerView .pwLane{grid-template-columns:86px minmax(0,1fr)}
+ #powerView .pwLane select{width:85px}
+ #powerView .pwBounds{display:none}#powerView .pwScrub{padding-left:48px}
+ #powerView .pwLoss{grid-template-columns:1fr}#powerView .pwEnergy{gap:8px}
+ #powerView .pwProbes{gap:4px}
+ #powerView .pwProbes select{width:59px}
+ #powerView .pwGlass{font-size:11px;padding:3px 5px}
+ #powerView .pwScope .pwFlex{gap:4px}
+ #powerView .pwScope strong{font-size:13px}
+}
+@media(max-width:370px){#powerView .pwPlay svg,#powerView .pwGlass svg,#powerView .pwState i{display:none}#powerView .pwFields select{font-size:12px}#powerView output{font-size:14px}#powerView .pwProbes{flex-wrap:wrap}}
+
+#powerView .pwScope button.pwBare{color:#cae3ff;background:#203951;border:1px solid #38566f;font-size:12px;padding:4px 8px}
+#powerView .pwScope button:hover{background:#39556c;color:white}
+#powerView .pwMap{font-variant-numeric:tabular-nums}
+@media(max-width:570px){#powerView .pwMap text{font-size:17px}#powerView .pwMap .pwNode text{font-size:20px}}
+</style><script>
+const SwitchLab=(()=>{
+'use strict'
+// One periodic operating point of an asynchronous switching converter.
+// Time in µs, L in µH, C in µF. State is (winding current, ideal capacitor voltage).
+function solveConverter(c,res=320){
+ const {vin,duty,freq,L,C,R,vf}=c,buck=c.type==='buck'
+ const re=c.esr/1000,rl=c.dcr/1000,rq=c.ron/1000,ratio=R/(R+re)
+ const T=1000/freq,ton=T*duty/100,toff=T-ton
+ // In each conducting interval, i'=a*i+b*v+e and v'=f*i+g*v.
+ // Compile the affine RK4 step once and reuse it for the shooting solve.
+ function segment(on,dt){
+  const feed=+(buck||!on)
+  const a=-(rl+(on?rq:0)+feed*re*ratio)/L,b=-feed*ratio/L,e=((buck&&!on?0:vin)-(on?0:vf))/L
+  const f=feed*ratio/C,g=-1/((R+re)*C)
+  function advance(i,v){
+   const p=a*i+b*v+e,q=f*i+g*v
+   const r=a*p+b*q,s=f*p+g*q
+   const u=a*r+b*s,w=f*r+g*s
+   return [i+dt*(p+dt/2*(r+dt/3*(u+dt/4*(a*u+b*w)))),
+           v+dt*(q+dt/2*(s+dt/3*(w+dt/4*(f*u+g*w))))]
+  }
+  const [x,y]=advance(0,0),[aa,ab]=advance(1,0),[ba,bb]=advance(0,1)
+  return (i,v)=>[(aa-x)*i+(ba-x)*v+x,(ab-y)*i+(bb-y)*v+y]
+ }
+ const counts=[Math.ceil(ton/T*res),Math.ceil(toff/T*res)]
+ const dt=[ton/counts[0],toff/counts[1]],moves=[segment(true,dt[0]),segment(false,dt[1])]
+ function cycle(i,v,cut,log){
+  for(let phase=0;phase<2;phase++){
+   const t0=phase?ton:0,step=dt[phase],move=moves[phase]
+   if(log)log(t0,phase,i,v)
+   for(let n=1;n<=counts[phase];n++){
+    let [j,z]=move(i,v)
+    if(phase&&cut&&j<=0){
+     let lo=0,hi=step
+     for(let u=0;u<29;u++){
+      const m=(lo+hi)/2
+      if(segment(false,m)(i,v)[0]>0)lo=m
+      else hi=m
+     }
+     const zero=t0+(n-1)*step+hi,start=segment(false,hi)(i,v)[1]
+     const idle=t=>start*Math.exp(-t/((R+re)*C))
+     if(log){
+      log(zero,1,0,start)
+      const count=Math.max(1,Math.ceil((T-zero)/T*res))
+      for(let k=0;k<=count;k++)log(zero+(T-zero)*k/count,2,0,idle((T-zero)*k/count))
+     }
+     return [0,idle(T-zero)]
+    }
+    i=j;v=z
+    if(log)log(n===counts[phase]?(phase?T:ton):t0+n*step,phase,i,v)
+   }
+  }
+  return [i,v]
+ }
+ // First solve (I - A) x = b for the two-interval cycle.
+ const [X,Y]=cycle(0,0),[I,J]=cycle(1,0),[V,W]=cycle(0,1)
+ const a=1-I+X,b=X-V,f=Y-J,g=1-W+Y,det=a*g-b*f
+ let i=(X*g-Y*b)/det,v=(a*Y-f*X)/det
+ const dcm=i<0
+ if(dcm){
+  // The diode blocks negative current. Shoot for v(T)=v(0) with i(0)=0.
+  let lo=0,hi=vin*2
+  while(cycle(0,hi,true)[1]>hi&&hi<1e5)hi*=2
+  for(let k=0;k<42;k++){
+   const m=(lo+hi)/2
+   if(cycle(0,m,true)[1]>m)lo=m
+   else hi=m
+  }
+  i=0;v=(lo+hi)/2
+ }
+ const rows=[],avg={},keys=['vin','iin','sw','i','vc','cap','vo','io','q','d','pin','pout','winding','switch','diode','esr']
+ for(const k of keys)avg[k]=0
+ let peak=0,valley=Infinity,top=0,bottom=Infinity,idle=0
+ const last=cycle(i,v,dcm,(t,phase,i,vc)=>{
+  const on=phase===0,off=phase===1,feed=buck?i:off?i:0
+  const vo=ratio*(vc+re*feed),q=on?i:0,d=off?i:0,cap=feed-vo/R
+  const sw=buck?(on?vin-rq*i:off?-vf:vo):(on?rq*i:off?vo+vf:vin)
+  const iin=buck?q:i
+  const s={t,phase,vin,iin,sw,i,vc,cap,vo,io:vo/R,q,d,pin:vin*iin,pout:vo*vo/R,winding:i*i*rl,switch:q*q*rq,diode:d*vf,esr:cap*cap*re}
+  const prev=rows.at(-1)
+  if(prev&&prev.phase===phase){
+   const h=(t-prev.t)/T
+   for(const key of keys)avg[key]+=(prev[key]+s[key])*h/2
+   if(phase===2)idle+=h
+  }
+  peak=Math.max(peak,i);valley=Math.min(valley,i);top=Math.max(top,vo);bottom=Math.min(bottom,vo)
+  rows.push(s)
+ })
+ const efficiency=100*avg.pout/avg.pin,loss=avg.switch+avg.diode+avg.esr+avg.winding
+ return {rows,avg,peak,valley,top,bottom,idle,T,ton,mode:dcm?'DCM':'CCM',efficiency,loss,
+  residual:Math.abs(avg.pin-avg.pout-loss),periodError:Math.max(Math.abs(last[0]-i),Math.abs(last[1]-v)),
+  ripple:1000*(top-bottom),di:peak-valley}
+}
+
+
+const fields={
+ vin:['输入','V',[3.3,3.7,4.2,5,6,9,12,15,18]],
+ R:['负载','Ω',[3.3,5,6.8,10,12,15,22,33,47,100,220,470]],
+ freq:['频率','kHz',[100,200,300,400,500,800]],
+ L:['电感','µH',[4.7,10,15,22,33,47,68,100]],
+ C:['输出电容','µF',[10,22,47,100,220]],
+ esr:['电容 ESR','mΩ',[5,10,20,40,80,150,300]],
+ dcr:['绕组 DCR','mΩ',[20,50,80,150,250,400]],
+ ron:['Q1 导通电阻','mΩ',[15,30,60,100,200,300]],
+ vf:['D1 正向压降','V',[.25,.35,.45,.6,.8]]
+}
+const buck={type:'buck',vin:12,duty:44,freq:400,L:22,C:47,R:5,esr:40,dcr:50,ron:60,vf:.35}
+const boost={...buck,type:'boost',vin:5,duty:60,L:22,C:47,R:22}
+const stages=['开关导通','二极管续流','电流归零']
+const pieces=['输入电源','功率开关','储能电感','整流二极管','输出电容','负载电阻']
+const refdes=['VIN','Q1','L1','D1','C1','R1']
+const bounds=(x,a,b)=>Math.max(a,Math.min(b,x))
+const fmt=(x,n=2)=>Math.abs(x)<.5*10**-n?(0).toFixed(n):x.toFixed(n)
+const pad=x=>String(x).padStart(2,'0')
+
+
+const missions=[
+ ['降压与续流','给 5 Ω 的负载供电。调整占空比，然后分别测量开通的 Q1 和续流的 D1。',{...buck,duty:42},['duty'],[[1,0],[3,1]],
+ '理想值 5/12 ≈ 41.7%。二极管与导通电阻会造成压降，试着稍微加长开通时间。'],
+ ['电感选型','保持输入和频率不变，降低电感电流摆幅，留出峰值余量。',{...buck,L:4.7},['L'],[[2,0]],
+ '开通时 ΔI ≈ (Vin − Vo) × ton / L。峰峰值要降到 0.4 A 以下，试着逐级增加 L。'],
+ ['低纹波供电','给敏感模拟前端供电。减小输出纹波，同时控制电容容量。',{...buck,C:10,esr:150},['C','esr'],[[4,1]],
+ '容量只影响充放电部分。ESR × ΔIL 也会产生纹波，试试低 ESR 电容。'],
+ ['轻载失调','逐渐减轻负载，找出电感电流降到零、只剩电容供电的区间。',{...buck},['R'],[[4,2]],
+ '负载越轻，电阻越大。将 R1 提至 100 Ω 附近，选择「电流归零」后读取 C1。'],
+ ['电池升至 5 V','用 3.7 V 电池给 10 Ω 负载供电。观察储能与向负载放能的两条路径。',{...boost,vin:3.7,R:10,duty:26},['duty'],[[2,0],[3,1]],
+ '理想占空比 1 − 3.7/5 = 26%。实际升压还要克服二极管压降。开通时电源和电感尚未向输出送电。'],
+ ['升压输出纹波','用 5 V 给 12 V 小风扇的等效负载供电，让纹波低于 35 mV。',{...boost,duty:58,C:10,esr:150},['duty','C','esr'],[[4,0],[4,1]],
+ 'Q1 开通时负载完全靠电容。比较 C1 电流的符号，用低 ESR 限制换相瞬间的电压跳变。'],
+ ['损耗与效率','重新选用导通电阻更低的器件，满足 5 V 输出和导通损耗预算。',{...buck,vf:.6,ron:200,dcr:250},['duty','dcr','ron','vf'],[[3,1]],
+ '在下方损耗表中找到最热的器件。降低 D1 压降、绕组 DCR 和开关导通电阻后，重新微调占空比。'],
+ ['三档负载验收','交付一组 5 V 升 12 V 参数。15 Ω、22 Ω、33 Ω 必须同时合格。',{...boost,duty:58,L:10,C:22,esr:80},['R','L','C','esr','duty','dcr','ron','vf'],[[0,0],[2,1]],
+ '重载检查电感峰值和纹波，轻载检查电压上限。选较大的电容和较小的 ESR，再用同一占空比同时平衡三组输出。']
+]
+const sampleExamples=[{duty:44},{L:22},{C:47,esr:10},{R:100},{duty:32},{duty:60.6,C:100,esr:10},{duty:43.1,ron:30,dcr:20,vf:.25},{duty:60.6,L:22,C:100,esr:10}]
+// Each test depends on measured quantities. Many different choices can satisfy a target.
+function criteria(id,s){
+ const {avg:a,di,peak,efficiency:e,ripple:r,idle}=s
+ const out=(v,t)=>[fmt(v,2)+' ± '+fmt(t,2)+' V',Math.abs(a.vo-v)<=t]
+ const pp=v=>['纹波 ≤ '+v+' mV',r<=v],max=v=>['峰值 ≤ '+v+' A',peak<=v]
+ return [
+  [out(5,.05)],
+  [out(5,.1),['ΔIL ≤ 0.4 A',di<=.4],max(1.25)],
+  [pp(5),['C1 ≤ 47 µF',s.c.C<=47]],
+  [['归零 ≥ 25% 周期',idle>=.25],['输出 > 6 V',a.vo>6]],
+  [out(5,.05),max(.9)],
+  [out(12,.12),pp(35),['输入 ≤ 1.45 A',a.iin<=1.45]],
+  [out(5,.05),['效率 ≥ 96%',e>=96],['损耗 ≤ 0.20 W',s.loss<=.20]],
+  [out(12,.16),pp(35),max(2.25),['效率 ≥ 93%',e>=93]]
+ ][id]
+}
+function evaluate(c){return {...solveConverter(c),c:{...c}}}
+const phaseNote=(b,ph)=>ph===2?'二极管截止。电感电流保持为零，C1 单独给负载供电。':b?
+ (ph===0?'Q1 导通，电源给负载供电，电感电流上升。':'Q1 关断，D1 续流，电感电流沿原方向缓慢下降。'):
+ (ph===0?'Q1 导通，输入向电感储能，C1 单独给负载供电。':'Q1 关断，输入与电感一起经 D1 向输出供电。')
+const purpose=[
+ 'VIN 是直流输入。正电流表示从电源正端流出。Buck 只在导通时取电，Boost 的输入电流等于电感电流。',
+ 'Q1 是受 PWM 控制的 MOS 开关。导通时电阻引起损耗，关断时两端可能承受高电压。',
+ 'L1 储存磁场能量，绕组电流不能突变。电感两端电压决定电流斜率，内部直流电阻会发热。',
+ 'D1 只允许正向电流。Buck 靠它维持关断后的电感回路，Boost 靠它防止电容经 Q1 放电。',
+ 'C1 储存电场能量。流入为正，放电为负。两端电压包含理想电容电压和串联电阻上的压降。',
+ 'R1 是等效电阻负载。电阻越小通常负载越重，功率随电压的平方变化。'
+]
+const directions=['从正端流出','沿导通方向','从左到右','阳极至阴极','向下为正','从上到下']
+function probes(s,b){
+ return [[s.vin,s.iin],[b?s.vin-s.sw:s.sw,s.q],[b?s.sw-s.vo:s.vin-s.sw,s.i],[b?-s.sw:s.sw-s.vo,s.d],[s.vo,s.cap],[s.vo,s.io]]
+}
+
+
+function board(){
+ const s=point(),b=isBuck(),on=s.phase===0,idle=s.phase===2
+ const amber='#ffbd5a',mint='#53e8cc',blue='#78befe',metal='#cad8e7'
+ const ink=(x,y,t,color=metal,sz=14)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${color}">${t}</text>`
+ const line=(d,color=metal,w=3)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+ const wire=(d,i,color=mint)=>line(d,Math.abs(i)<1e-7?'#425468':color,2.3)+(Math.abs(i)<1e-7?'':`<path d="${d}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 19" class="pwFlow" style="animation-duration:${bounds(1/(1+Math.abs(i)),.22,1.1)}s;animation-direction:${i<0?'reverse':'normal'}"/>`)
+ const arrow=(x,y,deg,col,i)=>Math.abs(i)<1e-7?'':`<path d="M-6 -6L7 0L-6 6Z" transform="translate(${x} ${y}) rotate(${deg+(i<0?180:0)})" fill="${col}"/>`
+ const part=(id,x,y,w,h,g)=>`<g role="button" aria-label="${refdes[id]} ${pieces[id]}" tabindex="0" data-pw="part-${id}" class="pwPart ${probe===id?'selected':''}"><title>${pieces[id]}</title><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12" class="pwTarget"/>${g}</g>`
+ const node=(id,x,y,label,dx,dy)=>`<g role="button" tabindex="0" class="pwNode" aria-label="测量 ${label}" data-pw="node-${id}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="6" stroke="${id===red?'#ff9282':id===black?'#fff':amber}" stroke-width="3" fill="#122336"/>${ink(x+dx,y+dy,label,id===red?'#ff9282':id===black?'#fff':'#9db3c9',14)}</g>`
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#cde4e2"/>`
+ const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#172d43" stroke="${on?amber:metal}" stroke-width="3"/>`
+ const coil=`<path d="M-46 0a11.5 12 0 0 1 23 0a11.5 12 0 0 1 23 0a11.5 12 0 0 1 23 0a11.5 12 0 0 1 23 0" stroke="${idle?metal:'#f4b578'}" fill="none" stroke-width="4"/>`
+ const diode=`<path d="M-15 -16V16L14 0Z M15 -17V17" fill="${s.phase===1?mint:'#223b51'}" stroke="${s.phase===1?mint:metal}" stroke-width="3" stroke-linejoin="round"/>`
+ const sw=`${line(on?'M-24 0H24':'M-24 0L18 -23',on?amber:metal,4)}${ring(-24,0)}${ring(24,0)}`
+ const top=(id,x,w,symbol,value)=>part(id,x,61,w,86,ink(x,38,refdes[id],probe===id?amber:'#fff',17)+`<g transform="translate(${x} 72)">${symbol}</g>`+ink(x,96,value))
+ const leg=(id,sym,value)=>part(id,319,160,118,86,`<g transform="translate(294 160) rotate(${b?-90:90})">${sym}</g>`+ink(347,155,refdes[id],'white',17)+ink(347,177,value))
+ const capColor=s.cap>0?blue:mint
+ return `<svg class="pwMap" viewBox="0 0 718 286" aria-label="${b?'Buck 降压':'Boost 升压'}电路图，点击元件看电压和电流">
+ <defs><pattern id="pwDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".95" fill="#2b4359"/></pattern></defs>
+ <rect width="718" height="286" rx="12" fill="url(#pwDots)"/>
+ ${wire('M63 135V72H'+(b?151:129),s.iin,amber)}${arrow(108,72,0,amber,s.iin)}
+ ${b?wire('M199 72H294',s.q,amber)+wire('M294 72H355',s.i)+wire('M447 72H513',s.i)+wire('M294 246V175 M294 145V72',s.d)+arrow(294,107,-90,mint,s.d):
+ wire('M221 72H294',s.i,amber)+wire('M294 72V136 M294 184V246',s.q,amber)+arrow(294,107,90,amber,s.q)+wire('M294 72H386 M416 72H513',s.d)}
+ ${arrow(478,72,0,mint,b?s.i:s.d)}
+ ${wire('M513 72H641V125 M641 195V246H513',s.io)}${arrow(641,101,90,mint,s.io)}
+ ${wire('M513 72V155 M513 165V246',s.cap,capColor)}${arrow(513,114,90,capColor,s.cap)}
+ ${wire('M513 246H294',b?s.i:s.d)}${wire('M294 246H63V185',s.iin,amber)}
+ ${arrow(402,246,180,mint,b?s.i:s.d)}${arrow(172,246,180,amber,s.iin)}
+ ${part(0,72,167,112,112,`<circle cx="63" cy="160" r="25" fill="#142b40" stroke="${amber}" stroke-width="3"/>${line('M56 151H70 M63 144V158 M56 171H70',amber,2.4)}${ink(104,206,cfg.vin+' V',amber,16)}`)}
+ ${top(2,b?401:175,123,coil,cfg.L+' µH')}
+ ${b?top(1,175,108,sw,on?'导通':'关断')+leg(3,diode,cfg.vf+' V'):top(3,401,108,diode,cfg.vf+' V')+leg(1,sw,on?'导通':'关断')}
+ ${part(4,511,165,115,92,line('M488 155H538 M488 165H538',metal,4)+ink(480,148,'C1','#fff',17)+ink(475,187,cfg.C+' µF'))}
+ ${part(5,644,160,102,101,line('M641 125l-11 5 22 10 -22 10 22 10 -22 10 22 10 -11 5v10')+ink(677,159,'R1','white',16)+ink(678,181,cfg.R+'Ω',metal,13))}
+ ${dot(513,72)}${dot(513,246)}${dot(294,246)}${line('M294 246v11m-14 0h28m-23 6h18m-13 6h8',metal,2)}
+ ${node(0,63,72,'VIN',0,-21)}${node(1,294,72,'SW',0,-21)}${node(2,641,72,'VOUT',0,-21)}${node(3,240,246,'GND',0,25)}
+ </svg>`
+}
+const channel={
+ i:['电感电流','A','#51ddc3'],vo:['输出电压','V','#ffbe65'],sw:['开关节点','V','#9ab3ff'],cap:['电容电流','A','#74c6ff'],
+ q:['开关电流','A','#ffc278'],d:['二极管电流','A','#ff9189'],iin:['输入电流','A','#c0a1ff'],io:['负载电流','A','#8dfccd']
+}
+function wave(key,index){
+ const [title,unit,color]=channel[key],both=held?[run,held]:[run]
+ const arr=both.flatMap(r=>r.rows.map(s=>s[key])),min=Math.min(...arr),max=Math.max(...arr),span=Math.max(max-min,.000001)
+ const digits=bounds(Math.ceil(-Math.log10(span))+2,2,5)
+ const graph=(r,gray)=>`<path d="${r.rows.map((s,i)=>(i?'L':'M')+fmt(s.t/r.T*640,2)+' '+fmt(68-59*(s[key]-min)/span,2)).join('')}" fill="none" stroke="${gray?'#a0afc7':color}" stroke-width="${gray?1.5:2.2}" vector-effect="non-scaling-stroke" ${gray?'stroke-dasharray="6 4"':''}/>`
+ const edge=run.ton/run.T*640,last=(1-run.idle)*640
+ return `<div class="pwLane" style="--ch:${color}"><div class="pwVLabel">
+ <select aria-label="波形通道 ${index+1}" data-signal="${index}">${Object.entries(channel).map(([k,v])=>`<option value="${k}" ${key===k?'selected':''}>${v[0]}</option>`).join('')}</select>
+ <b id="pwWave${index}"></b><small>${unit} · 自动量程</small></div>
+ <div class="pwBounds"><span>${fmt(max,digits)}</span><span>${fmt(min,digits)}</span></div>
+ <div class="pwScreen"><svg class="pwGraph" viewBox="0 0 640 76" preserveAspectRatio="none" aria-label="${title}随时间曲线">
+ <rect width="${edge}" height="76" fill="#ffbe65" opacity=".045"/><rect x="${last}" width="${640-last}" height="76" fill="#659cf8" opacity=".14"/>
+ <path d="M${edge} 0V76 M${last} 0V76" stroke="#8093aa" stroke-dasharray="4 3" opacity=".65"/>
+ ${graph(run,false)}${held?graph(held,true):''}</svg><i class="pwNeedle"></i></div></div>`
+}
+function meter(s){
+ const nodes=[s.vin,s.sw,s.vo,0],v=nodes[red]-nodes[black]
+ const [u,i]=probes(s,isBuck())[probe],a=probes(run.avg,isBuck())[probe]
+ return `<div class="pwLine"><strong>${refdes[probe]}　${pieces[probe]}</strong><span class="pwMuted">${directions[probe]}</span></div>
+ <div class="pwMeasures"><div><small>器件端电压</small><b>${fmt(u,3)} V</b></div><div><small>支路电流</small><b>${fmt(1000*i,1)} mA</b></div></div>
+ <p>${purpose[probe]}</p><small>周期平均　${fmt(a[0],3)} V　/　${fmt(a[1]*1000,2)} mA</small>
+ <div class="pwProbes">${['red','black'].map((k,j)=>`<label>${j?'黑':'红'}<select aria-label="${j?'黑':'红'}表笔" data-terminal="${k}">${['VIN','SW','VOUT','GND'].map((x,n)=>`<option value="${n}" ${(j?black:red)===n?'selected':''}>${x}</option>`).join('')}</select></label>`).join('')}<output>${fmt(v,3)} V</output></div>`
+}
+
+
+const root=document.createElement('div')
+root.id='powerView';root.hidden=true;document.body.appendChild(root)
+const $p=id=>root.querySelector('#pw'+id)
+const button=(k,t,icon='',cl='',stop=false)=>`<button data-pw="${k}" class="${cl}" ${stop?'disabled':''}>${icon?ico(icon,16):''}${t}</button>`
+let id=-1,cfg,run,held=null,cursor=0,probe=2,red=2,black=3,timer=null,previous,expert=false,tip=0,results=[],notice='',samples={},storeOK=true
+const channels=['i','vo'],saved=readStore('dcdc46',{}),drafts={},wins=new Set()
+const valid=c=>c&&['buck','boost'].includes(c.type)&&Number.isFinite(c.vin)&&c.vin>=3.3&&c.vin<=18&&Object.keys(fields).every(k=>k==='vin'||fields[k][2].includes(c[k]))&&Number.isFinite(c.duty)&&c.duty>=10&&c.duty<=78
+const stage=()=>missions[id],isBuck=()=>cfg.type==='buck',point=()=>run.rows[cursor],allowed=k=>id<0||stage()[3].includes(k)
+for(let j=-1;j<missions.length;j++){
+ const v=saved?.drafts?.[j]
+ if(valid(v)){
+  const start=j<0?{...buck,type:v.type}:{...missions[j][2]}
+  for(const k of j<0?['duty',...Object.keys(fields)]:missions[j][3])start[k]=v[k]
+  drafts[j]=start
+ }
+ if(j>=0&&Array.isArray(saved?.wins)&&saved.wins.includes(j))wins.add(j)
+}
+const persist=()=>{drafts[id]={...cfg};storeOK=saveStore('dcdc46',{drafts,wins:[...wins]})}
+function nearest(t){
+ let best=0
+ for(let n=1;n<run.rows.length;n++)if(Math.abs(run.rows[n].t-t)<=Math.abs(run.rows[best].t-t))best=n
+ return best
+}
+function select(n,reset=false){
+ pause();id=n
+ cfg={...(!reset&&drafts[id]||stage()?.[2]||buck)}
+ expert=id===6||id===7;run=evaluate(cfg);probe=stage()?.[4][0][0]??2;cursor=nearest(.52*run.ton)
+ held=null;tip=0;notice='';samples={};results=[];red=2;black=3;persist()
+}
+function open(n=-1,from){
+ if(Gateway.current())Gateway.close()
+ if(Dispatch.current())Dispatch.close()
+ if(root.hidden){
+  closeDialog()
+  previous={play:playing,focus:document.activeElement,inert:[]}
+  for(const el of document.querySelectorAll('body>header,body>main,#ws'))if(!el.inert){el.inert=true;previous.inert.push(el)}
+  playing=false;root.hidden=false
+ }
+ select(n)
+ if(from){
+  cfg={...(from.type==='boost'?boost:buck),...from}
+  run=evaluate(cfg);cursor=nearest(run.ton/2);persist()
+  notice='已带入 U1 的拓扑、输入和占空比。负载及无源元件采用实验台预设值。'
+ }
+ render();root.scrollTop=0
+}
+function close(){
+ if(root.hidden)return
+ pause();root.hidden=true;root.replaceChildren()
+ for(const el of previous.inert)el.inert=false
+ playing=previous.play;previous.focus?.focus({preventScroll:true})
+}
+function current(){return root.hidden?'':'y'+(id<0?(isBuck()?0:4):id)}
+function status(){
+ const s=point(),[u,i]=probes(s,isBuck())[probe]
+ return (isBuck()?'Buck':'Boost')+'　'+run.mode+'　'+stages[s.phase]+'\n'+refdes[probe]+'　'+fmt(u,3)+' V　'+fmt(i*1000,2)+' mA\n'+purpose[probe]
+}
+function scorePanel(){
+ if(id<0)return notice?`<p class="pwNotice">${notice}</p>`:''
+ const [name,desc,,,required,hint]=stage()
+ return `<div class="pwGoal"><div><p>${desc}</p><div class="pwFlex">
+ ${criteria(id,run).map(([x,ok])=>`<span class="${ok?'pwOk':'pwWait'}">${ok?'✓':'○'} ${x}</span>`).join('')}
+ ${required.map(([k,m])=>`<span class="${samples[k+'-'+m]?'pwOk':'pwWait'}">${samples[k+'-'+m]?'✓':'○'} 测 ${refdes[k]} · ${['导通','续流','归零'][m]}</span>`).join('')}</div></div>
+ <div class="pwFlex">${button('tip',tip===0?'提示':tip===1?'看示例':'收起','Lightbulb')}${button('test',id===7?'三档验收':'检验','CircleCheck','pwMain')}${results.length&&results.every(x=>x.ok)?button('next',id===7?'自由实验':'下一关','ArrowRight','pwMain'):''}</div></div>
+ ${tip?`<p class="pwHint">${hint}${tip===2?'　可行示例　'+Object.entries(sampleExamples[id]).map(([k,v])=>k==='duty'?v+'%':fields[k][0]+' '+v+' '+fields[k][1]).join('，'):''}</p>`:''}
+ ${notice?`<p class="pwNotice" role="status">${notice}</p>`:''}
+ ${results.length===3?`<div class="pwTests">${results.map(({q,ok})=>`<div class="${ok?'pwOk':'pwWait'}">${q.c.R} Ω　${fmt(q.avg.vo,3)} V　${fmt(q.ripple)} mV　${fmt(q.peak,3)} A　${fmt(q.efficiency)}%　${ok?'通过':'调整'}</div>`).join('')}</div>`:''}`
+}
+function stats(){
+ const s=run,a=s.avg
+ return [['平均输出',a.vo,'V',3],['输出纹波',s.ripple,'mV',2],['电感峰值',s.peak,'A',3],['电流峰峰值',s.di,'A',3],['估算效率',s.efficiency,'%',2]].map(([k,v,u,n],i)=>`<div><small>${k}</small><b>${fmt(v,n)} <em>${u}</em></b>${held?`<small>原 ${fmt([held.avg.vo,held.ripple,held.peak,held.di,held.efficiency][i],n)}</small>`:''}</div>`).join('')
+}
+function phases(){
+ const slices=[cfg.duty,100-cfg.duty-run.idle*100,run.idle*100]
+ return slices.map((x,i)=>button('phase-'+i,`<i></i>${['导通','续流','归零'][i]} <b>${fmt(x,1)}%</b>`,'','pwState'+(point().phase===i?' active':''),x<1e-7)).join('')
+}
+function params(){
+ const item=k=>{
+  const [text,u,values]=fields[k],opts=values.includes(cfg[k])?values:[cfg[k],...values]
+  return `<label>${text}<select data-setting="${k}" aria-label="${text}" ${allowed(k)?'':'disabled'}>${opts.map(v=>`<option value="${v}" ${v===cfg[k]?'selected':''}>${v} ${u}</option>`).join('')}</select></label>`
+ }
+ return `<div class="pwLine"><strong>调整电源</strong>${button('reset','重置','RotateCcw','pwBare')}</div>
+ <div class="pwDuty"><label for="pwNum">占空比 D</label><input id="pwDuty" aria-label="占空比滑块" type="range" min="10" max="78" step=".1" value="${cfg.duty}" ${allowed('duty')?'':'disabled'}><input id="pwNum" aria-label="占空比百分数" type="number" min="10" max="78" step=".1" value="${cfg.duty}" ${allowed('duty')?'':'disabled'}>%</div>
+ <div class="pwFields">${Object.keys(fields).slice(0,6).map(item).join('')}</div>
+ <details id="pwAdvanced" ${expert?'open':''}><summary>器件损耗参数</summary><div class="pwFields">${Object.keys(fields).slice(6).map(item).join('')}</div></details>
+ <small>${id<0?'固定占空比开环模型，负载为电阻。':'灰色参数由本关固定。调整后需要重新采样。'}</small>`
+}
+function budget(){
+ const a=run.avg
+ return `<div class="pwLine"><strong>损耗分布</strong><b>${fmt(1000*run.loss,1)} mW</b></div><div class="pwLoss">${[['D1','diode'],['L1','winding'],['Q1','switch'],['C1','esr']].map(([name,k])=>`<div>${name}<div><i style="width:${100*a[k]/run.loss}%"></i></div><span>${fmt(1000*a[k],1)} mW</span></div>`).join('')}</div>
+ <p>输入 ${fmt(a.pin,3)} W　→　负载 ${fmt(a.pout,3)} W<br>平均输入 ${fmt(a.iin,3)} A　·　负载 ${fmt(a.io,3)} A</p>`
+}
+function render(){
+ root.innerHTML=`<div class="pwHeader"><div class="pwLine"><div class="pwFlex">${button('close','返回','ArrowLeft','pwBare')}<i></i>${ico('Zap',21)}<h1>开关电源实验台</h1></div>
+ <div class="pwFlex"><small>已通过 ${wins.size} / 8</small>
+ <select id="pwMission" aria-label="切换实训">${['自由实验',...missions.map((m,i)=>pad(i+1)+'　'+m[0]+(wins.has(i)?' ✓':''))].map((v,i)=>`<option value="${i-1}" ${i-1===id?'selected':''}>${v}</option>`).join('')}</select>
+ ${id<0?button('start','开始闯关','ArrowRight','pwMain'):button('free','自由实验','SlidersHorizontal')}</div></div></div>
+ <div class="pwBody"><div id="pwGoal"></div>
+ <div class="pwLayout">
+ <div class="pwDevice">
+ <div class="pwLine"><div class="pwTabs">${['Buck 降压','Boost 升压'].map((v,i)=>button('type-'+i,v,'',isBuck()===(i===0)?'on':'',id!==-1)).join('')}</div><div class="pwFlex"><b id="pwMode"></b>${button('play','慢放','Play','pwPlay')}</div></div>
+ <div id="pwCircuit"></div><div id="pwPhases"></div>
+ <div class="pwRead"><b id="pwTime"></b><span id="pwNote"></span></div></div>
+ <div class="pwPaper pwControl">${params()}</div>
+ <div class="pwPaper pwMeasure"><div id="pwMeter"></div><div id="pwRecord"></div></div>
+ <div class="pwScope"><div class="pwLine"><strong>${ico('Activity',17)} 周期波形</strong><div id="pwMemory" class="pwFlex"></div></div><div id="pwPlots"></div>
+ <div class="pwScrub"><small>0 µs</small><input id="pwCursor" type="range" min="0" aria-label="时间游标"><small id="pwEnd"></small></div>
+ <div class="pwLine"><small id="pwScale"></small>${button('csv','导出 CSV','Download','pwBare')}</div></div>
+ <div class="pwPaper pwEnergy" id="pwEnergy"></div>
+ <div class="pwStats" id="pwStats"></div>
+ </div>
+ <p class="pwFoot">点器件查用途和支路电流，点节点移动红表笔。流动亮点表示约定电流方向，播放速度仅为示意。模型按开环稳态计算，包含导通电阻、绕组电阻、正向压降与电容 ESR，忽略开关过渡、磁芯损耗、饱和及保护电路。${storeOK?'':'浏览器未能保存此次进度。'}</p></div>`
+ refresh()
+}
+let lastShape=''
+function refresh(){
+ lastShape='';$p('Goal').innerHTML=scorePanel()
+ $p('Stats').innerHTML=stats()
+ $p('Energy').innerHTML=budget()
+ $p('Mode').textContent=run.mode
+ $p('Memory').innerHTML=button('hold',held?'更新对照':'记住波形','Copy','pwGlass')+(held?button('clear','清除','X','pwGlass'):'')
+ $p('Plots').innerHTML=channels.map(wave).join('')
+ $p('End').textContent=fmt(run.T,3)+' µs'
+ $p('Cursor').max=run.rows.length-1
+ $p('Scale').textContent=held?'虚线为调整前曲线，按周期百分比对齐':'点击波形或拖动游标，电路图同步变化'
+ tick()
+}
+function tick(){
+ const s=point(),phase=s.phase
+ const shape=[phase,Math.sign(s.cap),probe,red,black].join()
+ if(lastShape!==shape){
+  $p('Circuit').innerHTML=board()
+  $p('Phases').innerHTML=phases()
+  $p('Note').textContent=phaseNote(isBuck(),phase)
+  lastShape=shape
+ }
+ $p('Time').textContent=fmt(s.t,3)+' µs'
+ $p('Meter').innerHTML=meter(s)
+ $p('Record').innerHTML=id<0?'':button('measure','记录 '+refdes[probe]+' · '+stages[phase],'Crosshair','pwMain')+(samples[probe+'-'+phase]?'<small>本项已测量</small>':'')
+ root.style.setProperty('--pwX',100*s.t/run.T+'%')
+ $p('Cursor').value=cursor
+ channels.forEach((key,j)=>{$p('Wave'+j).textContent=fmt(s[key],key==='vo'?4:3)+' '+channel[key][1]})
+}
+function pause(){
+ clearInterval(timer);timer=null
+ const el=root.querySelector('[data-pw=play]')
+ if(el)el.innerHTML=ico('Play',16)+'慢放'
+}
+function change(k,v){
+ if(!allowed(k))return
+ pause()
+ if(k==='duty'){
+  v=bounds(Math.round((Number.isFinite(v)?v:cfg.duty)*10)/10,10,78)
+  $p('Duty').value=v;$p('Num').value=v
+ }
+ if(v===cfg[k])return
+ const at=point().t/run.T
+ cfg[k]=v;run=evaluate(cfg);cursor=nearest(at*run.T);samples={};results=[];notice=''
+ persist();refresh()
+}
+function record(){
+ const k=probe,m=point().phase
+ if(stage()[4].some(([i,j])=>i===k&&j===m)){
+  samples[k+'-'+m]=true
+  const [u,i]=probes(point(),isBuck())[k]
+  notice='已测 '+refdes[k]+'　'+fmt(u,3)+' V　'+fmt(i*1000,2)+' mA。'
+ }else notice='本关需要测量 '+stage()[4].map(([k,m])=>stages[m]+'时的 '+refdes[k]).join('、')+'。先选择阶段，再点器件。'
+ $p('Goal').innerHTML=scorePanel();tick()
+ if(root.clientWidth<=830)root.scrollTop=0
+}
+function verify(){
+ const missing=stage()[4].filter(([k,m])=>!samples[k+'-'+m])
+ results=(id===7?[15,22,33]:[cfg.R]).map(R=>{
+  const q=evaluate({...cfg,R}),bad=criteria(id,q).filter(v=>!v[1]).map(v=>v[0])
+  return {q,ok:!bad.length&&!missing.length,bad}
+ })
+ const bad=results.find(x=>x.bad.length)
+ if(bad)notice=(id===7?bad.q.c.R+' Ω 下':'')+'未达标　'+bad.bad.join('，')+'。请调整参数后重新采样。'
+ else if(missing.length)notice='参数合格。请在'+missing.map(([k,m])=>stages[m]+'时选 '+refdes[k]).join('、')+'，点「记录」完成测量。'
+ else{
+  wins.add(id);persist();notice=id===7?'三组负载均已通过，电压、峰值、纹波和效率全部合格。':'本关通过，已完成指标和测量任务。'
+ }
+ render()
+}
+function exportCSV(){
+ const columns=['t','phase','vin','iin','sw','i','vc','cap','vo','io','q','d','pin','pout','winding','switch','diode','esr']
+ const lines=['time_us,phase,Vin_V,Iin_A,SW_V,IL_A,VC_ideal_V,IC_A,Vout_V,Iout_A,IQ_A,ID_A,Pin_W,Pout_W,L_DCR_W,Q_Ron_W,D_Vf_W,C_ESR_W']
+ for(const r of run.rows)lines.push(columns.map(k=>k==='phase'?['ON','OFF','IDLE'][r[k]]:r[k].toFixed(10)).join(','))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ a.download=cfg.type+'-'+cfg.vin+'V-'+cfg.duty+'pct-'+cfg.freq+'kHz.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1300)
+}
+function handle(code){
+ const [k,val]=code.split('-'),n=+val
+ if(k==='play'){
+  if(timer)return pause()
+  root.querySelector('[data-pw=play]').innerHTML=ico('Pause',16)+'暂停'
+  timer=setInterval(()=>{cursor=(cursor+5)%run.rows.length;tick()},75);return
+ }
+ pause()
+ if(k==='close')return close()
+ if(k==='csv')return exportCSV()
+ if(k==='measure')return record()
+ if(k==='test')return verify()
+ if(k==='part'){probe=n;return tick()}
+ if(k==='node'){red=n;return tick()}
+ if(k==='tip'){tip=(tip+1)%3;$p('Goal').innerHTML=scorePanel();return}
+ if(k==='hold'||k==='clear'){held=k==='hold'?run:null;return refresh()}
+ if(k==='phase'){
+  const first=run.rows.findIndex(v=>v.phase===n),last=run.rows.findLastIndex(v=>v.phase===n)
+  if(first>=0){cursor=Math.floor((first+last)/2);tick()}
+  return
+ }
+ if(k==='type'&&id===-1){
+  if(isBuck()===(n===0))return
+  cfg={...(n?boost:buck)};persist();select(-1)
+ }
+ if(k==='free')select(-1)
+ if(k==='start'||k==='next')select(k==='start'?0:id===7?-1:id+1)
+ if(k==='reset'){if(id<0){drafts[-1]={...(isBuck()?buck:boost)};select(-1)}else select(id,true)}
+ render();root.scrollTop=0
+}
+root.addEventListener('click',e=>{
+ e.stopPropagation()
+ const q=e.target.closest('[data-pw]'),scope=e.target.closest('.pwScreen')
+ if(q&&!q.disabled)handle(q.dataset.pw)
+ if(scope){pause();const r=scope.getBoundingClientRect();cursor=nearest(bounds((e.clientX-r.left)/r.width,0,1)*run.T);tick()}
+})
+root.addEventListener('pointerdown',e=>{if(e.target.closest('select,input,.pwPart,.pwNode,.pwState,[data-pw=measure]'))pause()})
+root.addEventListener('focusin',e=>{if(e.target.matches('select,input,.pwPart,.pwNode'))pause()})
+root.addEventListener('keydown',e=>{
+ e.stopPropagation()
+ if(e.key==='Enter'&&e.target.id==='pwNum')e.target.blur()
+ if(['Enter',' '].includes(e.key)&&e.target.matches('g[data-pw]')){e.preventDefault();handle(e.target.dataset.pw)}
+})
+root.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='pwCursor'){pause();cursor=+t.value;tick()}
+ if(t.id==='pwDuty')change('duty',+t.value)
+})
+root.addEventListener('change',e=>{
+ const t=e.target;e.stopPropagation();pause()
+ if(t.id==='pwMission'){select(+t.value);render();root.scrollTop=0}
+ if(t.id==='pwNum')change('duty',t.valueAsNumber)
+ if(t.dataset.setting)change(t.dataset.setting,+t.value)
+ if(t.dataset.signal){channels[+t.dataset.signal]=t.value;refresh()}
+ if(t.dataset.terminal){if(t.dataset.terminal==='red')red=+t.value;else black=+t.value;tick()}
+})
+root.addEventListener('toggle',e=>{if(e.target.id==='pwAdvanced'&&e.target.isConnected)expert=e.target.open},true)
+document.addEventListener('keydown',e=>{
+ if(root.hidden||e.target.id==='studyReader')return
+ if(e.key==='Escape'){e.stopImmediatePropagation();close()}
+ else if(!root.contains(e.target))e.stopImmediatePropagation()
+},true)
+return {open,close,current,status}
+})()
+const launchPower=n=>SwitchLab.open(n)
+function switchRoute(){
+ const m=location.hash.match(/^#converter(?:-([1-8]))?$/)
+ if(m)launchPower(m[1]?Number(m[1])-1:-1)
+ else SwitchLab.close()
+}
+addEventListener('hashchange',switchRoute)
+switchRoute()
+
+
 </script><script>
 (()=>{
 'use strict'
@@ -6331,6 +7007,67 @@ const diagnosticGuides=[
  '能否把单字节序号长期作为唯一键？','序号 256 次后会回绕，重启也可能归零。实际系统需要设备标识、可靠的会话或递增事件号，并在同一事务里处理去重与业务写入。']
 ]
 diagnosticGuides.forEach(([title,...v],i)=>add('x'+i,title,'故障诊断 · TP0'+(i+1),['先看现象','原理与边界','手算一遍','操作与复测','面试追问','展开解答'].map((s,j)=>j===5?[s,v[j],'fold']:[s,v[j]]),()=>launchDrill(i),['x'+(i+1)%8,['p74','p75','p76','p77','p78','g2','g3','g4'][i]]))
+
+const priorStudy=now,priorStudyText=liveText
+now=()=>SwitchLab.current()||priorStudy()
+liveText=()=>SwitchLab.current()?SwitchLab.status():priorStudyText()
+for(const x of catalog.values())if(x.go){
+ const prior=x.go
+ x.go=()=>{if(SwitchLab.current())SwitchLab.close();return prior()}
+}
+
+const powerLessons=[
+ ['Buck 降压，关断以后电流往哪里走',
+ '12 V 输入要变成 5 V，为什么把开关导通时间设为 5/12 还不准？先点亮 Q1，沿着橙色路径从 VIN 到 L1，再沿绿色路径穿过负载回到电源。然后切换到续流，观察电源支路和 D1 电流。',
+ '电感满足 vL = L·di/dt。一个周期结束时电流要回到相同值，因此电感的伏秒积分为零。理想连续模式下导通时 vL = Vin − Vo，关断时 vL = −Vo，整理得到 Vo ≈ D·Vin。关断后，D1 从地端向开关节点导通，电感电流仍朝输出流动。',
+ '12 V、400 kHz、44% 时，周期 2.5 µs，开通 1.1 µs。以电流约 1 A 估算，输出约为 12×0.44 − 0.56×0.35 − 1×(0.05+0.44×0.06) = 5.008 V。二极管、绕组和开关的压降都要扣除。',
+ '点 SW 移动红表笔，黑表笔留在 GND。导通时读数略低于输入，续流时约为 −0.35 V。把波形通道换成开关节点与电感电流，核对开关边沿与电流斜率。',
+ '为什么真实 PCB 上应减小输入旁路电容、开关和续流二极管围成的回路面积？','换相时这条回路承受快速电流变化，走线寄生电感会产生尖峰。应就近放置输入旁路电容并缩短高频回流路径。实验台的理想电源不含这部分寄生参数。'],
+ ['如何用峰值和纹波选电感',
+ '两块板的平均电压都接近 5 V，电感温升和峰值却可能完全不同。比较 4.7 µH 和 22 µH 时的三角电流波形，重点看峰峰值和谷值。',
+ 'Buck 开通时 ΔIL ≈ (Vin − Vo) × D / (L × fs)。连续模式下，电感电流的平均值约等于输出电流，峰值约为 Iout + ΔIL/2。平均电流用于估算负载能力，峰值关系到饱和和限流。',
+ '12 V 转 5 V，400 kHz，D = 0.44。要使 ΔIL ≤ 0.4 A，估算 L 至少为 7×0.44/(400000×0.4) ≈ 19.25 µH。取 22 µH，加入实际压降后峰峰值约 0.344 A，峰值约 1.174 A。',
+ '先记住小电感的波形，改 L1 后看虚线。再进入自由实验，提频并观察纹波。升频会缩短充放电时间，器件的开关损耗却可能增加，当前效率估计未包含它。',
+ '怎样理解电感数据表里的 Isat 和 Irms？','Isat 常按电感量下降到规定比例定义，Irms 常由允许温升规定。需要按具体厂商条件核算峰值、电流有效值、偏置和温度，给过载留余量。'],
+ ['输出电容，容抗和 ESR 怎样共同决定纹波',
+ '给模拟传感器供电，纹波过大会污染采样。把 C1 看成理想电容串联寄生电阻 ESR。前者存电荷，后者在电流改变时立刻改变端电压。',
+ 'iC = C·dv/dt，所以固定电流作用相同时间，大电容的电压变化更小。正弦分量的容抗大小为 1/(2πfC)，串联 ESR 后阻抗大小约为 √(ESR² + Xc²)。开关纹波包含谐波，用电流积分比只看基频更准确。',
+ '400 kHz、47 µF 时，Xc ≈ 8.47 mΩ。若 ESR = 40 mΩ，损耗电阻已大于基频容抗。Buck 三角电流的纯电容纹波约 ΔIL/(8fsC) ≈ 2.29 mV，ESR 项约 ΔIL × ESR ≈ 13.8 mV。两者峰值时间不同，不能简单相加当成实测值。',
+ '固定 L 和频率，只改变 C，记住输出波形。然后保留容量、降低 ESR，看峰峰值还能降多少。真实选型还要核对陶瓷电容在直流偏置下的有效容量与允许纹波电流。',
+ '为什么频率不能无限提高来降低阻抗？','寄生电感在高频逐渐占主导。超过自谐振频率后，阻抗会重新上升。布线和回流路径也引入额外电感。'],
+ ['轻载时，降压输出为何反而升高',
+ '保持占空比不变，逐渐增大 R1。电阻负载从 5 Ω 增到 100 Ω，需求电流下降，电感谷值逐渐接近零。出现第三段时，请观察输出电容电流。',
+ '连续导通模式 CCM 中，电感电流全周期为正。断续导通模式 DCM 中，二极管在电流下降到零后关断，电感有一段时间完全无电流。此时电容单独供电，电容电流为负。固定占空比下，输出随负载改变，不能继续直接套用 D·Vin。',
+ '以满载波形粗估，边界输出电流约为 ΔIL/2 ≈ 0.172 A，临界电阻约 5/0.172 ≈ 29 Ω。在这组参数下改到 100 Ω 会进入 DCM，开环输出约 7.57 V，电流归零约占 31.5%。',
+ '点「归零」后测 C1，再看 D1 和 L1。比较对地的 SW 与 VOUT。这里忽略开关节点的寄生振铃，因此空闲时两点电压相同。',
+ '真实稳压器为什么常能在轻载维持设定电压？','反馈控制器会改变占空比、跳过部分开关周期或降低开关频率。部分同步降压控制器还允许反向电流。本实验采用二极管与固定频率开环控制。'],
+ ['Boost 升压，电池怎样给 5 V 负载供电',
+ '单节锂电池按 3.7 V 供电，负载需要 5 V。Q1 导通时，电源通过电感和开关向地形成回路，D1 反偏，负载暂时由 C1 供电。Q1 关断时电感维持原电流方向，SW 电压升高，D1 导通。',
+ '连续模式下，理想电感开通电压为 Vin，关断电压为 Vin − Vo。伏秒平衡得到 Vo ≈ Vin/(1 − D)。考虑二极管压降时，理想公式算出的占空比通常偏小。',
+ '3.7 V 升到 5 V 的理想占空比为 26%。计入 0.35 V 压降后，估算 D ≈ 1 − 3.7/5.35 ≈ 30.8%。再考虑绕组和 Q1 导通电阻，这组参数约需 32%。',
+ '在导通与续流阶段分别点 L1 和 D1。把红表笔放在 SW，黑表笔放在 VOUT。读数为负说明整流二极管反偏，读到约 0.35 V 时正在向输出供电。',
+ '关掉 Boost 的开关脉冲一定能切断输出吗？','传统非隔离 Boost 的输入仍可经电感和二极管通向输出。若产品要求真正断开负载，需另行设计断开路径并核对反向电流。'],
+ ['升压纹波为何比降压更难压低',
+ 'Boost 开通时输出端与输入路径暂时断开，C1 要独自承担整个负载电流。关断后 D1 将电感电流送往输出，给负载供电并为电容回充。',
+ '近似电容放电纹波 ΔV ≈ Iout × D/(fs × C)。电容支路在换相时还会产生电流跳变，ESR 将其直接变成端电压台阶，正负电流的积分在稳态下应相互抵消。',
+ '12 V 加在 22 Ω 负载上约需 0.545 A。若 D = 60.6%、fs = 400 kHz、C = 100 µF，开通期间纯电容压降约为 8.26 mV。若电流跳变约 1.5 A，10 mΩ 的 ESR 还会带来约 15 mV 台阶。',
+ '将第一通道选为电容电流，第二通道选为输出电压。拖到开关边沿前后，比较 C1 的正负电流。调大 C 可以减小斜坡，调低 ESR 可以缩小台阶。',
+ '升压时输入电流为何大于负载电流？','输出功率来自输入，Iin ≈ Vo·Io/(η·Vin)。5 V 输入升至 12 V，输出 0.545 A、效率 95% 时，输入约需 1.38 A，必须据此选择输入接口和电感。'],
+ ['损耗预算，低导通电阻能省多少功率',
+ '同样 5 V、1 A 输出，如果导通损耗从 0.5 W 降至 0.2 W，器件散热要求会明显变化。先看损耗最大的器件，再决定换哪一项。',
+ '绕组损耗为电感电流平方的周期平均乘 DCR。Q1 损耗为其实际电流平方的周期平均乘导通电阻，关断时电流为零。D1 使用正向压降乘平均正向电流，电容 ESR 损耗同样按电流平方计算。',
+ '假设负载约 1 A，Buck 续流约占 56%，D1 的压降从 0.60 V 降到 0.25 V，大约可省 0.196 W。开关支路只在导通时耗能，估算时要计入导通时间。',
+ '展开器件损耗参数，逐项更换后再调占空比恢复 5 V。只比较相同输出要求下的效率。可用 CSV 按时间积分，验证平均输入功率约等于输出功率加四项损耗。',
+ '为什么不能靠这里的损耗值直接选散热器？','模型忽略了开关过渡、栅极驱动、磁芯、反向恢复和温度反馈等损耗。实物还需核算热阻、铜面积、散热边界和最高环境温度。'],
+ ['三档负载验收，如何判断余量',
+ '给 12 V 风扇设计电源时，只看一个工作点容易漏掉重载电流超限和轻载过压。本实验将风扇简化为三档电阻，分别核对平均输出、纹波、峰值电流和估算效率。',
+ '固定 5 V 输入与 400 kHz 频率，保持同一组参数。电阻越小，负载越重，绕组和开关压降通常越大。若只调高占空比补偿重载，轻载可能超过电压上限。',
+ '12 V 对应 15 Ω、22 Ω、33 Ω 的负载电流分别约为 0.80、0.55、0.36 A。15 Ω 下输出功率为 9.6 W，若按 93% 效率估算，输入约需 2.06 A，还需要留电感纹波峰值余量。',
+ '先选较低 ESR 的电容并限制电感峰值。通过切换 R1 比较三档曲线。点「三档验收」时，三种阻值会自动各算一次，当前观察档位保留。根据最差一档再调整。',
+ '三档都达标就能直接投产吗？','仍要检查启动、堵转、输入电压边界、负载突变、闭环稳定性、元件公差、温度与电磁兼容性。固定电阻不能完整代表电机启动工况。']
+]
+powerLessons.forEach(([title,...parts],i)=>add('y'+i,title,'开关电源 · '+String(i+1).padStart(2,'0'),['工程问题','回路与公式','手算一遍','怎样验证','面试追问','展开解答'].map((k,j)=>j===5?[k,parts[j],'fold']:[k,parts[j]]),()=>launchPower(i),['y'+((i+1)%8),i>=4&&i!==6?'cBOOST':'cBUCK']))
+
 
 const host=document.createElement('div')
 host.id='studyReader'
