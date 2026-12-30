@@ -6686,7 +6686,7 @@ function budget(){
  <p>输入 ${fmt(a.pin,3)} W　→　负载 ${fmt(a.pout,3)} W<br>平均输入 ${fmt(a.iin,3)} A　·　负载 ${fmt(a.io,3)} A</p>`
 }
 function render(){
- root.innerHTML=`<div class="pwHeader"><div class="pwLine"><div class="pwFlex">${button('close','返回','ArrowLeft','pwBare')}<i></i>${ico('Zap',21)}<h1>开关电源实验台</h1></div>
+ root.innerHTML=`<div class="pwHeader"><div class="pwLine"><div class="pwFlex">${button('close','返回','ArrowLeft','pwBare')}<i></i>${ico('Zap',21)}<h1>开关电源实验台</h1>${button('closed','闭环调试','Activity')}</div>
  <div class="pwFlex"><small>已通过 ${wins.size} / 8</small>
  <select id="pwMission" aria-label="切换实训">${['自由实验',...missions.map((m,i)=>pad(i+1)+'　'+m[0]+(wins.has(i)?' ✓':''))].map((v,i)=>`<option value="${i-1}" ${i-1===id?'selected':''}>${v}</option>`).join('')}</select>
  ${id<0?button('start','开始闯关','ArrowRight','pwMain'):button('free','自由实验','SlidersHorizontal')}</div></div></div>
@@ -6794,6 +6794,7 @@ function handle(code){
  }
  pause()
  if(k==='close')return close()
+ if(k==='closed')return ControlLab.open()
  if(k==='csv')return exportCSV()
  if(k==='measure')return record()
  if(k==='test')return verify()
@@ -6843,7 +6844,7 @@ root.addEventListener('change',e=>{
 })
 root.addEventListener('toggle',e=>{if(e.target.id==='pwAdvanced'&&e.target.isConnected)expert=e.target.open},true)
 document.addEventListener('keydown',e=>{
- if(root.hidden||e.target.id==='studyReader')return
+ if(root.hidden||root.inert||e.target.id==='studyReader')return
  if(e.key==='Escape'){e.stopImmediatePropagation();close()}
  else if(!root.contains(e.target))e.stopImmediatePropagation()
 },true)
@@ -6857,6 +6858,637 @@ function switchRoute(){
 }
 addEventListener('hashchange',switchRoute)
 switchRoute()
+
+
+</script><style>#ctrlView{position:fixed;inset:0 var(--study-size,0px) var(--study-dock,0px) 0;z-index:7;overflow:auto;overscroll-behavior:contain;background:#f2f5f9;color:#162c40;--mut:#5e748a;--edge:#dde4ec;--hero:#494ac7;--mono:ui-monospace,Consolas,monospace;--pad:clamp(12px,1.6vw,27px);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+#ctrlView[hidden]{display:none!important}
+#ctrlView :is(h1,h2,p,hr){margin:0;letter-spacing:normal}
+#ctrlView :is(div,select,button,input,span){min-width:0}
+#ctrlView :is(button,input,select){font-family:inherit;font-size:13px;color:inherit;cursor:pointer}
+#ctrlView :is(button,select){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;border-radius:8px;border:1px solid var(--edge);background:white;color:#3c5167;padding:6px 10px;font-weight:570;white-space:nowrap}
+#ctrlView button:hover{background:#f2f2ff;color:var(--hero);border-color:#c6c8fa}
+#ctrlView .rgPrimary{background:var(--hero);border-color:transparent;color:#fff}
+#ctrlView .rgPrimary:hover{background:#3734ac}
+#ctrlView .rgText{border:0;background:none;padding:3px 1px;min-height:24px}
+#ctrlView :focus-visible{outline:3px solid #719fe6;outline-offset:2px}
+#ctrlView :disabled{opacity:.62;cursor:default}
+#ctrlView h1{font-size:18px;font-weight:720}
+#ctrlView small{font-size:12px;color:var(--mut)}
+#ctrlView p{font-size:13px;line-height:1.65;color:#425b73}
+#ctrlView strong{font-size:15px;font-weight:690}
+#ctrlView :is(.rgLine,.rgFlex){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#ctrlView .rgLine{justify-content:space-between}
+#ctrlView #rgHead{border-bottom:1px solid var(--edge);background:white}
+#ctrlView #rgHead>.rgLine,#ctrlView .rgMain{max-width:1410px;margin:auto;padding:12px var(--pad)}
+#ctrlView #rgHead .rgFlex>i{height:20px;border-left:1px solid var(--edge);margin:0 6px}
+#ctrlView #rgHead .rgFlex>.ico{color:var(--hero)}
+#ctrlView #rgLab{background:#f5f7fc}
+#ctrlView .rgLead{color:#526782;font-size:13px;margin-bottom:12px}
+#ctrlView .rgScenarios{flex-shrink:0;background:#e3e9f1;padding:4px;border-radius:10px;display:flex;gap:3px}
+#ctrlView .rgScenarios button{background:none;border:none;min-height:30px;padding:5px 14px}
+#ctrlView .rgScenarios button.active{background:white;color:#383ab1;box-shadow:0 2px 4px #19385e14}
+#ctrlView .rgCard,#ctrlView .rgStats,#ctrlView #rgGoal:not(:empty){background:white;border:1px solid var(--edge);border-radius:14px;box-shadow:0 1px 2px #14344f06}
+#ctrlView #rgGoal:not(:empty){display:grid;gap:8px;margin-bottom:12px;padding:12px 16px;border-left:4px solid #645fd9}
+#ctrlView :is(.rgTag,.rgTest){padding:3px 8px;background:#fff0db;color:#855118;border:0;border-radius:6px;font-size:12px}
+#ctrlView .ok,#ctrlView .right{background:#dcf7ee;color:#0c6751}
+#ctrlView .wrong{background:#fff0db;color:#924222}
+#ctrlView .rgAlert{font-weight:600;color:#3536ad}
+#ctrlView .rgQuiz{border-top:1px solid var(--edge);padding-top:8px;display:grid;gap:8px}
+#ctrlView .rgQuiz button{white-space:normal;text-align:left}
+#ctrlView .rgStats{margin-bottom:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 0}
+#ctrlView .rgStats button{border-radius:0;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:none;padding:0 clamp(10px,1.45vw,22px)}
+#ctrlView .rgStats button+button{border-left:1px solid var(--edge)}
+#ctrlView .rgStats b{font:640 clamp(17px,1.45vw,22px) var(--mono);color:#20374c;letter-spacing:-.04em}
+#ctrlView .rgStats small{display:flex;align-items:center;gap:6px}
+#ctrlView .rgStats small .ico{opacity:.58}
+#ctrlView .rgStats button:hover b,#ctrlView .rgStats button:hover small{color:var(--hero)}
+#ctrlView .rgStats button:first-child b{color:#0c7866}
+#ctrlView .rgStats button:nth-child(2) b{color:#b35623}
+#ctrlView .rgGrid{display:grid;gap:12px;grid-template-columns:minmax(0,1.95fr) minmax(314px,1fr);grid-template-areas:"scope knobs" "meter report"}
+#ctrlView :is(.rgCard,.rgScope){padding:16px 17px;display:flex;flex-direction:column;gap:11px;justify-content:space-between}
+#ctrlView .rgScope{grid-area:scope;border-radius:14px;background:#102135;color:#eff7ff;border:1px solid #0f2032;--scopeLine:#2a4057}
+#ctrlView .rgScope strong{display:flex;align-items:center;gap:7px}
+#ctrlView .rgScope small{font-size:12px;color:#adc5d9}
+#ctrlView :is(.rgGhost,.rgRanges button,.rgScope select){color:#d6e7f4;background:#1d354e;border-color:#344d67;font-size:12px;min-height:30px;padding:4px 8px}
+#ctrlView :is(.rgGhost,.rgRanges button):hover{background:#2c4a69;color:white}
+#ctrlView .rgRanges{display:flex;gap:4px;border-bottom:1px solid var(--scopeLine);padding-bottom:10px}
+#ctrlView .rgRanges button{border:0;background:transparent;color:#aec6db}
+#ctrlView .rgRanges button.active{background:#334e68;color:white}
+#ctrlView .rgTracks{display:grid;gap:10px}
+#ctrlView .rgLane .rgLine{justify-content:flex-start;gap:12px;margin-bottom:6px}
+#ctrlView .rgLane b{color:var(--color);font:600 13px var(--mono)}
+#ctrlView .rgLane b:last-child{margin-left:auto}
+#ctrlView .rgLane select{color:var(--color);min-height:25px;padding:3px 6px}
+#ctrlView .rgPlot{display:grid;grid-template-columns:47px 1fr;gap:6px;overflow:hidden}
+#ctrlView .rgWindow{position:relative;overflow:hidden;cursor:crosshair;touch-action:none;background:linear-gradient(to right,#273e56 1px,transparent 1px),linear-gradient(to bottom,#273e56 1px,transparent 1px);background-size:8.3333% 25%;border-right:1px solid #273e56;border-bottom:1px solid #273e56}
+#ctrlView .rgWindow svg{display:block;width:100%;height:92px}
+#ctrlView .rgLarge .rgWindow svg{height:144px}
+#ctrlView .rgAxis,#ctrlView .rgTimes{color:#a5bed4;font:11px var(--mono);display:flex;align-items:end;justify-content:space-between}
+#ctrlView .rgAxis{flex-direction:column;padding-block:1px}
+#ctrlView .rgTimes{align-items:center;margin:6px 0 0 52px;position:relative}
+#ctrlView .rgTimes em{position:absolute;right:calc(100% + 6px);font-style:normal}
+#ctrlView .rgNeedle{position:absolute;left:clamp(.5px,var(--rgPos),calc(100% - 1px));top:0;bottom:0;width:1px;background:white;pointer-events:none}
+#ctrlView .rgNeedle:before{content:'';position:absolute;top:0;left:-5px;border:5.5px solid transparent;border-top-color:white}
+#ctrlView .rgScrub{display:flex;gap:9px;align-items:center}
+#ctrlView #rgCursor{flex:1;accent-color:#62d9bf}
+#ctrlView .rgDot{display:inline-block;width:11px;height:3px;vertical-align:middle;background:#ff805b}
+#ctrlView #rgKnobs{grid-area:knobs}
+#ctrlView .rgDivider{border-top:1px solid var(--edge);padding-top:11px}
+#ctrlView .rgFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 11px}
+#ctrlView label{font-size:12px;color:#50667e}
+#ctrlView .rgFields select{display:block;width:100%;background:#f7f9fc;color:#223f5b;font-size:13px;margin-top:3px;padding:4px 7px}
+#ctrlView .rgComputed{display:flex;flex-direction:column;gap:6px}
+#ctrlView .rgComputed b{font:620 13px var(--mono);color:var(--hero);line-height:26px}
+#ctrlView #rgMeter{grid-area:meter}
+#ctrlView .rgStatus{font-size:12px;border-radius:6px;color:#206e5b;background:#e2f5ef;padding:3px 7px}
+#ctrlView .rgStatus.hot{color:#92431b;background:#ffeedf}
+#ctrlView .rgBlocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#ctrlView .rgBlocks button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:#f5f8fc;border:1px solid transparent;padding:8px 2px}
+#ctrlView .rgBlocks b{font:600 13px var(--mono)}
+#ctrlView .rgBlocks button.active{border-color:#bbbef1;background:#eeefff;color:#4740be}
+#ctrlView .rgBlocks button+button:before{content:'›';position:absolute;right:calc(100% + 2px);color:#93a7bc;font-size:17px}
+#ctrlView .rgNumbers,#ctrlView .rgReadings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 13px}
+#ctrlView .rgNumbers>div,#ctrlView .rgReadings>div{display:flex;justify-content:space-between;color:#60748a;font-size:12px;align-items:center;gap:3px;flex-wrap:wrap}
+#ctrlView .rgNumbers b,#ctrlView .rgReadings b{font:600 13px var(--mono);color:#26435f}
+#ctrlView #rgReport{grid-area:report}
+#ctrlView .rgReadings{grid-template-columns:1fr}
+#ctrlView .rgFoot{font-size:12px;color:var(--mut);margin:12px auto 6px}
+@media(max-width:1000px){#ctrlView .rgGrid{gap:10px}#ctrlView :is(.rgCard,.rgScope){padding:13px}#ctrlView .rgBlocks{grid-template-columns:repeat(3,1fr)}#ctrlView .rgBlocks button:nth-child(4):before{content:none}}
+@media(max-width:855px){#ctrlView .rgGrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"scope" "knobs" "meter" "report"}#ctrlView .rgFields{grid-template-columns:repeat(3,minmax(0,1fr))}#ctrlView .rgStats b{font-size:16px}#ctrlView .rgStats button{padding:0 9px}#ctrlView #rgHead .rgFlex:last-child{margin-left:auto}}
+@media(max-width:620px){
+ #ctrlView{--pad:10px}
+ #ctrlView .rgStats{grid-template-columns:repeat(3,1fr);row-gap:9px}
+ #ctrlView .rgStats b{font-size:15px}#ctrlView .rgStats button:nth-child(4){border:0}
+ #ctrlView .rgFields{grid-template-columns:repeat(2,1fr)}
+ #ctrlView .rgScope strong{font-size:14px}
+ #ctrlView .rgFlex,#ctrlView .rgLine{gap:5px}
+ #ctrlView .rgScenarios{flex:1 0 100%;justify-content:space-between}
+ #ctrlView .rgScenarios button{flex:1;padding:4px;font-size:12px}
+ #ctrlView .rgLead span{font-size:12px}
+ #ctrlView .rgNumbers{grid-template-columns:repeat(2,1fr)}
+ #ctrlView .rgRanges{gap:2px}
+ #ctrlView .rgRanges button{padding:4px 6px}
+ #ctrlView .rgWindow svg{height:79px}
+ #ctrlView .rgLarge .rgWindow svg{height:120px}
+ #ctrlView .rgPlot{grid-template-columns:35px 1fr;gap:5px}
+ #ctrlView .rgTimes{margin-left:40px;font-size:10px}
+ #ctrlView .rgLane .rgLine{gap:4px}
+ #ctrlView .rgLane .rgLine small{display:none}
+ #ctrlView .rgLane b{font-size:12px}
+ #ctrlView :is(.rgGhost,.rgStats) svg{display:none}
+ #ctrlView .rgScrub .rgGhost svg{display:block}
+ #ctrlView .rgHeader .rgFlex{flex-wrap:wrap}
+ #ctrlView #rgLab{max-width:62%}#ctrlView #rgHead .rgFlex:last-child{justify-content:space-between;width:100%}
+ #ctrlView #rgHead .rgFlex:last-child small{display:none}
+ #ctrlView .rgScrub{gap:5px}
+ #ctrlView #rgHead h1{font-size:16px}
+}
+@media(max-width:370px){
+ #ctrlView .rgScope strong svg{display:none}
+ #ctrlView .rgScope .rgGhost{padding:4px 6px}
+ #ctrlView .rgRanges button{padding:4px}
+ #ctrlView .rgNumbers b{font-size:12px}
+ #ctrlView .rgStats button{padding:0 6px}
+ #ctrlView .rgStats b{font-size:14px}
+}
+#powerView button[data-pw=closed]{border-color:#dedcf7;color:#4742b5;background:#f2f1ff}
+@media(max-width:450px){#powerView button[data-pw=closed]{font-size:12px;padding:4px}#powerView button[data-pw=closed] svg{display:none}}
+@media(max-width:345px){#powerView .pwHeader h1{font-size:15px}}
+
+</style><script>
+const ControlLab=(()=>{
+'use strict'
+// Buck transient test fixture. Units in the power stage are µs, µH, µF, V, A and Ω.
+// One PWM update per cycle, sampled just before the rising edge.
+const refDesign={rt:40,ss:2,kp:.08,ki:.35,il:2.5,protect:1,L:22,C:100,esr:40,vin:12,R:3.3,loop:1,dc:44}
+const tests=['负载突增','输入跌落','过载恢复']
+const clip=(v,l,h)=>Math.max(l,Math.min(h,v))
+const cycles=2400,T=5,start=800,release=1600
+function stimulus(c,scenario,k){
+ const active=k>=start&&k<release
+ return [active&&scenario===1?c.vin*.75:c.vin,active?(scenario===2?1.5:scenario===0?c.R:10):10]
+}
+function transient(c,scenario,substeps=6){
+ const beta=10/(10+c.rt),esr=c.esr/1000,limit=c.il,rows=[]
+ const {C,L}=c,rd=.05,ron=.06,vf=.35
+ let i=0,v=0,integral=0,vin=0,R=0,ratio=0,hit=false
+ const vo=()=>ratio*(v+esr*i)
+ // Sixth-order Taylor integration of a linear interval with ESR included in the load path.
+ function advance(dt,on){
+  const a=-((on?ron:0)+rd+ratio*esr)/L,b=-ratio/L,e=(on?vin:-vf)/L,f=ratio/C,g=-1/((R+esr)*C)
+  const p=a*i+b*v+e,q=f*i+g*v,r=a*p+b*q,s=f*p+g*q,u=a*r+b*s,w=f*r+g*s
+  const i4=a*u+b*w,v4=f*u+g*w,i5=a*i4+b*v4,v5=f*i4+g*v4
+  i+=dt*(p+dt/2*(r+dt/3*(u+dt/4*(i4+dt/5*(i5+dt/6*(a*i5+b*v5))))))
+  v+=dt*(q+dt/2*(s+dt/3*(w+dt/4*(v4+dt/5*(v5+dt/6*(f*i5+g*v5))))))
+ }
+ for(let k=0;k<cycles;k++){
+  const ms=k*T/1000
+  ;[vin,R]=stimulus(c,scenario,k)
+  ratio=R/(R+esr)
+  const y=vo(),fb=y*beta,ref=c.ss?Math.min(1,ms/c.ss):1,error=(ref-fb)/beta
+  const raw=c.loop?c.kp*error+integral:c.dc/100,cmd=clip(raw,0,.9),before=integral
+  let peak=i,lo=y,hi=y,charge=0,ton=0,idle=0
+  hit=false
+  for(let phase=0;phase<2;phase++){
+   const on=phase===0,len=on?cmd*T:T-ton
+   if(len<=1e-12)continue
+   if(on&&i>=limit-1e-10){hit=true;continue}
+   if(!on&&i===0){
+    idle=len
+    v*=Math.exp(-idle/((R+esr)*C))
+    lo=Math.min(lo,vo())
+    continue
+   }
+   const count=Math.ceil(substeps*len/T),dt=len/count
+   for(let n=0;n<count;n++){
+    const i0=i,v0=v
+    advance(dt,on)
+    const event=on?i>=limit:i<=0
+    let h=dt
+    if(event){
+     let left=0,right=dt
+     for(let m=0;m<36;m++){
+      i=i0;v=v0;const mid=(left+right)/2;advance(mid,on)
+      if(on?i>=limit:i<=0)right=mid
+      else left=mid
+     }
+     i=i0;v=v0;h=right;advance(h,on);i=on?limit:0
+    }
+    if(on)ton+=h
+    charge+=(i0+i)*h/2
+    peak=Math.max(peak,i);lo=Math.min(lo,vo());hi=Math.max(hi,vo())
+    if(event){
+     if(on)hit=true
+     else{
+      idle=Math.max(0,len-n*dt-h)
+      v*=Math.exp(-idle/((R+esr)*C))
+      lo=Math.min(lo,vo())
+     }
+     break
+    }
+   }
+  }
+  const locked=!!(c.loop&&c.protect&&((error>0&&(raw>=.9||hit))||(error<0&&raw<=0)))
+  if(c.loop&&!locked)integral+=c.ki*error*T/1000
+  rows.push({k,ms,vin,R,y,ref,fb,error,int:before,cmd:cmd*100,duty:100*ton/T,peak,avg:charge/T,load:y/R,lo,hi,hit,locked,idle})
+ }
+ const window=(l,h)=>rows.slice(l,h)
+ const max=(r,f)=>Math.max(...r.map(q=>q[f])),min=(r,f)=>Math.min(...r.map(q=>q[f]))
+ const mean=r=>r.reduce((s,q)=>s+q.y,0)/r.length
+ const initial=window(0,start),event=window(start,release),back=window(release,cycles)
+ function settle(r){
+  const last=r.findLastIndex(q=>q.lo<4.9||q.hi>5.1)
+  // Require a 200 µs dwell before claiming recovery.
+  return last>=r.length-40?null:(last+1)*T/1000
+ }
+ return {c:{...c},scenario,rows,target:1/beta,overshoot:Math.max(0,max(initial,'hi')-5),rise:settle(initial),surge:max(initial,'peak'),
+   floor:min(event,'lo'),spike:max(back,'hi'),settle:settle(event),restore:settle(back),maxI:max(rows,'peak'),
+   limited:event.filter(q=>q.hit).length,blocked:rows.filter(q=>q.locked).length,
+   end:mean(back.slice(-80)),loaded:mean(event.slice(-80)),pre:mean(initial.slice(-80)),pp:max(event.slice(-120),'hi')-min(event.slice(-120),'lo'),
+   minK:event.reduce((p,q)=>p.lo<q.lo?p:q).k,maxK:back.reduce((p,q)=>p.hi>q.hi?p:q).k}
+}
+
+
+const fields={
+ loop:['控制方式',[1,0],['PI 闭环','固定占空比']],
+ dc:['固定 D',[35,40,42,43,44,45,48,50,55,60],'%'],
+ ss:['软启动',[0,.25,.5,1,1.5,2,2.5,3,4],'ms'],
+ rt:['反馈上臂',[23,30,36,39,40,41,47,50,65],'kΩ'],
+ kp:['比例 Kp',[.02,.05,.08,.1,.15,.2,.25,.3,.35,.4,.5],'V⁻¹'],
+ ki:['积分 Ki',[0,.05,.15,.35,.5,.8,1,1.5,2,2.5,3],''],
+ il:['峰值限流',[1,1.2,1.5,1.8,2,2.2,2.5,3,3.5,4],'A'],
+ protect:['积分保护',[1,0],['条件积分','关闭']],
+ L:['电感',[10,15,22,33,47,68],'µH'],
+ C:['输出电容',[22,47,68,100,150,220,330],'µF'],
+ esr:['电容 ESR',[5,10,20,40,60,80,120,200],'mΩ'],
+ vin:['输入电压',[9,12,15,18],'V'],
+ R:['突增后负载',[2.2,2.7,3.3,4.7,5,6.8],'Ω']
+}
+const fmt=(x,d=2)=>Number(x).toFixed(d)
+const pin=(x,d=3)=>fmt(x,d)+' V'
+const time=x=>x===null?'未稳定':fmt(x,3)+' ms'
+const exercises=[
+ ['校准 5 V 输出',0,{rt:30},['rt'],'反馈下臂固定为 10 kΩ，内部基准为 1 V。通过分压设定 5 V 输出。',
+ '稳态时 FB 接近 1 V。使 1 + R上 / 10 kΩ 等于 5。',
+ '减小反馈上臂，会怎样改变设定电压？',['升高','降低','保持不变'],1,'上臂变小，同一输出下 FB 变高，闭环会降低输出。'],
+ ['抑制启动浪涌',0,{ss:0},['ss'],'从空电容启动。降低启动峰值电流，同时让 5 V 电源按时就绪。',
+ '试 1.5～2 ms 的基准斜坡。启动太慢会错过 3 ms 时限。',
+ '相同容量下，延长线性充电时间主要改变什么？',['减小充电电流','增加电容容量','消除全部纹波'],0,'由 i = C·dv/dt，电压变化越缓，所需充电电流越小。'],
+ ['输入电压跌落',1,{loop:0},['loop','dc','kp','ki'],'输入从 12 V 跌至 9 V，再回到 12 V。让三段输出都回到 5 V 附近。',
+ '固定 D 无法同时适应两档输入。改用 PI 闭环，观察反馈误差怎样改变 PWM。',
+ '输入电压下降而输出需要保持不变，稳态占空比通常怎样变化？',['减小','保持原值','增大'],2,'降压级在连续导通下近似满足 Vo = D·Vin，输入下降需要延长导通时间。'],
+ ['负载突增与卸载',0,{C:47,esr:120},['C','esr'],'负载由 10 Ω 变为 3.3 Ω。兼顾上载时的电压谷值和卸载时的过冲。',
+ '增加储能容量，先试 220 µF、40 mΩ。ESR 也会影响阻尼。',
+ '边沿瞬间的输出电压台阶主要来自哪里？',['理想电容电压突变','电容 ESR 上的压降变化','软启动重新触发'],1,'电容内部电压连续，支路电流却可突变，ESR 把电流突变变成可见的端电压台阶。'],
+ ['抑制持续振荡',0,{ki:2},['kp','ki'],'让波形停止反复越界。检查突增后最后 0.6 ms 的最大电压摆幅。',
+ '先降低 Ki 到 0.35，再比较增大 Kp 的结果。积分太快时，电感与电容已经储存了过多能量。',
+ '为何只看末段平均值可能误判？',['均值过低必然稳定','平均值等同于峰峰值','振荡正负偏差可能抵消'],2,'平均 5 V 的波形仍可能在 4.7 V 与 5.3 V 间振荡，需要检查极值与恢复时间。'],
+ ['设置峰值限流',0,{il:1.2},['il'],'重载时要维持 5 V，同时确保开关峰值电流不超过 2.3 A。',
+ '3.3 Ω 负载平均约 1.52 A，还要留出电感电流纹波和动态余量。比较 1.8、2 和 2.2 A。',
+ '为什么不能把峰值限流直接设置成负载平均电流？',['电感电流有峰峰纹波','开关频率一定变化','电容不能供电'],0,'限流检测瞬时电流，电感峰值高于周期平均值。上限过低会导致脉冲提前结束。'],
+ ['过载后的积分饱和',2,{protect:0},['protect','il'],'故意接入 1.5 Ω 负载。允许保护期间降压，要求卸载后快速恢复且没有危险过冲。',
+ '开启条件积分。用第二通道看积分项，比较限流时是否仍在累积正误差。',
+ '为什么解除过载后仍会输出过高？',['输出电容突然增容','控制器积累的正误差尚未退出','输入电压必然翻倍'],1,'限流时控制器要求的占空比无法实现。若继续积分，卸载后仍会维持过大的请求。'],
+ ['三种扰动交付验收',0,{kp:.05,ki:.15,il:1.5,C:47,protect:0},['kp','ki','il','protect','L','C','esr','ss'],'同一组参数通过负载突增、输入跌落和过载恢复。切换波形检查最差工况。',
+ '先开启积分保护，选择 220 µF 与 2.2 A 限流。试 Kp = 0.35、Ki = 1.5，再看三张验收单。',
+ '这三项测试全部通过后还要验证什么？',['无需再验证','仅检查输出平均值','元件公差、环路裕度与热边界'],2,'三段有限时长的波形不能代替频域稳定性分析，也无法覆盖温度、器件差异和实际负载。']
+]
+function checks(n,q){
+ const close=v=>Math.abs(v-5)<=.05,fast=(v,t)=>v!==null&&v<=t
+ const steady=['末段 5 V ± 50 mV',close(q.end)],regulated=['扰动末段 5 V ± 50 mV',close(q.loaded)]
+ const restore=t=>['恢复用时 ≤ '+t+' ms',fast(q.restore,t)]
+ const max=v=>['峰值 ≤ '+v+' A',q.maxI<=v+1e-7]
+ const floor=v=>['谷值 ≥ '+v+' V',q.floor>=v]
+ const top=v=>['恢复峰值 ≤ '+v+' V',q.spike<=v]
+ if(n===7)return [steady,max(2.3),['启动 ≤ 3 ms',fast(q.rise,3)],...[ [floor(4.8),top(5.2),regulated,restore(.35)],[floor(4.65),top(5.55),regulated,restore(.65)],[['过载限流 ≥ 700 次',q.limited>=700],top(5.3),restore(.55)] ][q.scenario]]
+ return [
+  [['扰动前 5 V ± 50 mV',close(q.pre)],steady],
+  [['启动峰值 ≤ 1.2 A',q.surge<=1.2],['启动 ≤ 3 ms',fast(q.rise,3)]],
+  [['扰动前 5 V ± 50 mV',close(q.pre)],regulated,steady],
+  [floor(4.77),top(5.26),regulated],
+  [['末段摆幅 ≤ 50 mV',q.pp<=.05],['恢复 ≤ 0.5 ms',fast(q.settle,.5)],regulated],
+  [max(2.3),regulated,floor(4.6)],
+  [max(2.5),['过载限流 ≥ 700 次',q.limited>=700],top(5.6),restore(.7)]
+ ][n]
+}
+const flags=['启动','扰动','恢复']
+const begins=[0,4,8],ends=[4,8,12]
+const stations=[
+ ['基准','软启动使内部基准从 0 V 斜升到 1 V。目标输出等于基准电压除以反馈比例。'],
+ ['误差','按输出端折算误差 e = (Vref − FB) / β。正值表示实际输出低于设定值。'],
+ ['PI 控制器','请求占空比由 Kp × e 加周期开始的积分项得到，限在 0～90%。条件积分可以阻止继续向饱和方向累积。'],
+ ['PWM','以 200 kHz 工作。若电感电流提前到达峰值上限，开关立即关断直到下一周期。'],
+ ['输出','每个点取开通前的电压。电容和电感的储能影响恢复时间，指标还会检查周期内的极值。'],
+ ['反馈 FB','反馈下臂为 10 kΩ。β = 10 / (10 + 上臂阻值，单位 kΩ)。稳压时 FB 约为 1 V。']
+]
+
+
+// Re-evaluate at twice the time resolution without changing controller sampling.
+function recheck(r){
+ if(r.audit)return r.audit
+ const fine=transient(r.c,r.scenario,12)
+ const deviation=r.rows.reduce((d,p,k)=>Math.max(d,Math.abs(p.y-fine.rows[k].y)),0)
+ const message='细分步长复算后，恢复峰值为 '+pin(fine.spike)+'，周期起点最大电压差为 '+fmt(deviation*1000,2)+' mV。'+(deviation>.005?'波形对步长敏感。检查限流和振荡，给设计留出余量。':'')
+ const {rows,...metrics}=fine
+ return r.audit={message,metrics}
+}
+function assess(n,r){
+ const more=checks(n,recheck(r).metrics)
+ return checks(n,r).map(([label,ok],j)=>[label+(ok!==more[j][1]?'（两次计算结果不一致）':''),ok&&more[j][1]])
+}
+
+const waves=[
+ ['输出电压','V','#5be4bf',p=>p.y],['电感峰值','A','#ffbd63',p=>p.peak],
+ ['实际占空比','%','#f9c56f',p=>p.duty],['积分项','%','#c0adff',p=>p.int*100],
+ ['反馈电压','V','#80cbfd',p=>p.fb],['输入电压','V','#ffb77e',p=>p.vin],
+ ['负载电流','A','#fb9c9b',p=>p.load],['调节误差','V','#efadfa',p=>p.error],
+ ['请求占空比','%','#ffbe63',p=>p.cmd],['电感平均值','A','#ffbe63',p=>p.avg]
+]
+const range=()=>view===0?[0,2399]:view===1?[0,800]:view===2?[760,1100]:view===3?[1560,1900]:[Math.max(0,magnify-60),Math.min(2399,magnify+60)]
+const setting=(k,n)=>{const [,items,u]=fields[k];return Array.isArray(u)?u[items.indexOf(n)]:n+(u?' '+u:'')}
+const permitted=k=>id<0||exercises[id][3].includes(k)
+function knobs(){
+ const field=k=>`<label>${fields[k][0]}<select data-knob="${k}" aria-label="${fields[k][0]}" ${!permitted(k)||k==='R'&&scene!==0?'disabled':''}>${fields[k][1].map(x=>`<option value="${x}" ${x===c[k]?'selected':''}>${setting(k,x)}</option>`).join('')}</select></label>`
+ return `<div class="rgLine"><strong>控制器参数</strong>${button('reset','重置','RotateCcw','rgText')}</div>
+ <div class="rgFields">${(c.loop?['loop','ss','rt','il','kp','ki','protect']:['loop','dc','il']).map(field).join('')}${c.loop?`<div class="rgComputed"><small>分压设定值</small><b>${pin(q.target)}</b></div>`:''}</div>
+ <div class="rgLine rgDivider"><strong>功率级</strong><small>200 kHz · Buck</small></div>
+ <div class="rgFields">${['vin','R','L','C','esr'].map(field).join('')}<div class="rgComputed"><small>扰动期间</small><b>${q.rows[start].R} Ω · ${fmt(q.rows[start].vin,2)} V</b></div></div>
+ <small>${c.loop?'Kp 单位为 1/V，Ki 单位为 1/(V·ms)。反馈下臂为 10 kΩ。':'固定占空比不使用分压、软启动和 PI，峰值限流仍有效。'}${id>=0?' 灰色项由本关固定。':''}</small>`
+}
+function metrics(){
+ const results=[
+ [id===1?'启动峰值电流':'扰动谷值',id===1?fmt(q.surge,3)+' A':pin(q.floor),id===1?q.rows.findIndex(p=>p.peak===q.surge):q.minK],
+ ['恢复峰值',pin(q.spike),q.maxK],
+ ['启动用时',time(q.rise),q.rise===null?0:Math.round(q.rise*200)],
+ ['恢复用时',time(q.restore),q.restore===null?release:release+Math.round(q.restore*200)],
+ ['扰动期限流',q.limited+' 次',Math.max(start,q.rows.findIndex(p=>p.k>=start&&p.k<release&&p.hit))]
+ ]
+ return results.map(([label,t,k])=>button('goto-'+k,`<small>${label} ${ico('Crosshair',12)}</small><b>${t}</b>`)).join('')
+}
+function trace(channel,main){
+ const [a,b]=range(),[label,unit,color,read]=waves[channel],sel=q.rows.slice(a,b+1),vals=sel.map(read),prior=held?.rows.slice(a,b+1).map(read)
+ const min=Math.min(...vals,...(prior||[]),main?4.9:0),max=Math.max(...vals,...(prior||[]),main?5.1:.1)
+ const pad=Math.max((max-min)*.1,.015),floor=min-pad,ceiling=max+pad,h=main?144:91
+ const yy=v=>(ceiling-v)/(ceiling-floor)*h,xx=k=>(k-a)/(b-a)*720
+ const path=(values,isHeld)=>`<path d="${values.map((v,i)=>(i?'L':'M')+fmt(xx(a+i),2)+' '+fmt(yy(v),2)).join('')}" stroke="${isHeld?'#a6b4c6':color}" stroke-width="${isHeld?1.45:2.05}" ${isHeld?'stroke-dasharray="6 4"':''} fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
+ const labels=Array.from({length:5},(_,j)=>fmt(Math.round((a+(b-a)*j/4)*T/(view===4?1:10))/(view===4?1000:100),view===4?3:2))
+ const bands=sel.filter((s,j)=>s.hit&&(!sel[j-1]?.hit)).map(s=>{
+  let i=s.k
+  while(i<b&&q.rows[i+1].hit)i++
+  return `<rect x="${xx(s.k)}" y="0" width="${Math.max(1,xx(i+1)-xx(s.k))}" height="4" fill="#ff805b"/>`
+ }).join('')
+ return `<div class="rgLane ${main?'rgLarge':''}" style="--color:${color}"><div class="rgLine">
+ ${main?`<b>${label}</b><small>容差带 4.9～5.1 V</small>`:`<select id="rgSignal" aria-label="下通道">${waves.slice(1).map((x,i)=>`<option value="${i+1}" ${channel===i+1?'selected':''}>${x[0]}</option>`).join('')}</select>`}
+ <b id="rgRead${main?0:1}"></b></div>
+ <div class="rgPlot"><div class="rgAxis"><span>${fmt(ceiling,2)}</span><span>${fmt((ceiling+floor)/2,2)}</span><span>${fmt(floor,2)}</span></div>
+ <div class="rgWindow"><svg viewBox="0 0 720 ${h}" preserveAspectRatio="none" aria-label="${label}　${unit}">
+ <rect x="${xx(start)}" y="0" width="${xx(release)-xx(start)}" height="${h}" fill="#3574a8" opacity=".15"/>
+ ${main?`<rect x="0" y="${yy(5.1)}" width="720" height="${yy(4.9)-yy(5.1)}" fill="#47cba0" opacity=".16"/>
+ <path d="M0 ${yy(5)}H720" stroke="#6fd9b1" stroke-dasharray="5 5" stroke-opacity=".58"/>`:''}
+ ${[start,release].map(k=>`<path d="M${xx(k)} 0V${h}" stroke="#b2cfe9" stroke-dasharray="4 4" stroke-width="1.2"/>`).join('')}
+ ${prior?path(prior,true):''}${path(vals,false)}${main?bands:''}</svg><i class="rgNeedle"></i></div></div>
+ ${main?'':`<div class="rgTimes">${labels.map(t=>'<span>'+t+'</span>').join('')}<em>ms</em></div>`}</div>`
+}
+function details(){
+ const p=q.rows[cursor],arr=[pin(p.ref),pin(p.error),fmt(p.cmd,1)+'%',fmt(p.duty,1)+'%',pin(p.y),pin(p.fb)]
+ if(!c.loop)for(const i of [0,1,2,5])arr[i]=i===2?'固定 D':'旁路'
+ const s=cursor<start?0:cursor<release?1:2
+ const msg=p.hit?'逐周期限流':p.idle>0?'断续导通':'连续导通'
+ return `<div class="rgLine"><strong>${flags[s]}　${fmt(p.ms,3)} ms</strong><small>周期 ${cursor+1} / 2400</small><span class="rgStatus ${p.hit?'hot':''}">${msg}${p.locked?' · 积分冻结':''}</span></div>
+ <div class="rgBlocks">${stations.map(([name],i)=>button('station-'+i,`<small>${name}</small><b>${arr[i]}</b>`,'',station===i?'active':'')).join('')}</div>
+ <p>${stations[station][1]}</p><div class="rgNumbers">${[['VIN',pin(p.vin)],['负载',p.R+' Ω'],['积分项',fmt(p.int*100,2)+'%'],['周期谷值',pin(p.lo)],['周期峰值',pin(p.hi)],['电感峰值',fmt(p.peak,3)+' A']].map(([k,t])=>`<div>${k}<b>${t}</b></div>`).join('')}</div>`
+}
+function panel(){
+ const [a,b]=range()
+ return `<div class="rgLine"><strong>${ico('Activity',18)} 瞬态示波器</strong><div class="rgFlex">${button('hold',held?'更新对照':'记住波形','Copy','rgGhost')}${held?button('clear','清除','X','rgGhost'):''}${button('csv','CSV','Download','rgGhost')}</div></div>
+ <div class="rgRanges">${['全程','启动','扰动','恢复','局部放大'].map((t,i)=>button('view-'+i,t,'',i===view?'active':'')).join('')}</div>
+ <div class="rgTracks">${trace(0,true)}${trace(signal,false)}</div>
+ <div class="rgScrub">${button('prev','','ChevronLeft','rgGhost')}<input type="range" aria-label="时间游标" min="${a}" max="${b}" id="rgCursor" value="${cursor}">${button('step','','ChevronRight','rgGhost')}${button('play','回放','Play','rgGhost')}</div>
+ <div class="rgLine"><small><i class="rgDot"></i> 顶部橙线表示限流　·　蓝底为扰动区</small><small>${held?'虚线为对照 · '+tests[held.scenario]:'拖动波形或游标看测量值'}</small></div>`
+}
+function report(){
+ const points=[['扰动前均值',pin(q.pre)],['扰动末段均值',pin(q.loaded)],['恢复末段均值',pin(q.end)],['扰动末段摆幅',fmt(q.pp*1000,1)+' mV'],['扰动稳定时间',time(q.settle)],['积分冻结',q.blocked+' 次']]
+ return `<div class="rgLine"><strong>测试记录</strong>${button('audit','步长复核','','rgText')}${button('report','导出记录','Download','rgText')}</div>
+ <div class="rgReadings">${points.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
+ ${q.audit?' <p role="status" class="rgAudit">'+q.audit.message+'</p>':''}
+ <small>稳定时间按进入 5 V ± 0.1 V 后不再越界计算，至少需持续 0.2 ms。均值取各段最后 0.4 ms 的周期起点，摆幅取扰动段最后 0.6 ms 的峰峰值。</small>`
+}
+function goal(){
+ if(id<0)return ''
+ const item=exercises[id]
+ return `<div class="rgLine"><strong>${item[4]}</strong><div class="rgFlex">${button('hint',hint?'收起':'提示','Lightbulb')}${button('check',id===7?'三项验收':'检查参数','CircleCheck','rgPrimary')}${won?button('next',id===7?'自由实验':'下一关','ArrowRight','rgPrimary'):''}</div></div>
+ <div class="rgFlex">${(q.audit?assess(id,q):checks(id,q)).map(([t,ok])=>`<span class="rgTag ${ok?'ok':''}">${ok?'✓':'○'} ${t}</span>`).join('')}</div>
+ ${hint?`<p>${item[5]}</p>`:''}
+ ${results.length>1?`<div class="rgFlex">${results.map(([r,bad])=>button('case-'+r.scenario,tests[r.scenario]+(bad.length?' · 待调整':' ✓'),'','rgTest'+(bad.length?'':' ok'))).join('')}</div>`:''}
+ ${note?`<p class="rgAlert" role="status">${note}</p>`:''}
+ ${question?`<div class="rgQuiz"><b>${item[6]}</b><div class="rgFlex">${item[7].map((v,i)=>button('reply-'+i,v,'',answer===i?(won?'right':'wrong'):'',won)).join('')}</div>
+ ${answer>=0?`<p role="status">${won?'本关通过。'+item[9]:'再想一想。'+item[5]}</p>`:''}</div>`:''}`
+}
+
+
+const root=document.createElement('div')
+root.id='ctrlView';root.hidden=true;document.body.appendChild(root)
+const el=k=>root.querySelector('#rg'+k)
+const icons={prev:'上一周期',step:'下一周期'}
+const button=(action,title,ic='',cls='',disabled=false)=>`<button type="button" data-ctrl="${action}" class="${cls}" ${icons[action]?'aria-label="'+icons[action]+'"':''} ${disabled?'disabled':''}>${ic?ico(ic,16):''}${title}</button>`
+const saved=readStore('control47',{}),wins=new Set(),drafts={}
+for(let j=-1;j<8;j++){
+ const previous=saved?.drafts?.[j]
+ if(previous){
+  const v={...refDesign,...exercises[j]?.[2]}
+  for(const k of j<0?Object.keys(fields):exercises[j][3])if(fields[k][1].includes(previous[k]))v[k]=previous[k]
+  drafts[j]=v
+ }
+ if(j>=0&&Array.isArray(saved?.wins)&&saved.wins.includes(j))wins.add(j)
+}
+let id=-1,c,scene=0,q,view=0,signal=1,station=2,cursor=0,held,magnify=0,prev,timer=null,hint=false,question=false,answer=-1,results=[],won=false,note='',okStore=true
+function persist(){
+ drafts[id]={...c}
+ okStore=saveStore('control47',{drafts,wins:[...wins]})
+}
+function pause(){
+ clearInterval(timer);timer=null
+ const b=root.querySelector('[data-ctrl="play"]')
+ if(b)b.innerHTML=ico('Play',16)+'回放'
+}
+function refresh(){
+ q=transient(c,scene)
+ results=[];question=won=false;answer=-1;note=''
+}
+function choose(n,reset=false){
+ id=n;scene=exercises[n]?.[1]??0
+ c={...(!reset&&drafts[n]||{...refDesign,...exercises[n]?.[2]})}
+ view=0;held=null;hint=false;signal=[4,1,2,1,7,2,3,1][n]||1
+ station=[5,0,3,4,2,3,2,4][n]??2
+ refresh();cursor=n===6?q.maxK:n===1?q.rows.findIndex(p=>p.peak===q.surge):q.minK
+ persist();render();root.scrollTop=0
+}
+function open(n=-1){
+ if(Gateway.current())Gateway.close()
+ if(Dispatch.current())Dispatch.close()
+ if(root.hidden){
+  closeDialog()
+  prev={playing,focus:document.activeElement,blocked:[]}
+  for(const x of document.querySelectorAll('body>header,body>main,#ws,#powerView'))if(!x.inert){x.inert=true;prev.blocked.push(x)}
+  playing=false;root.hidden=false
+ }
+ choose(n)
+}
+function close(){
+ if(root.hidden)return
+ pause();root.hidden=true;root.replaceChildren()
+ for(const x of prev.blocked)x.inert=false
+ playing=prev.playing;prev.focus?.focus({preventScroll:true})
+}
+function current(){return root.hidden?'':'z'+(id<0?[3,2,6][scene]:id)}
+function status(){
+ const p=q.rows[cursor]
+ return tests[scene]+' · '+fmt(p.ms,3)+' ms　'+pin(p.y)+'\n'+stations[station][0]+'　'+stations[station][1]
+}
+function tick(){
+ const [a,b]=range(),p=q.rows[cursor]
+ root.style.setProperty('--rgPos',100*(cursor-a)/(b-a)+'%')
+ el('Cursor').value=cursor
+ for(const [i,n] of [0,signal].entries()){
+  const [,u,,read]=waves[n]
+  el('Read'+i).textContent=fmt(read(p),u==='%'?2:3)+' '+u+(held?'　原 '+fmt(read(held.rows[cursor]),3):'')
+ }
+ el('Meter').innerHTML=details()
+}
+function title(){
+ return `<div class="rgLine"><div class="rgFlex">${button('back','返回','ArrowLeft','rgText')}<i></i>${ico('SlidersHorizontal',21)}<h1>Buck 闭环调试台</h1></div>
+ <div class="rgFlex"><small>通过 ${wins.size} / 8</small><select id="rgLab" aria-label="选择调试任务">${['自由调试',...exercises.map((item,i)=>(i+1)+'　'+item[0]+(wins.has(i)?' ✓':''))].map((v,k)=>`<option value="${k-1}" ${k===id+1?'selected':''}>${v}</option>`).join('')}</select>${id<0?button('first','开始闯关','ArrowRight','rgPrimary'):button('free','自由调试','','rgPrimary')}</div></div>`
+}
+function render(){
+ pause()
+ const r=q.rows[start]
+ root.innerHTML=`<div id="rgHead">${title()}</div>
+ <div class="rgMain">
+ <div class="rgLine rgLead"><div class="rgScenarios">${tests.map((t,i)=>button('case-'+i,t,'',scene===i?'active':'',id>=0&&id!==7&&i!==scene)).join('')}</div>
+ <span>${scene===1?c.vin+' V → '+fmt(r.vin,2)+' V → '+c.vin+' V':'10 Ω → '+r.R+' Ω → 10 Ω'}　·　4 ms 施加，8 ms 撤除</span></div>
+ <div id="rgGoal">${goal()}</div>
+ <div class="rgStats">${metrics()}</div>
+ <div class="rgGrid">
+ <div class="rgScope" id="rgScope">${panel()}</div>
+ <div class="rgCard" id="rgKnobs">${knobs()}</div>
+ <div class="rgCard" id="rgMeter"></div><div class="rgCard" id="rgReport">${report()}</div></div>
+ <p class="rgFoot">点击指标定位周期，点击下方模块查看含义。波形取每周期开始值，谷值与峰值包含周期内变化。模型采用非同步 Buck、逐周期限流和数字 PI，未计入开关延迟、温漂、磁饱和或布线寄生效应。${okStore?'':'当前无法持久保存进度。'}</p></div>`
+ tick()
+}
+function verify(){
+ answer=-1;won=false
+ results=(id===7?[0,1,2]:[scene]).map(n=>{
+  const r=n===scene?q:transient(c,n)
+  return [r,assess(id,r).filter(([,ok])=>!ok).map(([t])=>t)]
+ })
+ const bad=results.filter(([,fail])=>fail.length)
+ question=!bad.length
+ note=bad.length?bad.map(([r,f])=>tests[r.scenario]+'未达标，检查 '+f.join('、')+'。').join(''):'两种步长下参数通过，回答现场问题完成本关。'
+ el('Report').innerHTML=report()
+ el('Goal').innerHTML=goal()
+}
+function save(){
+ const rows=['time_us,Vin_V,R_ohm,Vout_sample_V,Vout_lo_V,Vout_hi_V,reference_V,feedback_V,error_V,integral_ratio,duty_cmd_pct,duty_actual_pct,IL_peak_A,IL_avg_A,Iload_sample_A,limit,integrator_frozen,idle_us']
+ for(const p of q.rows)rows.push([p.k*T,p.vin,p.R,p.y,p.lo,p.hi,p.ref,p.fb,p.error,p.int,p.cmd,p.duty,p.peak,p.avg,p.load,+p.hit,+p.locked,p.idle].map(x=>+x.toFixed(9)).join(','))
+ download('逐周期数据-'+tests[scene]+'.csv',rows,'text/csv')
+}
+function download(name,lines,mime){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:mime+';charset=utf-8'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function summary(){
+ const rows=['Buck 闭环调试记录　·　'+(exercises[id]?.[0]||'自由调试'),'固定开关频率 200 kHz。4 ms 突加扰动，8 ms 撤除。输出容差带 4.9～5.1 V。','']
+ for(const [k] of Object.entries(fields))if(c.loop?k!=='dc':['vin','R','L','C','esr','il','dc'].includes(k))rows.push(fields[k][0]+'　'+setting(k,c[k])+(k==='ki'?' / (V·ms)':''))
+ for(const [j,t] of tests.entries()){
+  const r=transient(c,j)
+  rows.push('',t+'　'+r.rows[start].vin+' V　'+r.rows[start].R+' Ω','启动　'+time(r.rise)+'　启动峰值电流 '+fmt(r.surge,3)+' A',
+   '扰动谷值 '+pin(r.floor)+'　恢复峰值 '+pin(r.spike),'扰动稳定时间 '+time(r.settle)+'　撤除后稳定时间 '+time(r.restore),
+   '三段均值 '+[r.pre,r.loaded,r.end].map(x=>pin(x)).join('　'),'扰动末段摆幅 '+fmt(r.pp*1000,2)+' mV　限流 '+r.limited+' 次　全程冻结积分 '+r.blocked+' 次')
+  rows.push(recheck(r).message)
+  if(id===7||id>=0&&j===scene)rows.push(...assess(id,r).map(([title,ok])=>(ok?'通过　':'未通过　')+title))
+ }
+ rows.push('','本记录仅针对当前配置的 12 ms 教学模型。')
+ download('闭环调试记录.txt',['\ufeff'+rows.join('\r\n')],'text/plain')
+}
+function rescope(){
+ el('Scope').innerHTML=panel();tick()
+}
+function move(k){
+ const [a,b]=range()
+ cursor=clip(k,0,cycles-1)
+ if(cursor<a||cursor>b){view=0;rescope()}
+ else tick()
+}
+function handle(key){
+ const [cmd,s]=key.split('-'),n=Number(s)
+ if(cmd==='play'){
+  if(timer)return pause()
+  const [a,b]=range();if(cursor===b)move(a)
+  root.querySelector('[data-ctrl=play]').innerHTML=ico('Pause',16)+'暂停'
+  timer=setInterval(()=>{move(Math.min(b,cursor+Math.max(1,Math.round((b-a)/150))));if(cursor>=b)pause()},50)
+  return
+ }
+ pause()
+ if(cmd==='back')return close()
+ if(cmd==='first')return choose(0)
+ if(cmd==='free')return choose(-1)
+ if(cmd==='next')return choose(id===7?-1:id+1)
+ if(cmd==='reset')return choose(id,true)
+ if(cmd==='hold'||cmd==='clear'){held=cmd==='hold'?q:null;return rescope()}
+ if(cmd==='csv')return save()
+ if(cmd==='report')return summary()
+ if(cmd==='audit'){recheck(q);el('Report').innerHTML=report();return}
+ if(cmd==='case'){
+  scene=n;q=results.find(([r])=>r.scenario===n)?.[0]||transient(c,n);view=0;cursor=scene===2?q.maxK:q.minK
+  render();return
+ }
+ if(cmd==='hint'){hint=!hint;el('Goal').innerHTML=goal()}
+ if(cmd==='check')verify()
+ if(cmd==='reply'){
+  answer=n;won=answer===exercises[id][8]
+  if(won){wins.add(id);persist();el('Head').innerHTML=title()}
+  el('Goal').innerHTML=goal()
+ }
+ if(cmd==='station'){station=n;tick()}
+ if(cmd==='step'||cmd==='prev')move(cursor+(cmd==='step'?1:-1))
+ if(cmd==='goto'){
+  move(n)
+  if(root.clientWidth<840)el('Scope').scrollIntoView({block:'nearest'})
+ }
+ if(cmd==='view'){
+  view=n;magnify=cursor
+  const [a,b]=range()
+  cursor=clip(cursor,a,b)
+  if(n>=1&&n<=3)cursor=clip([0,400,q.minK,q.maxK][n],a,b)
+  rescope()
+ }
+}
+root.addEventListener('click',e=>{
+ e.stopPropagation()
+ const b=e.target.closest('[data-ctrl]')
+ if(b&&!b.disabled)handle(b.dataset.ctrl)
+})
+root.addEventListener('change',e=>{
+ pause();e.stopPropagation()
+ const t=e.target,k=t.dataset.knob,n=Number(t.value)
+ if(t.id==='rgLab')choose(n)
+ if(t.id==='rgSignal'){signal=n;rescope()}
+ if(k&&permitted(k)&&fields[k][1].includes(n)){
+  c[k]=n;refresh();persist();render()
+  root.querySelector('[data-knob="'+k+'"]')?.focus({preventScroll:true})
+ }
+})
+root.addEventListener('input',e=>{if(e.target.id==='rgCursor'){pause();move(+e.target.value)}})
+function drag(el,x){
+ const [a,b]=range(),rect=el.getBoundingClientRect()
+ move(clip(Math.round(a+(b-a)*(x-rect.left)/rect.width),a,b))
+}
+root.addEventListener('pointerdown',e=>{
+ const win=e.target.closest('.rgWindow')
+ if(win){pause();win.setPointerCapture(e.pointerId);drag(win,e.clientX)}
+ if(e.target.matches('select,input'))pause()
+})
+root.addEventListener('pointermove',e=>{
+ const win=e.target.closest('.rgWindow')
+ if(win?.hasPointerCapture(e.pointerId))drag(win,e.clientX)
+})
+root.addEventListener('keydown',e=>e.stopPropagation())
+document.addEventListener('keydown',e=>{
+ if(root.hidden||e.target.id==='studyReader')return
+ if(e.key==='Escape'){e.stopImmediatePropagation();close()}
+ else if(!root.contains(e.target))e.stopImmediatePropagation()
+},true)
+return {open,close,current,status}
+})()
+const launchControl=i=>ControlLab.open(i)
+function controlRoute(){
+ const m=location.hash.match(/^#regulate(?:-([1-8]))?$/)
+ if(m)launchControl(m[1]?Number(m[1])-1:-1)
+ else ControlLab.close()
+}
+addEventListener('hashchange',controlRoute)
+controlRoute()
 
 
 </script><script>
@@ -7068,6 +7700,66 @@ const powerLessons=[
 ]
 powerLessons.forEach(([title,...parts],i)=>add('y'+i,title,'开关电源 · '+String(i+1).padStart(2,'0'),['工程问题','回路与公式','手算一遍','怎样验证','面试追问','展开解答'].map((k,j)=>j===5?[k,parts[j],'fold']:[k,parts[j]]),()=>launchPower(i),['y'+((i+1)%8),i>=4&&i!==6?'cBOOST':'cBUCK']))
 
+
+const beforeLoop=now,loopText=liveText
+now=()=>ControlLab.current()||beforeLoop()
+liveText=()=>ControlLab.current()?ControlLab.status():loopText()
+for(const entry of catalog.values())if(entry.go){
+ const go=entry.go
+ entry.go=()=>{if(ControlLab.current())ControlLab.close();if(SwitchLab.current())SwitchLab.close();return go()}
+}
+
+const regulatorGuides=[
+ ['一对电阻如何把 1 V 基准变成 5 V 输出',
+ '工控板的 5 V 接口只能输出 4 V，示波器看不到振荡。先用万用表查反馈端 FB。如果这里仍是 1 V，控制器可能正准确地执行一个错误的设定值。',
+ '反馈上臂从输出接到 FB，下臂从 FB 接到地。假设反馈脚不吸收电流，分压系数 β = R下 / (R上 + R下)。当 FB 比基准低，控制器增加导通时间，电感向负载和电容送去更多能量。稳定且没有饱和时，FB ≈ Vref，Vout ≈ Vref / β。',
+ '取 1 V 基准、10 kΩ 下臂，所需上臂为 (5 / 1 − 1) × 10 kΩ = 40 kΩ。分压电流约 100 µA。若误装 30 kΩ，分压系数变为 1/4，闭环将输出调到约 4 V。',
+ '点「记住波形」。把上臂从 30 改成 40 kΩ，下通道选反馈电压，拖到 11 ms。两次的 FB 都约为 1 V，上方输出却相差约 1 V。再试 39 kΩ，判断末段均值是否满足 ±50 mV。',
+ '电阻都扩大 100 倍，比例不变就能随意替换吗？','分压电流会降到约 1 µA。反馈输入偏置电流、漏电和耦合噪声的影响随之增大。实板要查芯片手册推荐的阻值范围，从输出电容端取样，反馈走线远离开关节点。本模型忽略了反馈输入电流。'],
+ ['软启动怎样减轻上电冲击',
+ '便携终端上电时，后级 5 V 大电容尚未充电。若立刻全力供电，输入适配器可能保护关断。任务同时限制启动峰值和准备时间，过慢也会影响上电时序。',
+ '电容支路满足 iC = C·dvC/dt，电感需要同时供给充电电流和负载电流。这里把参考电压从 0 V 逐渐升到 1 V。斜坡规定的是目标值，实际输出还要经过电感、限流和反馈调节。',
+ '100 µF 充到 5 V，所需电荷是 500 µC。若用 2 ms 近似线性充电，电容平均需要 0.25 A。末端 10 Ω 负载还需要约 0.5 A。此时平均电感电流约 0.75 A，开关峰值还要考虑纹波。',
+ '保持其他设置不变，依次试 0、2、4 ms。选择「启动」，点击「启动峰值电流」定位到峰值周期。2 ms 设置下峰值约 1.025 A，实测启动约 2.82 ms。4 ms 设置能否赶上 3 ms 时限？',
+ '为什么软启动时间和电源就绪时间不同？','参考斜坡走完后，输出可能仍在追赶目标。限流、负载和控制器带宽都会影响实际轨迹。本实验要求进入 4.9～5.1 V 后保持到阶段末尾，且保持至少 0.2 ms。真实系统还要核对电源良好信号和复位延时。'],
+ ['输入跌到 9 V，怎样保持 5 V 输出',
+ '同一根长线给电机和控制板供电，电机启动瞬间母线跌压。这里用 12 V → 9 V → 12 V 的阶跃模拟供电变化，负载固定为 10 Ω。',
+ '连续导通时，用电感伏秒平衡近似得 Vout ≈ D·Vin。固定占空比无法主动补偿输入变化。PI 每 5 µs 比较一次反馈与基准，先由比例项快速修正，再由积分项消除持续误差。',
+ '忽略损耗，12 V 时需要 5 / 12 ≈ 41.7%，9 V 时需要 5 / 9 ≈ 55.6%。若维持 41.7%，跌压后输出约为 3.75 V。考虑开关、绕组和二极管压降，仿真闭环在 9 V 稳定后实际占空比约 57.8%。',
+ '先用固定 D 保存对照，改为 PI 闭环。下通道先看输入电压，再换实际占空比。在 3.9、7.9 和 11.9 ms 分别读数。最后点恢复峰值，观察为什么三段均值过关，瞬态仍可能超标。',
+ '把输入降到 5 V，控制器能否继续稳住 5 V？','这里的最高请求占空比只有 90%。理想连续导通且输入 5 V 时，最多约为 4.5 V，实际还有导通损耗。若工作范围跨过目标电压，应评估升降压拓扑。本台最低输入档为 9 V，这一问是边界推算。'],
+ ['负载突然增大，输出为什么先跳再降',
+ '无线模块开始发射时，电源掉压导致处理器复位。这里负载在 4 ms 从 10 Ω 跳到 3.3 Ω，8 ms 恢复。关注最初的电压台阶、随后形成的谷值和卸载后的过冲。',
+ '负载电流先变，电感电流不能突变。短缺的电流由输出电容补上。电容内部电压连续，但等效串联电阻 ESR 的压降立刻变化。之后电容继续放电，直到电感电流追上负载。卸载时多余电流又会给电容充电。',
+ '先按 5 V 估算，负载增加约 5/3.3 − 5/10 = 1.015 A。40 mΩ ESR 对应约 41 mV 台阶。若缺口维持 20 µs，100 µF 电容还要下降约 203 mV。换成 220 µF，这一项约 92 mV。真实缺口随时间变化，精确压降需对电流积分。',
+ '先固定 47 µF，把 ESR 从 120 mΩ 改到 40 mΩ，放大 4 ms 边沿。再只把容量改到 220 µF。下通道换成负载电流，与电感平均值相比较。点击两项极值，分别验收上载和卸载。',
+ '电容越大、ESR 越小一定越好吗？','容量会改变 LC 固有频率和启动充电需求。ESR 零点约为 1/(2π·C·ESR)，更换电容会改变环路响应。实板还要看陶瓷电容的直流偏压降容、纹波电流、布线电感和控制器稳定性要求。'],
+ ['平均值合格，为什么电源还在振荡',
+ '板卡偶发复位，万用表却始终显示约 5 V。检查一段时间内的最大值与最小值。反复过冲和欠冲在平均过程中可能互相抵消。',
+ '本台按输出电压折算误差 e = (Vref − FB) / β。请求占空比由 Kp·e 加上上一周期留下的积分项得到，再限制到 0～90%。未冻结时，积分项每周期增加 Ki·e·Δt。电感、电容和采样引入动态滞后，过快累积可能让纠偏来得太迟。',
+ '若 e = 0.2 V，Kp = 0.08 V⁻¹，比例贡献为 0.016，即 1.6 个百分点。Δt = 0.005 ms，Ki = 2 时积分每周期增加 0.2 个百分点。Ki = 0.35 时每周期只增加 0.035 个百分点。这里 Ki 的单位为 1/(V·ms)。',
+ '记住 Ki = 2 的波形，切成 0.35。定位 7.7 ms 再点「局部放大」。同样的负载下，扰动段最后 0.6 ms 内的摆幅从约 519 mV 降到 27 mV。再切换调节误差，看它与输出偏差的符号。',
+ '一次负载突变后恢复了，能证明整个环路稳定吗？','有限时长的大信号响应可以暴露部分问题。还应在不同输入、负载、温度和元件偏差下验证小信号环路增益、交越频率与相位裕度。仿真中的 Kp、Ki 不能直接填入其他芯片的补偿网络。'],
+ ['峰值限流为什么高于额定输出电流',
+ '5 V、3.3 Ω 的重载需要约 1.52 A。若限流设为 1.5 A，导通脉冲会经常提前结束。即使用 1.8 A，仍可能无法维持 5 V。',
+ '峰值比较器监视瞬时电感电流。触发后，高边开关本周期关断，续流二极管接手。连续导通且近似三角波时，峰值约为平均值加纹波的一半。只有电容平均电流接近零时，平均电感电流才约等于负载电流。',
+ '理想估算 D = 5/12，周期 5 µs，L = 22 µH。导通时电流上升约 (12 − 5) × (5/12) × 5 / 22 = 0.663 A。峰值约 1.515 + 0.332 = 1.847 A，尚未计入动态裕量。',
+ '依次试 1.8、2、2.2 A。看橙色限流标记和扰动末段均值。点击「扰动期限流」定位第一次触发，在下方比较 PI 请求与 PWM 实际占空比。再检查全程峰值是否低于 2.3 A。',
+ '工程中把限流值设得很高是否更安全？','阈值太高会超过电感饱和电流或功率器件的脉冲能力。还要考虑阈值公差、检测延迟、消隐时间和温升。这里假定一到阈值就关断，实板可能继续上升一小段时间。'],
+ ['过载解除后，为什么 5 V 会冲到 11 V',
+ '一块 5 V 电源接入过重负载，过流期间电压下降。负载移除时，输出反而猛冲。排查时同时观察电感峰值、控制器积分项和实际开通时间。',
+ '过载时控制器持续要求增加占空比，逐周期限流却提前关断。若积分器一直累计正误差，卸载后即使输出已过高，它仍需要时间消退。条件积分会在误差继续推向限幅或限流方向时冻结积分，反向纠偏时允许退出饱和。',
+ '1.5 Ω 负载在 5 V 下需要 3.33 A，超过 2.5 A 峰值上限。若输出只有 3.3 V，误差约 1.7 V，Ki = 0.35 时每周期会累积约 0.298 个百分点。4 ms 内有 800 个周期，若误差恒定，累计可达约 238 个百分点。积分值能超过 100%，PWM 请求仍被限制到 90%。',
+ '在第 7 关重置，记住波形，再打开「条件积分」。两次过载谷值都约为 3.293 V，解除后峰值却从约 11.1 V 降到 5.51 V。拖到 7.995 ms 看积分项，比较请求与实际占空比。点恢复峰值看卸载后的差异。',
+ '限制 PWM 到 90% 就等于防止积分饱和吗？','占空比限幅只约束执行器，内部状态仍可能增长。可用条件积分或将实际与期望输出之差反馈给积分器。积分保护也不能代替硬件过压保护。此处允许观察危险波形，切勿用真实敏感负载复现过压。'],
+ ['用同一组参数验收三种扰动',
+ '给监测终端交付一块 5 V 电源。正常负载突增要限制压降，母线跌压要恢复稳压，严重过载要限制电流且解除时不能危险过冲。不要在不同测试间偷偷换参数。',
+ '三项测试各自从空电容启动。每项持续 12 ms，4 ms 加扰动，8 ms 撤除。普通负载和输入跌落检查调节能力，过载允许电压下降，但要确认限流动作和恢复时间。启动速度和峰值电流对三项都有效。',
+ '负载突增允许跌到 4.8 V，即相对 5 V 下降 4%。母线跌落允许到 4.65 V，即下降 7%。过载共 800 个周期，至少 700 次限流相当于 87.5%。这是本工单约定的测试条件，各类产品应按实际负载需求定义验收指标。',
+ '先固定 22 µH、220 µF、40 mΩ 和 2 ms 软启动。选择条件积分与 2.2 A 上限，试 Kp = 0.35、Ki = 1.5。点「三项验收」，切换三张结果查看最紧的指标。导出记录，再只改一个参数，找出首先失守的工况。',
+ '全部通过后，怎样安排下一轮样机测试？','从输入范围、负载边界、温度和器件公差列出测试组合。先用受控电源与电子负载，在输出电容附近短地测量，再看负载端压降和环路裕度。补查过流热应力、启动时序、短路保护及电磁兼容性，并记录探头带宽和接地方式。']
+]
+regulatorGuides.forEach(([title,...parts],i)=>add('z'+i,title,'闭环调试 · '+String(i+1).padStart(2,'0'),['工程问题','原理与公式','手算一遍','动手验证','面试追问','展开解答'].map((k,j)=>j===5?[k,parts[j],'fold']:[k,parts[j]]),()=>launchControl(i),['z'+((i+1)%8),'y'+[0,1,0,2,3,1,6,7][i]]))
 
 const host=document.createElement('div')
 host.id='studyReader'
