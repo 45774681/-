@@ -1432,7 +1432,7 @@ document.addEventListener('keydown',ev=>{
  ev.stopImmediatePropagation()
  if(ev.key==='Escape'){ev.preventDefault();close()}
 },true)
-return {open,close,current,status,replay:(pack,opts)=>simulate(pack,5,{...baseline,...opts})}
+return {open,close,current,status,learningWins:()=>[...solved],replay:(pack,opts)=>simulate(pack,5,{...baseline,...opts})}
 })()
 const launchBridge=n=>Gateway.open(n)
 function gatewayRoute(){
@@ -1702,5 +1702,91 @@ refresh()
 setInterval(refresh,220)
 })()
 
+
+// Read-only bridge for existing lab progress. Never infer a pass from a route,
+// a saved draft, article or the contents of an unfinished experiment.
+function learningEvidence(subject='All'){
+ const routes=[]
+ const include=group=>subject==='All'||subject===group
+ // file: storage can be isolated or disabled. A lab can still have a live
+ // win set, including wins earned since another tab last wrote its snapshot.
+ function safe(read){try{return read()}catch{return undefined}}
+ const stored=key=>safe(()=>JSON.parse(localStorage.getItem(key)))
+ function passed(saved,live){
+  const seen=new Set(Array.isArray(saved)?saved:[])
+  if(live instanceof Set||Array.isArray(live))for(const item of live)seen.add(item)
+  return seen
+ }
+ // Check canonical IDs rather than coercing arbitrary stored values.
+ function grid(group,lengths,set){
+  lengths.forEach((count,row)=>{
+   for(let col=0;col<count;col++)
+    if(set.has(row+'-'+col))routes.push(group+'#lab-'+(row+1)+'-'+(col+1))
+  })
+ }
+ function line(prefix,count,set){
+  for(let n=0;n<count;n++)if(set.has(n))routes.push(prefix+(n+1))
+ }
+ if(include('Circuit')){
+  const live=safe(()=>typeof levelKey==='function'&&won)
+  grid('Circuit',[14,32,30,12],passed(stored('dianlu5-won'),live))
+  const power=safe(()=>SwitchLab.learningWins())
+  line('Circuit#converter-',8,passed(stored('dianlu5-dcdc46')?.wins,power))
+  const control=safe(()=>ControlLab.learningWins())
+  for(const [key,route] of [['control47','regulate'],['boost48','boost']]){
+   const saved=stored('dianlu5-'+key)?.wins
+   line('Circuit#'+route+'-',8,passed(saved,control?.store===key&&control.wins))
+  }
+  // A positive best score is recorded only after the full retest succeeds.
+  // #diagnose-N selects a reading, whereas #ticket-N identifies a fixed order.
+  const scores=[stored('dianlu5-dispatch45')?.best,safe(()=>Dispatch.learningWins())]
+  for(let n=0;n<12;n++){
+   const done=scores.some(s=>s&&typeof s==='object'&&!Array.isArray(s)&&
+    Object.hasOwn(s,n)&&Number.isInteger(s[n])&&s[n]>=1&&s[n]<=100)
+   if(done)routes.push('Circuit#ticket-'+(n+1))
+  }
+ }
+ if(include('Architecture')){
+  const live=safe(()=>savedKey==='architectureLab:v1'&&won)
+  grid('Architecture',[7,7,9,7,6,6],passed(stored('architectureLab:v1')?.won,live))
+ }
+ if(include('Network')){
+  const live=safe(()=>typeof activate==='function'&&typeof nav==='function'&&won)
+  line('Network#lab-',35,passed(stored('net35.best'),live))
+ }
+ if(include('Linux')){
+  const live=safe(()=>typeof labPage==='function'&&wins)
+  line('Linux#lab-',48,passed(stored('linuxWorkshop.v1')?.w,live))
+ }
+ // Both labs run the same gateway. Give each win just one canonical URL.
+ if(include('Circuit')||include('Linux')){
+  const live=safe(()=>Gateway.learningWins())
+  line('Linux#gateway-',6,passed(stored('eng-gateway-v44')?.wins,live))
+ }
+ return routes
+}
+
+// A MessagePort belongs to one live lab frame. No paths or drafts leave this device.
+;(()=>{
+ if(window===window.parent)return
+ const subject='Linux'
+ let channel,timer,previous
+ addEventListener('message',event=>{
+  const localOrigin=x=>x==='file://'||x==='null'
+  if(event.source!==window.parent||(event.origin!==location.origin&&!(localOrigin(event.origin)&&localOrigin(location.origin)))||event.data!=='eng-labs-49'||!event.ports[0])return
+  channel?.close();clearInterval(timer);previous=''
+  channel=event.ports[0]
+  function report(force=false){
+   const wins=learningEvidence(subject)
+   const signature=JSON.stringify(wins)
+   if(force||previous!==signature)channel.postMessage(wins)
+   previous=signature
+  }
+  channel.onmessage=()=>report(true)
+  report()
+  timer=setInterval(report,600)
+  for(const type of ['click','keyup','change'])document.addEventListener(type,()=>queueMicrotask(()=>report()),true)
+ })
+})()
 
 </script></body></html>
